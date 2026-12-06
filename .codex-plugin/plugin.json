@@ -1,7 +1,7 @@
 {
   "name": "specstudio",
   "version": "0.0.12",
-  "description": "SpecScore Studio skills for spec-driven development: ideate, specify, plan, implement, verify, recap, review, and ship.",
+  "description": "SpecsCore Studio skills for spec-driven development: ideate, specify, plan, implement, verify, recap, review, and ship.",
   "author": {
     "name": "Alexander Trakhimenok",
     "url": "https://github.com/atrakhimenok"
@@ -31,8 +31,8 @@
   "interface": {
     "displayName": "SpecStudio",
     "shortDescription": "Spec-driven development skills for Codex.",
-    "longDescription": "SpecScore Studio guides a project from raw idea to shipped code through lintable SpecScore artifacts: ideate, specify, plan, implement, verify, recap, review, and ship.",
-    "developerName": "SpecScore",
+    "longDescription": "SpecsCore Studio guides a project from raw idea to shipped code through lintable SpecsCore artifacts: ideate, specify, plan, implement, verify, recap, review, and ship.",
+    "developerName": "SpecsCore",
     "category": "Productivity",
     "capabilities": [
       "Write",
@@ -42,8 +42,8 @@
     "websiteURL": "https://github.com/specscore/specstudio-skills",
     "defaultPrompt": [
       "Set up SpecStudio in this repo.",
-      "Turn this idea into a SpecScore feature.",
-      "Plan this approved SpecScore feature."
+      "Turn this idea into a SpecsCore feature.",
+      "Plan this approved SpecsCore feature."
     ],
     "brandColor": "#2563EB"
   }
