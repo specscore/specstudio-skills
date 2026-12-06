@@ -53,7 +53,7 @@ Define the branch-role + transition vocabulary as a shared contract, and have im
 | Might-be-true | Existing line-overlap conflict detection can be repurposed as the transition-2 integration check, or cleanly replaced by real git merge semantics | Revisit at specify; spike a merge-based integration and compare to the current post-batch line-overlap check |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a **parent `implement-execution-topology` Feature** defining the transport-agnostic contract — the three branch roles, the three gated transitions, gate semantics, and the current-branch opt-in mechanism — plus one **sub-Feature per topology scenario**: `worktree-per-agent` (single-machine, MVP default), `current-branch` (single-machine shared checkout incl. `main`, opt-in, reduced autonomy), and `multi-machine-rendezvous` (future, not specified in MVP). The parent owns the vocabulary; each sub-Feature specifies how that scenario realizes transitions 1–3.
 - **Existing Features affected:** `specstudio-implement-skill` (batch dispatch, subagent staging, line-overlap conflict detection, commit/push — all reframed onto work-context / integrate / promote); `approval-autonomy` (depends on this — its cadence/gates are defined *over* these transitions); `reviewer-gates` & `change-publication-policy` / `publication-policy.md` (the canonical-target promotion gate must interplay with push branch-safety and the human gate); `specstudio-verify-skill` / `specstudio-recap-skill` (they consume commits that now live on the plan primary branch / canonical target).

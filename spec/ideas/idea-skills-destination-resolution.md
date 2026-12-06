@@ -14,7 +14,7 @@ status: Implemented
 
 ## Problem Statement
 
-How might we prevent `specstudio:sidekick` from silently misfiling captured seeds in multi-repo SpecScore workspaces — by forcing the AI-agent host to deliberate about destination before writing, surfacing its pick inline for one-key human confirmation, and providing a cheap recovery path when the pick is wrong?
+How might we prevent `specstudio:sidekick` from silently misfiling captured seeds in multi-repo SpecsCore workspaces — by forcing the AI-agent host to deliberate about destination before writing, surfacing its pick inline for one-key human confirmation, and providing a cheap recovery path when the pick is wrong?
 
 ## Context
 
@@ -22,7 +22,7 @@ Sidekick capture is structurally different from deliberate Idea work. When a use
 
 On 2026-05-19, the `artifact-frontmatter-convention` Idea was misfiled into `specscore/specstudio-skills` during an `ideate` session (commit `c4114cb`) and relocated by hand 2026-05-20 (~30 minutes of work: copy file, rewrite stale `specscore/*` org references to `specscore/*`, disambiguate "this repo" wording, commit on both sides with cross-linking messages; commits `7e32851` in `specscore/specscore`, `160ae03` in `specstudio-skills`). That specific misfile is treated here as an ideate-side user-awareness gap rather than a skill responsibility — but the relocate mechanics it surfaced are the same ones a sidekick misfile would need. This Idea uses that case as the model for the recovery skill, while scoping the *preventive* part (destination resolution) to sidekick where the structural cognitive gap lives.
 
-`specstudio:sidekick` lives in `specscore/specstudio-skills`. Each SpecScore-managed sibling repo already carries a `specscore.yaml` declaring its identity (`project.title`, `org`, `repo`) — an unused signal that's a natural input for routing.
+`specstudio:sidekick` lives in `specscore/specstudio-skills`. Each SpecsCore-managed sibling repo already carries a `specscore.yaml` declaring its identity (`project.title`, `org`, `repo`) — an unused signal that's a natural input for routing.
 
 ## Recommended Direction
 
@@ -39,7 +39,7 @@ A companion **`specstudio:relocate-idea` skill** automates the manual relocate r
 - **Pre-flight clean-tree check.** Refuses to start if any affected repo (source, target, or any sibling with link updates queued) has uncommitted changes in the paths the verb would touch. Aborts early with a clear `Repo <X> has uncommitted changes in <path> — clean up and retry` message.
 - Copying the artifact file from source to target (handling both `spec/ideas/<slug>.md` Ideas and `spec/ideas/seeds/<slug>.md` seeds).
 - Rewriting cross-repo references inside the artifact itself (`specscore/*` → `specscore/*`, "this repo" disambiguation).
-- **Finding and updating every reference to the old path/slug across all sibling SpecScore-managed repos.** References live in: `spec/ideas/README.md` indexes; other Ideas via `**Related Ideas:**` / `**Supersedes:**`; Features via `**Source Ideas:**`; seeds via back-link sections.
+- **Finding and updating every reference to the old path/slug across all sibling SpecsCore-managed repos.** References live in: `spec/ideas/README.md` indexes; other Ideas via `**Related Ideas:**` / `**Supersedes:**`; Features via `**Source Ideas:**`; seeds via back-link sections.
 - **Auto-committing per repo by default**, with cross-linking commit messages so the relocate is traceable in git history. `--no-commit` flag stages changes everywhere without committing, for users who want to review before pulling the trigger. On first-failure during commit phase, the verb stops and reports exactly which repos were committed and which weren't, leaving the user to manually roll back already-committed repos if desired.
 
 When the user invokes the relocate skill (i.e., the host agent's pick was accepted but turned out wrong, or the user overrode and the override was still wrong), the skill appends a record to an opt-in, workspace-local learning log at `.specscore/destination-resolution-log.jsonl`. The log captures enough context to tune the deliberation prompt over time. No telemetry leaves the user's machine.
@@ -56,7 +56,7 @@ When the user invokes the relocate skill (i.e., the host agent's pick was accept
 
 - **Topic-glob registry in `specscore.yaml`.** Each repo declares explicit topic globs (e.g., `topics: [lint, cli, spec-text]`). Rejected for v1: requires every repo to be edited up-front and locks topic vocabulary; the deliberation-prompt approach doesn't need it because the agent infers from `project.title` + Feature names on the fly. Forward-compatible.
 
-- **Workspace as a first-class SpecScore concept.** Introduce `specscore workspace init`, a workspace-level config, route everything (Idea routing, cross-repo search, lint-all, status reports) through it. Rejected as premature — only current cross-repo capability needed is "create artifact in the right place" and "relocate when wrong." Workspace concept is justified only when a second cross-repo use case appears.
+- **Workspace as a first-class SpecsCore concept.** Introduce `specscore workspace init`, a workspace-level config, route everything (Idea routing, cross-repo search, lint-all, status reports) through it. Rejected as premature — only current cross-repo capability needed is "create artifact in the right place" and "relocate when wrong." Workspace concept is justified only when a second cross-repo use case appears.
 
 ## MVP Scope
 
@@ -68,7 +68,7 @@ In `specscore/specscore-cli`:
    - Pre-flight clean-tree check across source, target, and every sibling repo whose docs reference the original path. Aborts with a clear error if any has uncommitted changes in the touched paths.
    - Copies the artifact file to the target repo's matching directory.
    - Rewrites cross-repo references inside the artifact (`specscore/*` → `specscore/*`, "this repo" disambiguation, footer paths).
-   - Finds every reference to the original slug/path across all sibling SpecScore-managed repos (markdown docs in `spec/**/*.md` only — code annotations deferred to v1.5).
+   - Finds every reference to the original slug/path across all sibling SpecsCore-managed repos (markdown docs in `spec/**/*.md` only — code annotations deferred to v1.5).
    - Updates each found reference to point at the new path.
    - **Auto-commits per repo by default** (source: file removal + index update; target: file addition + index update; siblings: link updates). Cross-links commit SHAs in messages. Stop-and-report on first commit failure.
    - `--no-commit` flag: stage changes everywhere without committing. For paranoid review-first workflows.
@@ -115,7 +115,7 @@ Out of scope for MVP:
 | Should-be-true | The `specscore idea relocate` CLI verb's link-cleanup across sibling repos is implementable in a reasonable scope | Prototype against today's `7e32851` + `160ae03` as reference output; verify it would have updated any cross-doc references (in that case, none beyond source/target indexes); measure complexity |
 | Should-be-true | Pre-flight clean-tree check + stop-on-first-failure gives clean enough failure semantics in practice | Test with intentional pre-commit-hook failures in one of N affected repos; verify the user can recover with stated rollback commands |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - `cli/idea/relocate` (in `specscore/specscore-cli`) — the new CLI verb implementing relocation mechanics including pre-flight check, cross-sibling link cleanup, and auto-commit semantics

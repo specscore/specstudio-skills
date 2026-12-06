@@ -1,7 +1,7 @@
 ---
 name: plan
 description: |
-  Turns an approved SpecScore Feature or Idea into a lint-clean Plan artifact
+  Turns an approved SpecsCore Feature or Idea into a lint-clean Plan artifact
   at spec/plans/<slug>.md — an ordered list of tasks where each task
   references one or more AC IDs from its source Feature. When sourced from
   an Idea, AC coverage (P-001) does not apply. Hard-gates on lint,
@@ -14,7 +14,7 @@ aliases: [plan]
 
 # Plan
 
-Turn an approved SpecScore Feature (or Idea) into a lint-clean, ordered task list.
+Turn an approved SpecsCore Feature (or Idea) into a lint-clean, ordered task list.
 
 ## Hard Gate
 
@@ -31,8 +31,8 @@ The only skill invoked after `specstudio:plan` is `specstudio:implement` (or —
 
 ## When to Use
 
-- A SpecScore Feature is `**Status:** Approved` and the user is ready to decompose it into work.
-- A SpecScore Idea is `**Status:** Approved` and the user wants to plan directly from it without a Feature.
+- A SpecsCore Feature is `**Status:** Approved` and the user is ready to decompose it into work.
+- A SpecsCore Idea is `**Status:** Approved` and the user wants to plan directly from it without a Feature.
 - The event `feature.approved` has fired and the user has confirmed they want to plan.
 - The user wants to revise an existing approved Plan (revise-in-place by default).
 
@@ -358,4 +358,4 @@ The skill MUST NOT yes-machine weak Plans. When a task is vague, an AC is uncove
 - [events.md](../shared/events.md) — event payloads emitted by this skill.
 - [question-cadence.md](../shared/question-cadence.md) — when to batch vs single-question.
 - [sidekick-capture.md](../shared/sidekick-capture.md) — sidekick-idea handling during the skill's flow.
-- [Plan Skill Feature](../../spec/features/skills/plan/README.md) — the SpecScore Feature this skill implements.
+- [Plan Skill Feature](../../spec/features/skills/plan/README.md) — the SpecsCore Feature this skill implements.

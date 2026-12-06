@@ -3,7 +3,7 @@
 **Status:** Shared convention
 **Applies to:** `specstudio:ideate`, `specstudio:specify`
 
-Upstream `idea-refine` and `brainstorming` disagree on question cadence. `idea-refine` will batch 3–5 sharpening questions; `brainstorming` hard-enforces one-at-a-time. SpecScore skills **choose cadence by phase**, not by skill.
+Upstream `idea-refine` and `brainstorming` disagree on question cadence. `idea-refine` will batch 3–5 sharpening questions; `brainstorming` hard-enforces one-at-a-time. SpecsCore skills **choose cadence by phase**, not by skill.
 
 ## Decision Rule
 

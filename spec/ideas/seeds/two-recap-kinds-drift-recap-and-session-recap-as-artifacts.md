@@ -3,7 +3,7 @@ captured_by: user
 status: queued
 ---
 
-# Two distinctly-named recap kinds — a code↔spec "drift recap" and a new "session recap" — saved as SpecScore artifacts
+# Two distinctly-named recap kinds — a code↔spec "drift recap" and a new "session recap" — saved as SpecsCore artifacts
 
 `specstudio:recap` today produces one kind: a per-AC **drift** analysis (spec vs implemented code; verdicts no-drift / spec-tighter / code-tighter / contradiction) at `spec/features/<slug>/_recap/<sha>.md`.
 
@@ -14,7 +14,7 @@ Two artifacts, different inputs/audiences → they need **distinctive names**:
 - **Drift recap** (existing): spec↔code at a SHA; input = Feature + verify report. Candidate: keep `recap` or `recap:drift` / "conformance recap".
 - **Session recap** (new): narrative of a session, not tied to one Feature's ACs; input = commits/events/decisions. Candidate: `recap:session` / "session recap" / "worklog".
 
-**Where/how saved?** Likely first-class SpecScore artifacts. Open questions:
+**Where/how saved?** Likely first-class SpecsCore artifacts. Open questions:
 
 - Keep drift recap at `spec/features/<slug>/_recap/<sha>.md`.
 - Session recap: standalone (`spec/recaps/<date>-<slug>.md`) or a curated rollup over the event journal? Decide: new artifact type, special journal summary, or both.
@@ -23,4 +23,4 @@ Two artifacts, different inputs/audiences → they need **distinctive names**:
 
 **See also:** specscore-core `journal-and-summary.md` (overlapping storage: event journal + rollups — decide session-recap alongside it); seeds `proposal-aware-plan-verify-recap-skills.md`, `recap-drift-surface-near-zero...`.
 
-Note: captured from a non-SpecScore repo — session-recap input may span repos that aren't SpecScore-managed.
+Note: captured from a non-SpecsCore repo — session-recap input may span repos that aren't SpecsCore-managed.

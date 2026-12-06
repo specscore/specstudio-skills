@@ -1,9 +1,9 @@
 # `implement` skill
 
-The `specstudio:implement` Claude Code skill — turns an approved SpecScore Plan into focused, AC-traceable source-code changes by dispatching one subagent per task in parallel batches computed from the Plan's `**Depends-On:**` dependency graph.
+The `specstudio:implement` Claude Code skill — turns an approved SpecsCore Plan into focused, AC-traceable source-code changes by dispatching one subagent per task in parallel batches computed from the Plan's `**Depends-On:**` dependency graph.
 
 - **Skill manifest:** [`SKILL.md`](./SKILL.md) — the canonical, machine-readable skill definition.
-- **Feature specification:** [`spec/features/skills/implement/`](../../spec/features/skills/implement/README.md) — the SpecScore Feature this skill implements.
+- **Feature specification:** [`spec/features/skills/implement/`](../../spec/features/skills/implement/README.md) — the SpecsCore Feature this skill implements.
 - **Skills index:** [`../README.md`](../README.md) — all SpecStudio skills with status and lifecycle position.
 
 ## What it does

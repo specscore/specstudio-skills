@@ -66,7 +66,7 @@ A single-repo spike delivering: (a) the `specstudio:autopilot` orchestrator skil
 | Might-be-true | The verbal per-run trigger is sufficient long-term and a standing project/user autonomous mode is rarely needed | Defer; revisit if users repeatedly hand-set the config at project scope |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** an `autopilot` Feature owning the orchestrator skill (entry-point detection, stage chaining, `confirm_idea` checkpoint, PR ceiling, decision-log hand-back) and the run-scoped autonomy context; plus the `## Autonomous Decisions` section contract and the decide-and-record branch each producer skill adds.
 - **Existing Features affected:** `reviewer-gates` (generalize the `when:` mask to honor a run-scoped autonomy signal), `specstudio-specify-skill` and `specstudio-plan-skill` and the ideate skill (decide-and-record branches + maskable human gate), `pull-request-skill` (driven as the publish-ceiling delegate), `change-publication-policy` (the run-scope rung of the ladder carries the autonomy signal).

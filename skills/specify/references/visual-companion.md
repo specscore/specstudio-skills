@@ -20,7 +20,7 @@ Until the visual-companion strategy is decided, `specstudio:specify` prefers lig
 
 ## Why This Is Deferred
 
-A browser-based companion is substantially more complex than a markdown-only approach. The right choice depends on how visual the typical SpecScore Feature actually is — a question that needs real usage data. Revisit after the skills have seen a dozen or so Features in the wild.
+A browser-based companion is substantially more complex than a markdown-only approach. The right choice depends on how visual the typical SpecsCore Feature actually is — a question that needs real usage data. Revisit after the skills have seen a dozen or so Features in the wild.
 
 ## Open Sub-Questions
 

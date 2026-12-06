@@ -1,3 +1,8 @@
+---
+format: https://specscore.md/plan-specification
+status: Implemented
+---
+
 # Plan: Dogfood Test
 
 **Status:** Implemented
@@ -28,7 +33,7 @@ The Plan does not depend on any cross-task file overlap, so the post-batch confl
 **Status:** complete
 **Depends-On:** —
 
-Create a new file `CONTRIBUTING.md` at repo root with a top-level `# Contributing` heading, an `## Overview` H2 section briefly explaining the SpecScore Studio contribution model (one-paragraph), and a `## Development workflow` H2 section listing the lifecycle skills (`ideate ⇒ specify ⇒ plan ⇒ implement ⇒ verify ⇒ recap ⇒ review ⇒ ship`) and pointing readers at `PRINCIPLES.md` and `skills/shared/philosophy.md` as required reading.
+Create a new file `CONTRIBUTING.md` at repo root with a top-level `# Contributing` heading, an `## Overview` H2 section briefly explaining the SpecsCore Studio contribution model (one-paragraph), and a `## Development workflow` H2 section listing the lifecycle skills (`ideate ⇒ specify ⇒ plan ⇒ implement ⇒ verify ⇒ recap ⇒ review ⇒ ship`) and pointing readers at `PRINCIPLES.md` and `skills/shared/philosophy.md` as required reading.
 
 ### Task 2: Create CHANGELOG.md
 

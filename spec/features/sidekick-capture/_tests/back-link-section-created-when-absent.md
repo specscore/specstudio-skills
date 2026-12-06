@@ -12,7 +12,7 @@ format: https://specscore.md/scenario-specification
 
 **Given** a source artifact whose markdown body has no `## Sidekick Seeds Generated` section
 **When** the skill writes a seed pointing at that artifact
-**Then** the section is created with exactly one heading line (`## Sidekick Seeds Generated`) and one entry bullet beneath it; the section is positioned immediately before the SpecScore footer line if present, otherwise at end-of-file.
+**Then** the section is created with exactly one heading line (`## Sidekick Seeds Generated`) and one entry bullet beneath it; the section is positioned immediately before the SpecsCore footer line if present, otherwise at end-of-file.
 
 ## Verification approach
 

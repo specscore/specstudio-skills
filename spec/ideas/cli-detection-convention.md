@@ -72,7 +72,7 @@ A one-to-two-day pass: write `skills/shared/cli-detection.md` defining the singl
 | Might-be-true | Skills should share one documented bash snippet for the branch logic to prevent copy-paste drift, rather than each author re-writing it | Defer; revisit once the three MVP skills are converted and any divergence is visible |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** likely none — a shared reference doc (`skills/shared/cli-detection.md`), not a Feature. Confirm at spec time.
 - **Existing Features affected:** the skills that touch the CLI — `ideate`, `sidekick`, `relocate-idea`, `consilium`, `init`, and the other producers (`specify`, `plan`, `implement`) — each gains a one-line cross-reference; `ideate`, `relocate-idea`, and `consilium` change behavior in MVP.

@@ -54,7 +54,7 @@ One commit per workstream: (a) a content edit to `spec/ideas/synchestra-removal.
 | Might-be-true | The two redesign Ideas drafted by this Idea's MVP will be promoted to Approved status soon enough that the smaller-Ideas batched scrub doesn't sit indefinitely. | Defer; check in a quarter. If the redesigns are still Draft after a month, escalate the smaller-Ideas scrub to a separate Idea so it isn't blocked. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** None directly. This Idea's MVP creates two **scaffolded Draft Ideas** (`spec/ideas/init-skill-post-synchestra.md`, `spec/ideas/sidekick-consilium-post-synchestra.md`); each of those Ideas, once approved, may promote to its own Feature(s). This Idea is a coordination Idea, not a delivery Idea.
 - **Existing Features affected:** `spec/features/skills/init/README.md` and `spec/features/sidekick-consilium/README.md` carry stale AC text describing synchestra integration; the redesign Ideas this Idea scaffolds will eventually amend those Features. No edits to those Features happen in THIS Idea's MVP.

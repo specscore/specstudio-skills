@@ -5,16 +5,16 @@ status: Approved
 
 # Feature: Ideate Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/ideate?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —
 
 ## Summary
 
-The `specstudio:ideate` skill refines raw, vague concepts into lint-clean SpecScore Idea artifacts through a three-phase dialogue (Understand & Expand, Evaluate & Converge, Crystallize). Its output (`spec/ideas/<slug>.md`) is the gating input for `specstudio:specify` and the only sanctioned way to produce a SpecScore Idea inside SpecStudio. Implementation lives at [`skills/ideate/`](../../../../skills/ideate/).
+The `specstudio:ideate` skill refines raw, vague concepts into lint-clean SpecsCore Idea artifacts through a three-phase dialogue (Understand & Expand, Evaluate & Converge, Crystallize). Its output (`spec/ideas/<slug>.md`) is the gating input for `specstudio:specify` and the only sanctioned way to produce a SpecsCore Idea inside SpecStudio. Implementation lives at [`skills/ideate/`](../../../../skills/ideate/).
 
-**Provenance.** This skill is adapted from `addyosmani/agent-skills`'s `idea-refine` skill — its three-phase divergent/convergent structure, lens library (inversion, constraint removal, audience shift, combination, simplification, 10x, expert lens), refinement criteria (painkiller vs. vitamin, differentiation tiers, Must/Should/Might assumption audit), and Jobs-flavored tone are inherited and rebuilt against canonical SpecScore conventions (single-file `spec/ideas/<slug>.md`, body-metadata header fields, lint-enforced Not-Doing list and assumption tiers). Scope-decomposition discipline and the mandatory-artifact policy ("unsaved ideation is waste") are grafted from `obra/superpowers`'s `brainstorming`. The full mapping of inherited vs. grafted vs. dropped patterns lives in [`spec/research/ideate-vs-brainstorming-skills-analysis.md`](../../../research/ideate-vs-brainstorming-skills-analysis.md).
+**Provenance.** This skill is adapted from `addyosmani/agent-skills`'s `idea-refine` skill — its three-phase divergent/convergent structure, lens library (inversion, constraint removal, audience shift, combination, simplification, 10x, expert lens), refinement criteria (painkiller vs. vitamin, differentiation tiers, Must/Should/Might assumption audit), and Jobs-flavored tone are inherited and rebuilt against canonical SpecsCore conventions (single-file `spec/ideas/<slug>.md`, body-metadata header fields, lint-enforced Not-Doing list and assumption tiers). Scope-decomposition discipline and the mandatory-artifact policy ("unsaved ideation is waste") are grafted from `obra/superpowers`'s `brainstorming`. The full mapping of inherited vs. grafted vs. dropped patterns lives in [`spec/research/ideate-vs-brainstorming-skills-analysis.md`](../../../research/ideate-vs-brainstorming-skills-analysis.md).
 
 ## Problem
 
@@ -60,11 +60,11 @@ The skill MUST write Idea artifacts to `spec/ideas/<slug>.md` relative to the pr
 
 #### REQ: no-docs-path
 
-The skill MUST NOT write Idea artifacts to `docs/ideas/`, `notes/`, or any path other than `spec/ideas/`. `docs/` is reserved for prose documentation; SpecScore artifacts live under `spec/`.
+The skill MUST NOT write Idea artifacts to `docs/ideas/`, `notes/`, or any path other than `spec/ideas/`. `docs/` is reserved for prose documentation; SpecsCore artifacts live under `spec/`.
 
 #### REQ: auto-create-ideas-dir
 
-When invoked in a project that does not yet have a `spec/ideas/` directory, the skill MUST create the directory and an empty `spec/ideas/README.md` index file before writing the first artifact. The auto-created index MUST be lint-clean per the canonical SpecScore Ideas Index spec (title `# Ideas Index`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
+When invoked in a project that does not yet have a `spec/ideas/` directory, the skill MUST create the directory and an empty `spec/ideas/README.md` index file before writing the first artifact. The auto-created index MUST be lint-clean per the canonical SpecsCore Ideas Index spec (title `# Ideas Index`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
 
 #### REQ: auto-stage-on-create
 
@@ -241,7 +241,7 @@ The skill MUST NOT manually edit the `**Promotes To:**` body-metadata line. That
 
 #### REQ: promotion-out-of-scope
 
-The skill MUST NOT scaffold, write, or modify SpecScore Features. When a user requests promotion immediately after approval, the skill MUST hand off to `specstudio:specify`.
+The skill MUST NOT scaffold, write, or modify SpecsCore Features. When a user requests promotion immediately after approval, the skill MUST hand off to `specstudio:specify`.
 
 ### Tone
 
@@ -254,7 +254,7 @@ The skill MUST NOT yes-machine weak ideas. When a direction has clear problems, 
 | Feature | Interaction |
 |---|---|
 | [Specify Skill](../specify/README.md) | `ideate` is the upstream gate of `specify`. `specify` consumes the approved Idea via `Source Ideas` linkage; `ideate` never invokes `specify` itself — the user does. |
-| [SpecScore Idea](https://github.com/specscore/specscore/blob/main/spec/features/idea/README.md) | The schema, lint rules, and lifecycle of the produced artifact are owned by SpecScore's Idea feature. `ideate` is a producer, not a definer of that schema. |
+| [SpecsCore Idea](https://github.com/specscore/specscore/blob/main/spec/features/idea/README.md) | The schema, lint rules, and lifecycle of the produced artifact are owned by SpecsCore's Idea feature. `ideate` is a producer, not a definer of that schema. |
 | Synchestra Events | Emits `idea.drafted` and `idea.approved`. Consumers — including `specify` and Hub — observe these to advance their own state. |
 | `specscore idea new` CLI | Preferred crystallization path. The skill probes for the CLI once per invocation and falls back to direct write only when absent. |
 

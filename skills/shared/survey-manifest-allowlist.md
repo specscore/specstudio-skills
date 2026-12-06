@@ -90,7 +90,7 @@ binary artifacts as release manifests.
 - `.python-version`
 - `.ruby-version`
 
-## SpecScore
+## SpecsCore
 
 - `specscore.yaml`
 

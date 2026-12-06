@@ -14,7 +14,7 @@ WHEN the skill processes the request
 THEN the skill refuses to edit `**Promotes To:**`
 AND the skill explains that `**Promotes To:**` is managed state, populated by lifecycle tooling in response to a Feature declaring `**Source Ideas:**`
 
-GIVEN the user asks `specstudio:ideate` to scaffold or modify a SpecScore Feature
+GIVEN the user asks `specstudio:ideate` to scaffold or modify a SpecsCore Feature
 WHEN the skill processes the request
 THEN the skill refuses to write or modify any file under `spec/features/`
 AND the skill hands off to `specstudio:specify` with an explanation

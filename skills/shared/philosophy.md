@@ -3,7 +3,7 @@
 **Status:** Shared principles
 **Applies to:** `specstudio:ideate`, `specstudio:specify`, and future SDD skills
 
-These principles are inherited from both upstream skills (Jobs/Ive simplicity ethos from `idea-refine`; YAGNI/isolation discipline from `brainstorming`) and shaped to fit SpecScore's typed-artifact stance.
+These principles are inherited from both upstream skills (Jobs/Ive simplicity ethos from `idea-refine`; YAGNI/isolation discipline from `brainstorming`) and shaped to fit SpecsCore's typed-artifact stance.
 
 ## Core Principles
 
@@ -17,7 +17,7 @@ These principles are inherited from both upstream skills (Jobs/Ive simplicity et
 ## Artifact Principles
 
 7. **Unsaved ideation is waste.** If it's worth thinking about, it's worth a lint-clean `spec/` artifact.
-8. **Types beat vibes.** Every SpecScore artifact has a schema. If lint passes, we can build on it. If it doesn't, we can't.
+8. **Types beat vibes.** Every SpecsCore artifact has a schema. If lint passes, we can build on it. If it doesn't, we can't.
 9. **Git history is the revision record.** Revise in place; rename only when scope changes invalidate the artifact's identity.
 10. **Stable IDs, mutable content.** Slugs are contracts — they're referenced across the codebase. Don't rename them.
 

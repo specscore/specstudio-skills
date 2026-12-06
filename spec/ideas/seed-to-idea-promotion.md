@@ -53,7 +53,7 @@ Two-week spike on the same-repo path only: a promotion operation (specscore idea
 | Might-be-true | Users want verdict carry-forward configurable rather than always-on (pointer). | Defaults usage feedback once promotion ships; revisit if nobody changes the default. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a seed-promotion capability, likely split between a `specscore` CLI verb (e.g. `idea promote <seed-slug>`) that owns the git mv + schema scaffold + back-link rewrite, and skill wiring (ideate/consilium) that invokes it.
 - **Existing Features affected:** `sidekick-capture` (the `## Sidekick Seeds Generated` back-link format becomes a load-bearing contract, AND it must be extended to write cross-repo back-links in a repo-qualified form); `sidekick-consilium` (this is its deferred "Phase 2 promotion"; defines verdict carry-forward, and the promotion-offers-consilium handshake for unreviewed manually-picked seeds); `relocate-idea` (shares move + link-reconcile mechanics — possible code reuse); `ideate` (gains "promote an existing seed" as an entry path).

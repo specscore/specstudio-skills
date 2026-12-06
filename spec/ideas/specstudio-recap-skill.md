@@ -60,7 +60,7 @@ A two-week spike that ships skills/recap/SKILL.md plus spec/features/skills/reca
 | Might-be-true | Recap's output is short enough that human reviewers read the body, not just the YAML block. | Measure body length on dogfood; if any AC's narrative exceeds ~500 chars, tighten the subagent's word budget. |
 | Might-be-true | The report path `spec/features/<slug>/_recap/<sha>.md` (parallel to `_verify/<sha>.md`) is the right location. | Decide at `specify` time; default to mirroring verify unless a reason emerges. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `spec/features/skills/recap/` (currently a Draft placeholder) gets fully specified from this Idea.
 - **Existing Features affected:** `spec/features/skills/verify/` — verify's `transition-to-recap-only` REQ already names recap as the sole permitted downstream skill; no spec change needed, behavior change only when recap ships. `spec/features/skills/review/` — currently a Draft placeholder; review's spec will consume recap's `_recap/<sha>.md` output once both skills exist.

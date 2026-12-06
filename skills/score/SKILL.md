@@ -2,7 +2,7 @@
 name: score
 description: |
   Manually re-invokes the configured reviewer-gates dispatch pipeline against
-  one or more SpecScore artifacts (Ideas, Features, Plans), outside the
+  one or more SpecsCore artifacts (Ideas, Features, Plans), outside the
   producer-skill exit context. Wrapper-only: carries no reviewer logic of its
   own; defers entirely to `gates.<stage>.reviewers` in `specscore.yaml`.
   Surfaces the grade + findings produced by the shared reviewer-gates layer;

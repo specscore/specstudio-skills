@@ -11,7 +11,7 @@ After the Feature's acceptance criteria are drafted, the skill asks for each AC:
 
 > "Does this AC describe an observable outcome that a Rehearse script can automate?"
 
-If the answer is yes for **any** AC, the skill scaffolds stub Scenario files (one per testable AC) following the canonical SpecScore Scenario format. The "pending" state is signaled by a `## TODO` checklist in the body — not by a status field, since canonical Scenarios do not carry one.
+If the answer is yes for **any** AC, the skill scaffolds stub Scenario files (one per testable AC) following the canonical SpecsCore Scenario format. The "pending" state is signaled by a `## TODO` checklist in the body — not by a status field, since canonical Scenarios do not carry one.
 
 If the answer is no for all ACs, the skill skips stub generation and records in the Feature's `README.md`:
 
@@ -51,7 +51,7 @@ One file per testable AC, placed at:
 spec/features/<slug>/_tests/<requirement-slug>-<ac-slug>.md
 ```
 
-Stub body (canonical SpecScore Scenario form):
+Stub body (canonical SpecsCore Scenario form):
 
 ```markdown
 # Scenario: <AC name>

@@ -14,19 +14,19 @@ status: Specified
 
 ## Problem Statement
 
-How might we turn an approved SpecScore Feature into a small set of verifiable, ordered tasks without re-litigating the spec?
+How might we turn an approved SpecsCore Feature into a small set of verifiable, ordered tasks without re-litigating the spec?
 
 ## Context
 
 SpecStudio today ships two skills: `ideate` produces a lint-clean `spec/ideas/<slug>.md`, and `specify` produces a lint-clean `spec/features/<slug>/`. The README's roadmap names `plan` as the next lifecycle phase, but no skill exists to bridge from a lint-clean Feature to actionable work.
 
-In the gap, users fall back to generic planning skills (`superpowers:writing-plans`, `agent-skills:planning-and-task-breakdown`). Those skills are fine as process, but they are SpecScore-blind: they do not consume Feature body metadata, they do not map tasks to acceptance-criteria IDs, they do not lint, and they do not emit events. That means the spec↔code coherence story — a stated SpecStudio principle — breaks exactly at the handoff where it matters most.
+In the gap, users fall back to generic planning skills (`superpowers:writing-plans`, `agent-skills:planning-and-task-breakdown`). Those skills are fine as process, but they are SpecsCore-blind: they do not consume Feature body metadata, they do not map tasks to acceptance-criteria IDs, they do not lint, and they do not emit events. That means the spec↔code coherence story — a stated SpecStudio principle — breaks exactly at the handoff where it matters most.
 
 This Idea proposes a `specstudio:plan` skill that consumes an approved Feature and produces a lint-clean `spec/plans/<slug>.md` of ordered, AC-mapped tasks, preserving the same gate discipline `ideate` and `specify` already enforce.
 
 ## Recommended Direction
 
-Ship a **thin, lint-gated `plan` skill** that mirrors the shape of `ideate` and `specify`: read an approved Feature, run a short convergent task-breakdown, and write a SpecScore-compliant Plan artifact at `spec/plans/<slug>.md`. The plan's core payload is an ordered list of tasks where each task references one or more AC IDs from its source Feature. The skill hard-gates on lint-clean output and user approval, then emits `plan.drafted` / `plan.approved` events.
+Ship a **thin, lint-gated `plan` skill** that mirrors the shape of `ideate` and `specify`: read an approved Feature, run a short convergent task-breakdown, and write a SpecsCore-compliant Plan artifact at `spec/plans/<slug>.md`. The plan's core payload is an ordered list of tasks where each task references one or more AC IDs from its source Feature. The skill hard-gates on lint-clean output and user approval, then emits `plan.drafted` / `plan.approved` events.
 
 This is the narrowest thing that closes the most-painful gap. It keeps the "gates are non-negotiable" philosophy intact, keeps the artifact surface familiar to anyone who has used `ideate` or `specify`, and leaves the more speculative directions (Rehearse test scaffolding, runner dispatch) as follow-on Ideas rather than prerequisites.
 
@@ -50,17 +50,17 @@ A two-week spike: implement `specstudio:plan` as a single skill folder under `sk
 - Dispatch of tasks to the orchestrator runners or subagents — premature until plan format stabilizes and Hub matures.
 - Cross-Feature or roadmap-level planning — different problem, different Idea.
 - A web authoring UI for plans — roadmap concern for Hub, not this skill.
-- Effort estimation, velocity, or scheduling — out of scope; SpecScore is about verifiable contracts, not project management.
+- Effort estimation, velocity, or scheduling — out of scope; SpecsCore is about verifiable contracts, not project management.
 
 ## Key Assumptions to Validate
 
 | Tier | Assumption | How to validate |
 |------|------------|-----------------|
 | Must-be-true | The Feature → Plan handoff is the actually-painful gap, and users want an opinionated plan format rather than free-form tasks. | Dogfood on one real Feature in this repo; ask two external early users to run `plan` on an approved Feature and compare to their current flow. |
-| Should-be-true | Ordered tasks mapped to AC IDs matches how engineers actually decompose SpecScore Features. | Review the first three plan artifacts; check whether every AC has at least one task and whether task order survived implementation unchanged. |
+| Should-be-true | Ordered tasks mapped to AC IDs matches how engineers actually decompose SpecsCore Features. | Review the first three plan artifacts; check whether every AC has at least one task and whether task order survived implementation unchanged. |
 | Might-be-true | A future `implement` skill will consume plan tasks one-at-a-time, so plan ordering must be execution-ready, not just human-readable. | Defer validation until `implement` is designed; design plan schema to allow it but don't optimize for it yet. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** TBD at spec time — likely one Feature covering the skill itself and one covering the Plan artifact schema and lint rules.
 - **Existing Features affected:** None yet; `ideate` and `specify` Features are downstream-agnostic. Lint rule namespace (`P-xxx` for Plan) needs to be reserved.

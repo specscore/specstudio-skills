@@ -22,7 +22,7 @@ Phase 0 (`sidekick-capture`, Implementing) ships an idea-capture pipeline that d
 
 ## Recommended Direction
 
-Ship Phase 1 as a `specstudio:consilium` skill that drains all queued seeds per invocation, runs the 5-stage pipeline per seed under a 25K-token budget (5K researcher + 9 × ~2K experts + 1K scribe), and writes the verdict to the orchestrator `consilium-review` task as the structured source of truth, with the scribe's prose summary mirrored into the seed for human discoverability. The deterministic arbiter — the rule engine that turns 9 typed votes into a verdict — lives as a new `specscore consilium verdict` subcommand in the cross-repo `specscore/specscore-cli` from day one, so the verdict logic gets unit-test fixtures and reuse across SpecScore projects.
+Ship Phase 1 as a `specstudio:consilium` skill that drains all queued seeds per invocation, runs the 5-stage pipeline per seed under a 25K-token budget (5K researcher + 9 × ~2K experts + 1K scribe), and writes the verdict to the orchestrator `consilium-review` task as the structured source of truth, with the scribe's prose summary mirrored into the seed for human discoverability. The deterministic arbiter — the rule engine that turns 9 typed votes into a verdict — lives as a new `specscore consilium verdict` subcommand in the cross-repo `specscore/specscore-cli` from day one, so the verdict logic gets unit-test fixtures and reuse across SpecsCore projects.
 
 Verdict storage is intentionally multi-consumer: the orchestrator task carries the full structured payload (all 9 votes with confidence, the briefing pack, the arbiter's rule trace, the content_hash) that machine consumers (`specscore:whats-next`, future Phase 2 auto-promote) query directly; the seed gets only the scribe's one-paragraph summary so a human browsing `spec/ideas/seeds/` sees the verdict alongside the captured one-liner without scrolling through 9 vote blocks.
 
@@ -82,7 +82,7 @@ A user with N queued seeds in `spec/ideas/seeds/` runs `/consilium` once, sees N
 | Might-be-true | The "all customers abstain" edge case will be common enough on technical refactor seeds that the "explicit builder acknowledgement" clause needs concrete operationalization (vs. theoretical edge case). | On the 20-seed calibration, count how often all 3 customers abstain. If ≥ 25% of seeds trigger this path, the builder-acknowledgement YAML format becomes load-bearing and deserves its own AC in the Feature spec. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - `sidekick-consilium` (in this repo) — the `specstudio:consilium` skill that orchestrates the 5-stage pipeline per seed, fans out the role agents in parallel (size determined by the project's roster), invokes the researcher and scribe, and writes the verdict back to the orchestrator task and the seed's `## Consilium Verdict` section. Includes the per-project roster configuration schema (`consilium.roster` in `specscore.yaml`) and the custom-role markdown contract.

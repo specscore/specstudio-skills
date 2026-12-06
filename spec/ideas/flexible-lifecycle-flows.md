@@ -139,7 +139,7 @@ Modify ideate and specify skills to offer multiple downstream transitions. Add t
 | Might-be-true | Once flexible flows exist, most users will converge on 2–3 patterns naturally (full for features, skip-plan for small features, direct for hotfixes), making presets worth adding as a convenience layer on top. | Analyze event data after 3 months of usage. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** One Feature covering the transition-menu UX, heuristic suggestions, and event emission across `ideate` and `specify` skills. Possibly a second Feature for verify/recap adaptation to missing upstream artifacts.
 - **Existing Features affected:** `skills/ideate` (transition section gains multi-path choice), `skills/specify` (same), `skills/plan` (entry gate relaxed to accept Idea-sourced transitions), `skills/implement` (entry gate accepts direct transitions from ideate/specify, not just from plan), `skills/verify` and `skills/recap` (adapt to check against whatever exists).

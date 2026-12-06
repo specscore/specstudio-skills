@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Sidekick Capture
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** sidekick-ideas
@@ -80,7 +80,7 @@ The SKILL.md files for `specstudio:ideate` and `specstudio:specify` MUST contain
 
 #### REQ: seed-path-convention
 
-Every seed file MUST live at `spec/ideas/seeds/<slug>.md`, relative to project root. The `spec/ideas/seeds/` directory MUST be created lazily on first capture. Seeds MUST NOT be nested under further subdirectories of `seeds/`. Seeds MUST NOT live under `spec/ideas/` directly (those are full SpecScore Ideas, not seeds) or under any other path.
+Every seed file MUST live at `spec/ideas/seeds/<slug>.md`, relative to project root. The `spec/ideas/seeds/` directory MUST be created lazily on first capture. Seeds MUST NOT be nested under further subdirectories of `seeds/`. Seeds MUST NOT live under `spec/ideas/` directly (those are full SpecsCore Ideas, not seeds) or under any other path.
 
 #### REQ: seed-frontmatter-schema
 
@@ -157,9 +157,9 @@ The skill MUST NOT follow symlinks that resolve outside the repo root and MUST N
 
 #### REQ: back-link-section-format
 
-All three SpecScore artifact types (Feature, Idea, Plan) use the same footer convention; the rule below applies uniformly to each, and degrades to end-of-file insertion if a non-conforming source artifact has no footer.
+All three SpecsCore artifact types (Feature, Idea, Plan) use the same footer convention; the rule below applies uniformly to each, and degrades to end-of-file insertion if a non-conforming source artifact has no footer.
 
-**Placement (when the section does not yet exist):** the `## Sidekick Seeds Generated` section MUST be placed immediately before the SpecScore footer line (the line beginning `*This document follows the https://specscore.md/`) when such a footer is present in the source artifact, or at the end of the file otherwise.
+**Placement (when the section does not yet exist):** the `## Sidekick Seeds Generated` section MUST be placed immediately before the SpecsCore footer line (the line beginning `*This document follows the https://specscore.md/`) when such a footer is present in the source artifact, or at the end of the file otherwise.
 
 **Placement (when the section already exists):** if a `## Sidekick Seeds Generated` section already exists at any location in the source artifact, the skill MUST append to it in place and MUST NOT relocate it. The placement rule above applies only when *creating* the section.
 
@@ -207,7 +207,7 @@ The five components are loosely coupled. The skill produces the seed and the eve
 
 ## Interaction with Other Features
 
-- **`specstudio:ideate`** ([feature](../skills/ideate/)) — adds a checklist link to the shared directive (REQ `host-skill-references`). The ideate primary output (the SpecScore Idea artifact) is unchanged. Heuristic capture during an ideate session writes a seed without affecting the Idea draft.
+- **`specstudio:ideate`** ([feature](../skills/ideate/)) — adds a checklist link to the shared directive (REQ `host-skill-references`). The ideate primary output (the SpecsCore Idea artifact) is unchanged. Heuristic capture during an ideate session writes a seed without affecting the Idea draft.
 
 - **`specstudio:specify`** ([feature](../skills/specify/)) — same shape: adds the checklist link. Specify's primary output (the Feature spec) is unchanged. Heuristic capture during specify writes a seed; the active Feature path becomes `captured_during`.
 
@@ -293,7 +293,7 @@ The five components are loosely coupled. The skill produces the seed and the eve
 
 **Given** a seed file with any of: (a) an unknown frontmatter key, (b) a missing required key, (c) `type` other than `sidekick-seed`, (d) `trigger` outside the enumerated set, (e) a body whose first non-blank line is not an H1 heading, (f) a `queued` body exceeding 3000 characters or a closed/terminal-status body exceeding 5000 characters
 **When** `specscore spec lint` is run on the project
-**Then** lint reports a violation pointing at the offending file and the specific rule fired; exit code is non-zero (per the SpecScore CLI exit-code contract).
+**Then** lint reports a violation pointing at the offending file and the specific rule fired; exit code is non-zero (per the SpecsCore CLI exit-code contract).
 
 ### AC: slug-is-url-safe-lowercase
 
@@ -303,7 +303,7 @@ The five components are loosely coupled. The skill produces the seed and the eve
 
 ### AC: back-link-appended-on-capture
 
-**Given** an existing Feature at `spec/features/foo/README.md` containing a SpecScore footer line, and a `/sidekick` invocation with `captured_during: spec/features/foo`
+**Given** an existing Feature at `spec/features/foo/README.md` containing a SpecsCore footer line, and a `/sidekick` invocation with `captured_during: spec/features/foo`
 **When** the skill writes the seed successfully
 **Then** the Feature's README is modified to contain a `## Sidekick Seeds Generated` section (created if absent) positioned immediately before the footer line; the section contains a new entry referencing the new seed in the format `- [<slug>](<relative path>) — captured <ISO-8601 date> by <captured_by>`; no other content in the source artifact is modified.
 
@@ -311,7 +311,7 @@ The five components are loosely coupled. The skill produces the seed and the eve
 
 **Given** a source artifact whose markdown body has no `## Sidekick Seeds Generated` section
 **When** the skill writes a seed pointing at that artifact
-**Then** the section is created with exactly one heading line (`## Sidekick Seeds Generated`) and one entry bullet beneath it; the section is positioned immediately before the SpecScore footer line if present, otherwise at end-of-file.
+**Then** the section is created with exactly one heading line (`## Sidekick Seeds Generated`) and one entry bullet beneath it; the section is positioned immediately before the SpecsCore footer line if present, otherwise at end-of-file.
 
 ### AC: cross-repo-back-link-repo-qualified (verifies REQ:cross-repo-back-link-format)
 
@@ -353,7 +353,7 @@ The following are deliberately deferred to later Features or rejected outright:
 - **Hook ergonomics (auto-drain on `Stop`, `loop`-based scheduling).** Phase 3 Feature.
 - **Modifications to third-party skill files** (`agent-skills:build` SKILL.md, `superpowers:brainstorming` SKILL.md, etc.). Adoption is opt-in via the documented contract; this Feature does not edit foreign repos.
 - **Pre-creation of `spec/ideas/seeds/` by `specstudio:init`.** Lazy creation by the sidekick skill is sufficient; revisit only if discoverability complaints surface.
-- **Long-form prose, design docs, or essays in the seed body.** The queued body cap is 3000 characters with a 2500-character advisory (REQ `writes-seed-artifact`), enforced by lint (REQ `seed-lint-rule`); closed/terminal seeds get 5000 to fit a `## Resolution` note. The optional body is for cases where a one-liner genuinely cannot capture the idea (a specific code snippet, a short list of affected places). Routine captures SHOULD use the H1-only form (REQ `write-and-continue-discipline`). Seeds that need more than ~2500 characters of context have outgrown "seed" status and belong as a full SpecScore Idea via `specstudio:ideate`.
+- **Long-form prose, design docs, or essays in the seed body.** The queued body cap is 3000 characters with a 2500-character advisory (REQ `writes-seed-artifact`), enforced by lint (REQ `seed-lint-rule`); closed/terminal seeds get 5000 to fit a `## Resolution` note. The optional body is for cases where a one-liner genuinely cannot capture the idea (a specific code snippet, a short list of affected places). Routine captures SHOULD use the H1-only form (REQ `write-and-continue-discipline`). Seeds that need more than ~2500 characters of context have outgrown "seed" status and belong as a full SpecsCore Idea via `specstudio:ideate`.
 - **Roster configuration for the consilium.** Not applicable at this layer; Phase 1.
 
 ## Rehearse Integration

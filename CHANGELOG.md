@@ -12,7 +12,7 @@
 
 - **detached background implement** — the plan-approval checkpoint now offers a third option, "approve + implement in background": the host precreates a git worktree on `feat/<plan-slug>` (overridable; refused when it equals the current branch or is already checked out) and launches a detached, attachable `claude --bg` session (`--permission-mode acceptEdits` + scoped `--allowedTools`) that runs `specstudio:implement` inside that worktree, so the user keeps working and steers via `claude agents` / `attach` / `logs` / `stop`. `specstudio:implement` gains an autonomous progress contract for detached runs: defer blocked tasks (skip and continue; only dependents block), schedule approval-requiring actions last, pause-don't-abort when only blockers remain — while integrity anomaly-halts (sibling conflict / unresolved lint / source-Feature drift) still halt. New Feature `detached-background-implement`.
 - **ship skill shipped** — `specstudio:ship` runs the pre-launch checklist: `verify`-green and `recap`-no-contradiction pre-flight gates, a registered `ship.pre_dispatch` gate-point wired to the reviewer gate, a `ship:` config schema with optional delegated deploy dispatch, and the lifecycle transition to `Stable` emitting `ship.completed`.
-- **sidekick cross-repo back-link format** — `specstudio:sidekick` revision defining the back-link format for seeds relocated across SpecScore repos.
+- **sidekick cross-repo back-link format** — `specstudio:sidekick` revision defining the back-link format for seeds relocated across SpecsCore repos.
 - **seed-to-idea-promotion specs** — Idea, Feature, and Plan authored and approved for promoting sidekick seeds into Ideas (specifications only; not yet implemented).
 - **CI spec-lint gate** — GitHub Actions installs the released `specscore` CLI and runs `specscore spec lint`, with the push trigger scoped to `main`.
 
@@ -32,8 +32,8 @@
 
 ## 0.0.6
 
-- **sidekick multi-repo destination resolution** — `specstudio:sidekick` now resolves which SpecScore-managed repo a captured seed belongs to when multiple repos are open in the workspace, with an `UNCERTAIN` escape clause when identity signals conflict.
-- **relocate-idea skill shipped** — `specstudio:relocate-idea` is a thin shell over `specscore idea relocate` that moves an Idea or sidekick seed to another SpecScore repo and appends one JSON line to `.specscore/destination-resolution-log.jsonl` for future tuning.
+- **sidekick multi-repo destination resolution** — `specstudio:sidekick` now resolves which SpecsCore-managed repo a captured seed belongs to when multiple repos are open in the workspace, with an `UNCERTAIN` escape clause when identity signals conflict.
+- **relocate-idea skill shipped** — `specstudio:relocate-idea` is a thin shell over `specscore idea relocate` that moves an Idea or sidekick seed to another SpecsCore repo and appends one JSON line to `.specscore/destination-resolution-log.jsonl` for future tuning.
 - **manifest description** — lifecycle arrows in the plugin description use `→` instead of `⇒`.
 
 ## 0.0.5

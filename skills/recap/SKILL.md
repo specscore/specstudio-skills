@@ -1,7 +1,7 @@
 ---
 name: recap
 description: |
-  Consumes an approved SpecScore Feature plus the latest `specstudio:verify`
+  Consumes an approved SpecsCore Feature plus the latest `specstudio:verify`
   report at HEAD and produces a per-AC drift report at
   spec/features/<feature-slug>/_recap/<sha>.md. For each AC, dispatches one
   built-in AI subagent (serial, not parallel) that classifies divergence
@@ -17,7 +17,7 @@ aliases: [recap]
 
 # Recap
 
-Turn an approved SpecScore Feature plus its latest verify report into a per-AC drift report. Close the SpecStudio pipeline's recap slot so `review` and `ship` have an honest drift gate to consume.
+Turn an approved SpecsCore Feature plus its latest verify report into a per-AC drift report. Close the SpecStudio pipeline's recap slot so `review` and `ship` have an honest drift gate to consume.
 
 ## Hard Gate
 
@@ -416,7 +416,7 @@ When the subagent returns malformed responses twice in a row, the skill records 
 
 ## References
 
-- [Feature: Recap Skill](../../spec/features/skills/recap/README.md) — the SpecScore Feature this skill implements.
+- [Feature: Recap Skill](../../spec/features/skills/recap/README.md) — the SpecsCore Feature this skill implements.
 - [Feature: Verify Skill](../../spec/features/skills/verify/README.md) — the upstream Feature whose `_verify/<sha>.md` report this skill consumes.
 - [Feature: Implement Skill](../../spec/features/skills/implement/README.md) — the Feature whose `Verifies:` commit-message trailer convention this skill (and verify) consumes.
 - [Plan: Recap Skill MVP](../../spec/plans/recap.md) — the seven-task plan this skill realizes.

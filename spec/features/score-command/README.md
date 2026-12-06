@@ -5,7 +5,7 @@ status: Implementing
 
 # Feature: Score Command
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/score-command?op=request-change) |
 
 **Status:** Implementing
 **Date:** 2026-05-28
@@ -15,7 +15,7 @@ status: Implementing
 
 ## Summary
 
-Defines `specstudio:score` — a manual, user-facing skill that re-invokes the configured [`reviewer-gates`](../reviewer-gates/README.md) dispatch pipeline against one or more SpecScore artifacts (Ideas, Features, Plans), outside the producer-skill exit context. The skill is a thin wrapper: it carries no reviewer logic of its own, defers entirely to `gates.<stage>.reviewers` in `specscore.yaml`, and surfaces per-artifact `Approved | Issues Found` verdicts plus inline findings. The default run is ephemeral — no file writes, no events. Grade output, report persistence (`--save`), and badge injection (`--badge`) are the **next increment of this same command** — there is no separate `/score` command — gated on the `reviewer-gates` grade work (the findings → A–F aggregation and the configurable Approve threshold, default `B`). When that lands, `Approved` becomes `grade ≥ threshold`.
+Defines `specstudio:score` — a manual, user-facing skill that re-invokes the configured [`reviewer-gates`](../reviewer-gates/README.md) dispatch pipeline against one or more SpecsCore artifacts (Ideas, Features, Plans), outside the producer-skill exit context. The skill is a thin wrapper: it carries no reviewer logic of its own, defers entirely to `gates.<stage>.reviewers` in `specscore.yaml`, and surfaces per-artifact `Approved | Issues Found` verdicts plus inline findings. The default run is ephemeral — no file writes, no events. Grade output, report persistence (`--save`), and badge injection (`--badge`) are the **next increment of this same command** — there is no separate `/score` command — gated on the `reviewer-gates` grade work (the findings → A–F aggregation and the configurable Approve threshold, default `B`). When that lands, `Approved` becomes `grade ≥ threshold`.
 
 The MVP closes a real gap: today, the only way to invoke reviewer-gates is to re-run a producer skill (`specstudio:ideate`, `specstudio:specify`, `specstudio:plan`), which has unwanted side effects (status transitions, event emission, index updates). Authors who want mid-iteration self-review, reviewers who want to audit someone else's draft, and triagers who want to sweep a tree all need a manual surface. This Feature is that surface.
 
@@ -369,7 +369,7 @@ ACs are grouped here with explicit REQ back-references, mirroring sibling Featur
 ### AC: no-new-config-keys (verifies REQ:no-new-config)
 
 **Given** the Feature is implemented,
-**When** a downstream consumer inspects the canonical SpecScore Repo Config schema and the skill's documentation,
+**When** a downstream consumer inspects the canonical SpecsCore Repo Config schema and the skill's documentation,
 **Then** no new top-level key MUST have been added to `specscore.yaml`, no new dotfile convention MUST have been introduced, and no new environment variable MUST have been required by the skill.
 
 ### AC: missing-gates-block-graceful (verifies REQ:missing-gates-block-handling)

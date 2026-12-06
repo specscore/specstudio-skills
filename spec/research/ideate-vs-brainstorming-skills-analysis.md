@@ -1,4 +1,4 @@
-# `idea-refine` vs. `brainstorming`: Deep Analysis and a SpecScore/Synchestra-Native Merge
+# `idea-refine` vs. `brainstorming`: Deep Analysis and a SpecsCore/Synchestra-Native Merge
 
 **Status:** Partially superseded — see status note below
 **Date:** 2026-04-14 (original); status note added 2026-05-08
@@ -10,9 +10,9 @@
 
 ## Status Note (added 2026-05-08)
 
-The strategic argument (two skills not one, divergent vs. gating roles, lifecycle alignment) **stands**. The concrete artifact schemas in §7.1 and §8 (YAML front-matter with `type:` / `id:` / `promotes_to:` fields) **do not** — they pre-date the discovery that canonical SpecScore explicitly rejects YAML front-matter and uses bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, `**Promotes To:**`, …) with title-prefix dispatch (`# Idea: …`, `# Feature: …`).
+The strategic argument (two skills not one, divergent vs. gating roles, lifecycle alignment) **stands**. The concrete artifact schemas in §7.1 and §8 (YAML front-matter with `type:` / `id:` / `promotes_to:` fields) **do not** — they pre-date the discovery that canonical SpecsCore explicitly rejects YAML front-matter and uses bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, `**Promotes To:**`, …) with title-prefix dispatch (`# Idea: …`, `# Feature: …`).
 
-Treat any YAML schema example below as historical record of the original proposal. The authoritative current schema is the canonical SpecScore spec at [`specscore/specscore`](https://github.com/specscore/specscore), reflected in `skills/ideate/SKILL.md`, `skills/specify/SKILL.md`, and `skills/shared/specscore-lint-rules.md`.
+Treat any YAML schema example below as historical record of the original proposal. The authoritative current schema is the canonical SpecsCore spec at [`specscore/specscore`](https://github.com/specscore/specscore), reflected in `skills/ideate/SKILL.md`, `skills/specify/SKILL.md`, and `skills/shared/specscore-lint-rules.md`.
 
 ---
 
@@ -29,10 +29,10 @@ They are **not competitors — they are sequential stages**. `idea-refine` ends 
 raw idea ──► idea-refine ──► approved one-pager ──► brainstorming ──► design spec ──► writing-plans
 ```
 
-For SpecScore/Synchestra, the right move is **neither fork nor merge-into-one**. Build a **two-skill pair** with a shared SpecScore spine:
+For SpecsCore/Synchestra, the right move is **neither fork nor merge-into-one**. Build a **two-skill pair** with a shared SpecsCore spine:
 
-1. `specstudio:ideate` — divergent/convergent ideation → produces a **SpecScore Idea** artifact (pre-feature).
-2. `specstudio:specify` — intent-to-design with hard gates and self-review → produces a **SpecScore Feature** artifact (feature with requirements + acceptance criteria).
+1. `specstudio:ideate` — divergent/convergent ideation → produces a **SpecsCore Idea** artifact (pre-feature).
+2. `specstudio:specify` — intent-to-design with hard gates and self-review → produces a **SpecsCore Feature** artifact (feature with requirements + acceptance criteria).
 
 Both emit Synchestra-addressable artifacts (YAML front-matter, `specscore:` annotations, machine-readable status).
 
@@ -150,7 +150,7 @@ Saved to `docs/ideas/<name>.md` *after user confirmation* (optional, not forced)
 
 - If I could pick only one, I'd pick **`brainstorming`** — because the cost of skipping it (building the wrong thing) is higher than the cost of skipping `idea-refine` (building the right thing a bit less creatively).
 - But running them **sequentially** is the highest-EV approach. `idea-refine` expands the possibility space and kills weak bets cheaply; `brainstorming` locks in the winner and enforces the design rigor needed to hand off to implementation.
-- For SpecScore's purposes, I want **both** — and I want their outputs to be **typed SpecScore artifacts**, not freeform markdown.
+- For SpecsCore's purposes, I want **both** — and I want their outputs to be **typed SpecsCore artifacts**, not freeform markdown.
 
 ---
 
@@ -163,9 +163,9 @@ Saved to `docs/ideas/<name>.md` *after user confirmation* (optional, not forced)
 - Cons: Context pollution (creative divergence in the same conversation as spec self-review); confusing mental model; violates single-responsibility; gates become ambiguous (when does the `<HARD-GATE>` apply?).
 
 **Path B — Two composable skills with a shared backbone** ← *recommended*.
-- `specstudio:ideate` produces a SpecScore **Idea** artifact.
-- `specstudio:specify` consumes an Idea (or a raw intent) and produces a SpecScore **Feature** artifact.
-- Each skill has one job, matches one stage of the SpecScore hierarchy, and is independently invocable.
+- `specstudio:ideate` produces a SpecsCore **Idea** artifact.
+- `specstudio:specify` consumes an Idea (or a raw intent) and produces a SpecsCore **Feature** artifact.
+- Each skill has one job, matches one stage of the SpecsCore hierarchy, and is independently invocable.
 - Synchestra orchestrates the handoff: when an Idea is promoted, it triggers `specstudio:specify`.
 
 I recommend **Path B**. The two skills solve genuinely different problems — conflating them loses the disciplined gating of `brainstorming` and the creative pressure of `idea-refine`. Keep them separate, but give them a shared spec vocabulary and shared philosophy section.
@@ -179,19 +179,19 @@ I recommend **Path B**. The two skills solve genuinely different problems — co
 
 ---
 
-## 7. Tailoring to SpecScore + Synchestra
+## 7. Tailoring to SpecsCore + Synchestra
 
-### 7.1 SpecScore Alignment
+### 7.1 SpecsCore Alignment
 
-The fundamental shift vs. both upstream skills: **outputs are not freeform markdown; they are SpecScore artifacts with schemas**, and they live in `spec/` — not `docs/`.
+The fundamental shift vs. both upstream skills: **outputs are not freeform markdown; they are SpecsCore artifacts with schemas**, and they live in `spec/` — not `docs/`.
 
 #### Path Conventions: `spec/` vs. `docs/`
 
-This split is a core SpecScore convention and one of the deliberate overrides of the upstream skills:
+This split is a core SpecsCore convention and one of the deliberate overrides of the upstream skills:
 
 | Tree | Purpose | Audience | Format | Tooling |
 |---|---|---|---|---|
-| `spec/` | Machine-addressable SpecScore artifacts (ideas, features, requirements, acceptance criteria, plans) | Tooling (`specscore lint`, Rehearse, Synchestra agents) and contributors editing specs | Typed: YAML front-matter + structured body sections | Lintable, schema-validated, stable IDs, bidirectional links |
+| `spec/` | Machine-addressable SpecsCore artifacts (ideas, features, requirements, acceptance criteria, plans) | Tooling (`specscore lint`, Rehearse, Synchestra agents) and contributors editing specs | Typed: YAML front-matter + structured body sections | Lintable, schema-validated, stable IDs, bidirectional links |
 | `docs/` | User-facing prose | Human readers of the project (users, adopters, reviewers) | Freeform markdown | Rendered as-is; no schema constraints |
 
 **Consequences for the skills:**
@@ -204,7 +204,7 @@ This split is a core SpecScore convention and one of the deliberate overrides of
 
 **Overrides from upstream skills:**
 
-| Upstream convention | SpecScore override | Why |
+| Upstream convention | SpecsCore override | Why |
 |---|---|---|
 | `idea-refine` → `docs/ideas/<name>.md` (optional save) | `spec/ideas/<slug>.md` (mandatory, lintable) | Ideas are typed artifacts, not prose; unsaved ideation is waste |
 | `brainstorming` → `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` | `spec/features/<slug>/README.md` | Dates belong in front-matter; slugs are stable IDs; Features have sub-artifacts (requirements) |
@@ -215,7 +215,7 @@ This convention should be codified in a shared spine file (`skills/shared/path-c
 | Artifact | Location | Schema |
 |---|---|---|
 | Idea | `spec/ideas/<slug>.md` | YAML front-matter (`type: idea`, `status`, `owner`, `date`, `supersedes`, `promotes_to`) + structured body sections |
-| Feature (design) | `spec/features/<slug>/README.md` + `spec/features/<slug>/requirements/*.md` | SpecScore feature schema — requirements, acceptance criteria (Given/When/Then scenarios), architecture notes |
+| Feature (design) | `spec/features/<slug>/README.md` + `spec/features/<slug>/requirements/*.md` | SpecsCore feature schema — requirements, acceptance criteria (Given/When/Then scenarios), architecture notes |
 
 Both artifacts are **lintable by `specscore lint`**, which means:
 - Placeholders (`TBD`, `TODO`) fail lint (enforcing `brainstorming`'s placeholder-scan via tooling, not vibes).
@@ -234,7 +234,7 @@ Both artifacts are **lintable by `specscore lint`**, which means:
 ### 7.3 Things to Deliberately Drop from the Upstream Skills
 
 - **Visual companion** (from `brainstorming`): keep as optional reference, don't ship by default. Most SDD work is textual; the Node server is a heavy dep. Opt-in via a separate `specstudio:specify-visual` companion skill.
-- **`docs/superpowers/specs/YYYY-MM-DD-topic-design.md` naming** (from `brainstorming`): replace with SpecScore's `spec/features/<slug>/` layout. Dates go in front-matter, not filenames.
+- **`docs/superpowers/specs/YYYY-MM-DD-topic-design.md` naming** (from `brainstorming`): replace with SpecsCore's `spec/features/<slug>/` layout. Dates go in front-matter, not filenames.
 - **"Save optional" behavior** (from `idea-refine`): make the Idea artifact mandatory. Unsaved ideation is waste.
 
 ---
@@ -247,16 +247,16 @@ Both artifacts are **lintable by `specscore lint`**, which means:
 ---
 name: ideate
 description: |
-  Refines raw ideas into SpecScore Idea artifacts through divergent and
+  Refines raw ideas into SpecsCore Idea artifacts through divergent and
   convergent thinking. Produces a lintable pre-spec one-pager that can be
-  promoted to a SpecScore Feature. Use when the user has a vague concept
+  promoted to a SpecsCore Feature. Use when the user has a vague concept
   and isn't ready for design yet. Trigger: "ideate", "refine this idea",
   "stress-test this".
 ---
 
 # SDD Ideate
 
-Turn raw ideas into sharp, SpecScore-compatible Idea artifacts through
+Turn raw ideas into sharp, SpecsCore-compatible Idea artifacts through
 structured divergent and convergent thinking.
 
 ## Hard Gate
@@ -285,7 +285,7 @@ You MUST create a task for each of these and complete them in order:
 2. Confirm scope is single-idea (else decompose)
 3. Phase 1 — Understand & Expand
 4. Phase 2 — Evaluate & Converge
-5. Phase 3 — Crystallize as a SpecScore Idea
+5. Phase 3 — Crystallize as a SpecsCore Idea
 6. Lint the artifact (`specscore lint spec/ideas/<slug>.md`)
 7. Inline self-review (placeholders, contradictions, ambiguity)
 8. Ask user to review and approve
@@ -307,7 +307,7 @@ You MUST create a task for each of these and complete them in order:
 - Surface hidden assumptions (Must / Should / Might be true).
 - Be honest, not supportive. Weak ideas die here.
 
-## Phase 3 — Crystallize as a SpecScore Idea
+## Phase 3 — Crystallize as a SpecsCore Idea
 Write to `spec/ideas/<slug>.md` with this exact schema:
 
     ---
@@ -345,7 +345,7 @@ Write to `spec/ideas/<slug>.md` with this exact schema:
     |------|------------|-----------|
     | Must-be-true | … | … |
 
-    ## SpecScore Integration
+    ## SpecsCore Integration
     - New Features this would create: …
     - Existing Features affected: …
     - Dependencies on other Ideas or in-flight work: …
@@ -388,7 +388,7 @@ re-review.
 ---
 name: specify
 description: |
-  Turns an approved SpecScore Idea (or a clear intent) into a SpecScore
+  Turns an approved SpecsCore Idea (or a clear intent) into a SpecsCore
   Feature with requirements and acceptance criteria. Gates implementation
   — no code, no plans, no scaffolding until the Feature is lint-clean and
   user-approved. Trigger: "design this", "spec this out", or Synchestra
@@ -397,7 +397,7 @@ description: |
 
 # SDD Design
 
-Turn approved intent into a lintable, testable SpecScore Feature.
+Turn approved intent into a lintable, testable SpecsCore Feature.
 
 ## Hard Gate
 <HARD-GATE>
@@ -414,7 +414,7 @@ only skill invoked after specstudio:specify is writing-plans.
 </HARD-GATE>
 
 ## When to Use
-- A SpecScore Idea is approved and ready to become a Feature.
+- A SpecsCore Idea is approved and ready to become a Feature.
 - User has a clear buildable intent (may skip specstudio:ideate if truly clear).
 - Changing behavior of an existing Feature (creates an updated revision).
 
@@ -532,7 +532,7 @@ skills/
 |---|---|---|
 | Single skill vs. pair | **Pair** | Different jobs, different gates, different artifacts. Conflating loses discipline. |
 | Mandatory vs. optional artifact | **Mandatory** (both skills) | Unsaved ideation is waste; Synchestra needs addressable artifacts. |
-| Freeform markdown vs. schema'd | **Schema'd with YAML front-matter** | SpecScore is a spec format, not a style guide. Lint > vibes. |
+| Freeform markdown vs. schema'd | **Schema'd with YAML front-matter** | SpecsCore is a spec format, not a style guide. Lint > vibes. |
 | Visual companion | **Optional, in specstudio:specify only** | Heavy dep; not useful for pure ideation; opt-in when UX matters. |
 | Question cadence | **Contextual** | Batch in Phase 1 (user has context); one-at-a-time in Phase 2+ design. Document in `shared/question-cadence.md`. |
 | "Too simple" defense | **In specstudio:specify only** | specstudio:ideate is explicitly for low-commitment exploration; gating it would kill low-stakes ideation. |
@@ -553,7 +553,7 @@ skills/
 
 5. **Parallel / competing Ideas — OUT OF SCOPE.** For now, users manage competing-hypothesis scenarios manually (archive the loser, keep the winner). Revisit if/when it becomes a pattern.
 
-6. **Visual companion — STILL OPEN.** Deferred to a dedicated session. See Open Question section below for clarifications on what "shipped node server" actually means in upstream `brainstorming` and what the SpecScore alternatives could be.
+6. **Visual companion — STILL OPEN.** Deferred to a dedicated session. See Open Question section below for clarifications on what "shipped node server" actually means in upstream `brainstorming` and what the SpecsCore alternatives could be.
 
 7. **Rehearse integration — DECIDED (partial).** Rehearse test generation is **optional**. The skill (`specify`) should attempt a lightweight heuristic decision: does this Feature have clear observable Given/When/Then scenarios that map to automatable tests (API, CLI, pure function, UI with stable selectors)? If yes, scaffold stub test files (one per AC) and mark them `pending`. If the Feature is abstract, documentation-only, or has untestable outcomes, skip scaffolding and note "No Rehearse stubs generated — reason: …" in the Feature artifact. User can always override the heuristic.
 
@@ -576,14 +576,14 @@ In other words: **the user must have Node.js installed on their machine**. The s
 
 **Open sub-questions for a separate session:**
 
-1. Is a local HTTP server + browser the right UX for SpecScore design sessions, or would simpler alternatives cover the same ground? Candidates:
+1. Is a local HTTP server + browser the right UX for SpecsCore design sessions, or would simpler alternatives cover the same ground? Candidates:
    - **Mermaid / PlantUML embedded in the Feature markdown** — rendered by the user's IDE or a viewer; zero runtime.
    - **SVG fragments committed alongside the Feature** — static artifacts, reviewable in PRs.
    - **Claude Code / Cursor inline image rendering** — platform-native visual return.
    - **Optional companion (keep upstream as-is, opt-in)** — accept the Node dependency only when the user enables it.
    - **Reuse upstream `obra/superpowers` visual companion directly** — if the user has `superpowers` installed alongside our skills, `specstudio:specify` can simply invoke the upstream `brainstorming` skill's visual-companion workflow (or delegate to it) rather than forking/vendoring. Requires: (a) confirming the upstream companion can be triggered standalone without the full `brainstorming` flow, (b) agreeing a contract for where session files land (their `.superpowers/brainstorm/` vs our preferred location), (c) deciding how `specstudio:specify` detects upstream availability (file existence check, skill-registry query). Biggest win: zero maintenance burden on our side. Biggest risk: coupling our skills to an external skill pack's lifecycle.
 2. If we do adopt something server-based, does it need to integrate with an orchestrator (so remote agents can render visuals for a watching user)?
-3. How do visual mockups relate to SpecScore lintable artifacts? (Probably not lintable, live alongside as `spec/features/<slug>/assets/*`.)
+3. How do visual mockups relate to SpecsCore lintable artifacts? (Probably not lintable, live alongside as `spec/features/<slug>/assets/*`.)
 4. Licensing — can we vendor `server.cjs` / `frame-template.html` from `obra/superpowers` under their license, or do we need a clean-room rewrite?
 
 ### 11.2 Other Open
@@ -604,7 +604,7 @@ In other words: **the user must have Node.js installed on their machine**. The s
 | P1 | Draft `skills/ideate/SKILL.md` per outline in §8.1 | ☐ |
 | P1 | Draft `skills/specify/SKILL.md` per outline in §8.2 | ☐ |
 | P1 | Port `frameworks.md` and `refinement-criteria.md` from upstream `idea-refine` (MIT/permissive license permitting) | ☐ |
-| P2 | Port `reviewer-prompt.md` from upstream `brainstorming` and adapt to SpecScore Feature schema | ☐ |
+| P2 | Port `reviewer-prompt.md` from upstream `brainstorming` and adapt to SpecsCore Feature schema | ☐ |
 | P2 | Write `shared/rehearse-heuristic.md` (Q7 implementation rubric) | ☐ |
 | P3 | Visual-companion decision session (Q6) | ☐ |
 | P3 | Draw `supersedes` vs in-place-revision line for lint | ☐ |

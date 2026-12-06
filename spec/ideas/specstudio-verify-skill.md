@@ -57,7 +57,7 @@ A two-week spike that ships skills/verify/SKILL.md plus spec/features/skills/ver
 | Might-be-true | The report path `spec/features/<slug>/_verify/<sha>.md` is the right location vs. `.specscore/verify/<feature>/<sha>.md` (tracked vs. untracked). | Decide at spec time. Tracked makes reports reviewable in PRs; untracked keeps churn out of git history. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `spec/features/skills/verify/` (currently a Draft placeholder) gets fully specified from this Idea.
 - **Existing Features affected:** `spec/features/skills/implement/` — the existing `transition-to-verify` REQ becomes a real handoff once `verify` ships. No spec change needed; behavior change only.

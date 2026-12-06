@@ -6,7 +6,7 @@
 
 ## What needs to ship in specscore-cli
 
-A new lint rule registered against the SpecScore CLI that:
+A new lint rule registered against the SpecsCore CLI that:
 
 1. Targets files matching `spec/ideas/seeds/*.md`.
 2. Recognizes them as the `sidekick-seed` document type.
@@ -20,11 +20,11 @@ A new lint rule registered against the SpecScore CLI that:
 
 ## Why it's not implemented here
 
-This repo (`specstudio-skills`) authors the *contract*. The CLI authors the *enforcement*. Keeping the rule in the CLI repo means every SpecScore project gets the rule by upgrading the CLI, without per-project plumbing.
+This repo (`specstudio-skills`) authors the *contract*. The CLI authors the *enforcement*. Keeping the rule in the CLI repo means every SpecsCore project gets the rule by upgrading the CLI, without per-project plumbing.
 
 ## How to verify the rule is live
 
-After the rule ships in specscore-cli and a SpecScore project upgrades:
+After the rule ships in specscore-cli and a SpecsCore project upgrades:
 
 ```bash
 # Write a fixture seed with an unknown key

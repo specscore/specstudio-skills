@@ -5,7 +5,7 @@ status: Implementing
 
 # Feature: Close
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/close?op=request-change) |
 **Status:** Implementing
 **Date:** 2026-06-16
 **Owner:** alexander.trakhimenok
@@ -14,11 +14,11 @@ status: Implementing
 
 ## Summary
 
-The `close` skill retires a SpecScore artifact — an Idea, Feature, or sidekick seed — by driving the appropriate `specscore <kind> change-status` CLI verb with a `--note` reason, **never** by hand-editing. It gives "retire this artifact" one deliberate home, parallel to `ship` and `recap`. Negative transitions (e.g. `Rejected`) require a reason.
+The `close` skill retires a SpecsCore artifact — an Idea, Feature, or sidekick seed — by driving the appropriate `specscore <kind> change-status` CLI verb with a `--note` reason, **never** by hand-editing. It gives "retire this artifact" one deliberate home, parallel to `ship` and `recap`. Negative transitions (e.g. `Rejected`) require a reason.
 
 ## Problem
 
-SpecScore artifacts reach end-of-life — shipped, superseded, rejected, or parked — but there is no single skill to retire one cleanly. Agents and users hand-edit the body `**Status:**` line or frontmatter `status:`, which (a) skips the CLI state-machine validation (a hand-edit can make an illegal jump silently), (b) forgets index/mirror sync (producing `status-mirror` / `*-index-row-sync` lint errors that then need `migrate`/`--fix` recovery), and (c) violates the SpecScore tenet that every status transition goes through a CLI verb. The *reason* for a closure is also lost unless someone separately edits the body. This was felt directly during seed-queue triage: implemented seeds had no clean close path, and the one closed seed in the wild used a hand-edited `status: completed`.
+SpecsCore artifacts reach end-of-life — shipped, superseded, rejected, or parked — but there is no single skill to retire one cleanly. Agents and users hand-edit the body `**Status:**` line or frontmatter `status:`, which (a) skips the CLI state-machine validation (a hand-edit can make an illegal jump silently), (b) forgets index/mirror sync (producing `status-mirror` / `*-index-row-sync` lint errors that then need `migrate`/`--fix` recovery), and (c) violates the SpecsCore tenet that every status transition goes through a CLI verb. The *reason* for a closure is also lost unless someone separately edits the body. This was felt directly during seed-queue triage: implemented seeds had no clean close path, and the one closed seed in the wild used a hand-edited `status: completed`.
 
 `close` drives the right `specscore <kind> change-status` verb and records the reason in the **same call** (one invocation, two actions). Captured in seed `should-there-be-a-close-lifecycle-skill-that-retires-an`; the seed-kind path depends on the `cli/sidekick/change-status` verb (specscore-cli#72), and the optional/required `--note` behavior depends on the `lifecycle-transitions` `optional-transition-note` / `reason-required-transitions` REQs.
 

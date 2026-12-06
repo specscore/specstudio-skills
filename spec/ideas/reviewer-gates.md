@@ -50,13 +50,13 @@ A focused spike that pins the new schema and wires only `specstudio:specify` to 
 |------|------------|-----------------|
 | Must-be-true | The `(ai, human)` typology (extensible to `lint`, `security`, `ux`, `peer-review-bot`, `third-party-ci`) generalizes without leaking through the abstraction. | At specify time, draft each of those 6 reviewer types as a concrete `gates:` entry. If any type requires bespoke wiring outside the `type` + type-specific-fields shape, the abstraction is overfit and the MVP scope must shrink. |
 | Must-be-true | The `reviewers MUST NOT write to spec/` invariant survives the introduction of `type: human`. | Trace the `type: human` flow: it triggers an approval-phrase wait, not an artifact write. Confirm the existing approval-phrase recognizer (used by `ideate`/`specify`/`plan`) is the exact mechanism. |
-| Should-be-true | `specscore.yaml` is the right config home (not a new file, not per-skill defaults, not `synchestra.yaml`). | Re-read existing `reviewers:` (third-party-integration) and `consilium:` precedent in the SpecScore Repo Config Feature; confirm `unknown-fields-preserved` covers a new top-level `gates:` block. |
+| Should-be-true | `specscore.yaml` is the right config home (not a new file, not per-skill defaults, not `synchestra.yaml`). | Re-read existing `reviewers:` (third-party-integration) and `consilium:` precedent in the SpecsCore Repo Config Feature; confirm `unknown-fields-preserved` covers a new top-level `gates:` block. |
 | Should-be-true | Per-stage segmentation under `gates:` is more readable than a flat `reviewers:` with `applies_to:` scoping. | At specify time, write the same three-reviewer example in both shapes side-by-side; pick the one that reads cleaner with a 5-second scan. |
-| Should-be-true | Pre-launch supersede with no `gates:` fallback is acceptable for adopters who haven't yet wired anything. | This repo has no `gates:` block today and no real adopters; verify before approval that no other consumer in the SpecScore org depends on the old flat `reviewers:` schema. |
+| Should-be-true | Pre-launch supersede with no `gates:` fallback is acceptable for adopters who haven't yet wired anything. | This repo has no `gates:` block today and no real adopters; verify before approval that no other consumer in the SpecsCore org depends on the old flat `reviewers:` schema. |
 | Might-be-true | Serial reviewer dispatch is adequate for typical reviewer counts (≤4 per gate). | Post-MVP: measure real run-time on a Feature with 3 ai + 1 human reviewer; if cumulative latency dominates the gate, follow-on Idea for parallel dispatch. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `reviewer-gates` (schema + semantics + dispatch contract — supersedes the `reviewers:` parts of `third-party-integration`), `specify-uses-reviewer-gates` (wires `specstudio:specify` to consume the new schema; supersedes `reviewer-subagent-required`, `reviewer-baseline-blockers`, `reviewer-extension-hook`, `reviewer-composition`, and `user-approval-required` REQs in the [`specify`](../features/skills/specify/README.md) Feature).
 - **Existing Features affected:**
@@ -64,7 +64,7 @@ A focused spike that pins the new schema and wires only `specstudio:specify` to 
   - [`specify`](../features/skills/specify/README.md) — five REQs superseded; the User Review Gate section is removed in favor of `type: human` reviewer dispatch.
   - [`plan`](../features/skills/plan/README.md) — same shape as `specify`; explicit wiring deferred to a follow-on Idea.
   - [`review` (Draft)](../features/skills/review/README.md) — slated for archival on this Idea's approval; no replacement skill needed because reviews become stage-internal.
-- **Dependencies:** SpecScore Repo Config's `unknown-fields-preserved` requirement (relied on; no change). `specstudio:specify` already ships with reviewer-dispatch logic; wiring is a rewrite of internals, not a greenfield build.
+- **Dependencies:** SpecsCore Repo Config's `unknown-fields-preserved` requirement (relied on; no change). `specstudio:specify` already ships with reviewer-dispatch logic; wiring is a rewrite of internals, not a greenfield build.
 
 ## Open Questions
 

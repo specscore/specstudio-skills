@@ -2,11 +2,11 @@
 captured_by: user
 status: queued
 ---
-# specstudio lint-rules contract is stale against specscore CLI 0.18.0 — F-003/F-004 do not exist and their stated AC semantics invert canonical SpecScore
+# specstudio lint-rules contract is stale against specscore CLI 0.18.0 — F-003/F-004 do not exist and their stated AC semantics invert canonical SpecsCore
 
 ## Problem
 
-`skills/shared/specscore-lint-rules.md` and `skills/specify/SKILL.md` assert lint rules that **do not exist** and whose semantics **invert** canonical SpecScore. An agent following `specstudio:specify` literally produces a non-canonical Feature the real linter flags.
+`skills/shared/specscore-lint-rules.md` and `skills/specify/SKILL.md` assert lint rules that **do not exist** and whose semantics **invert** canonical SpecsCore. An agent following `specstudio:specify` literally produces a non-canonical Feature the real linter flags.
 
 Verified against specscore CLI 0.18.0 and `specscore/specscore@main`:
 
@@ -21,7 +21,7 @@ The contract's escape hatch ("when this contract diverges, that repo wins") only
 
 ## Suggested direction
 
-Reconcile both files with canonical SpecScore: ACs are abstract prose bundling ≥2 REQs via `**Requirements:**`; GIVEN/WHEN/THEN belongs to `_tests/` Scenarios with `**Validates:**`. Fix specify's AC-format section, verification checklist, and red flags; correct the `U-002` and front-matter claims.
+Reconcile both files with canonical SpecsCore: ACs are abstract prose bundling ≥2 REQs via `**Requirements:**`; GIVEN/WHEN/THEN belongs to `_tests/` Scenarios with `**Validates:**`. Fix specify's AC-format section, verification checklist, and red flags; correct the `U-002` and front-matter claims.
 
 Longer term, derive the rule table from the CLI's rule registry — or drop rule IDs and point at the canonical spec — rather than hand-maintaining a mirror that rots silently. The fabricated `F-003`/`F-004` IDs show the mirror has no verification pressure on it.
 

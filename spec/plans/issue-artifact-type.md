@@ -1,3 +1,8 @@
+---
+format: https://specscore.md/plan-specification
+status: Approved
+---
+
 # Plan: Issue Artifact Type
 
 **Status:** Approved
@@ -80,7 +85,7 @@ When `affected_component` is present, validate that `spec/features/<value>/READM
 
 **Verifies:** issue-artifact-type#ac:root-index-required-when-issues-present, issue-artifact-type#ac:feature-scoped-index-required-when-issues-present, issue-artifact-type#ac:index-missing-required-column-rejected
 
-Three index rules in one task because they share index-artifact validation infrastructure: (a) when `spec/issues/` contains ≥1 issue artifact, `spec/issues/README.md` MUST exist and conform to the SpecScore Index Artifact schema (`type: index`, `**Status:** Stable`, a `## Contents` table, an `## Open Questions` section); (b) when `spec/features/<feature-slug>/issues/` contains ≥1 issue, the analog Feature-scoped `issues/README.md` MUST exist and conform; (c) each `issues/README.md` Contents table MUST have these columns in this order: `Slug`, `Title`, `Status`, `Severity`, `Captured`. Empty directories don't require a README. New rules: `I-013` (root-index-required), `I-014` (feature-scoped-index-required), `I-015` (index-columns).
+Three index rules in one task because they share index-artifact validation infrastructure: (a) when `spec/issues/` contains ≥1 issue artifact, `spec/issues/README.md` MUST exist and conform to the SpecsCore Index Artifact schema (`type: index`, `**Status:** Stable`, a `## Contents` table, an `## Open Questions` section); (b) when `spec/features/<feature-slug>/issues/` contains ≥1 issue, the analog Feature-scoped `issues/README.md` MUST exist and conform; (c) each `issues/README.md` Contents table MUST have these columns in this order: `Slug`, `Title`, `Status`, `Severity`, `Captured`. Empty directories don't require a README. New rules: `I-013` (root-index-required), `I-014` (feature-scoped-index-required), `I-015` (index-columns).
 
 ## Open Questions
 

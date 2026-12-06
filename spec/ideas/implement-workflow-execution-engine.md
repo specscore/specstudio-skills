@@ -53,7 +53,7 @@ In-session implement only: one predefined Workflow script, invoked once per exec
 | Might-be-true | Workflow agents should each run in `isolation: 'worktree'` (collecting patches the skill integrates post-gate) rather than racing on a shared host index. | Spike both: shared-index concurrent `git add` vs worktree-per-agent with patch collection; compare for index-lock races and integration complexity. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a `workflow-driven-batch-execution` Feature defining the skill↔Workflow contract (what the skill passes as `args`, what the Workflow returns), the Workflow's side-effect-free-on-git guarantee, and the per-batch-invocation gate seam.
 - **Existing Features affected:** `specstudio-implement-skill` (its within-batch dispatch/collect/conflict-detect/lint steps move from skill prose into the Workflow; the skill retains parsing, batching, gates, and the loop); `reviewer-gates` (the pre_commit/pre_push gates remain skill-side, evaluated between Workflow calls).

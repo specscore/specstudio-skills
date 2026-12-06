@@ -94,16 +94,16 @@ Staging should therefore be manifest-based. Each skill tracks the paths it touch
 | Might-be-true | Users will want named workflow presets such as `manual`, `local-auto`, and `feature-branch-auto`. | Keep presets out of the core contract initially; add them later only if raw policy config proves repetitive. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a shared `change-publication-policy` Feature, likely under `spec/features/change-publication-policy/`, plus follow-on wiring Features for each consumer skill if the first Feature stays contract-only.
 - **Existing Features affected:** [`skills/ideate`](../features/skills/ideate/README.md), [`skills/specify`](../features/skills/specify/README.md), [`skills/plan`](../features/skills/plan/README.md), [`skills/implement`](../features/skills/implement/README.md), [`skills/verify`](../features/skills/verify/README.md), and [`skills/recap`](../features/skills/recap/README.md) all currently describe staging/commit handoff behavior directly. The [`init`](../features/skills/init/README.md) Feature may also be affected if it should scaffold default project policy in `specscore.yaml`.
-- **Dependencies:** the canonical SpecScore repo config contract for `specscore.yaml`, the existing event vocabulary in [`skills/shared/events.md`](../../skills/shared/events.md), and Plan/task metadata parsing in the `specscore` CLI if per-task override lines become canonical.
+- **Dependencies:** the canonical SpecsCore repo config contract for `specscore.yaml`, the existing event vocabulary in [`skills/shared/events.md`](../../skills/shared/events.md), and Plan/task metadata parsing in the `specscore` CLI if per-task override lines become canonical.
 - **Cross-repo ownership:** the config schema and any deterministic CLI helpers belong in the main `specscore` repo; the SpecStudio skill docs in this repo own the conversational policy application and git-intent safeguards.
 
 ## Open Questions
 
-- **User config location.** Should user defaults live in a SpecScore-specific file under the user's home directory, in platform agent config, or in git config? Lean: SpecScore user config, with future git-config bridge if users ask for it.
+- **User config location.** Should user defaults live in a SpecsCore-specific file under the user's home directory, in platform agent config, or in git config? Lean: SpecsCore user config, with future git-config bridge if users ask for it.
 - **Session override syntax.** Should session settings be natural-language only ("for this session, auto-commit but don't push"), a CLI-style flag, or a durable ephemeral file? Lean: natural-language/session memory inside the skill, surfaced in the resolved-policy summary before action.
 - **First-run prompt shape.** Should the no-config prompt ask both questions at once (workflow choice plus save scope), or first ask workflow choice and then ask whether to save it? Lean: one batched prompt so users can choose `stage` + `session` quickly without a second interruption.
 - **Per-command naming.** Should config keys be bare command names (`implement`) like `gates.specify`, or fully qualified names (`specstudio:implement`) to avoid cross-plugin collisions? Reviewer gates chose bare names for MVP; reuse that unless a collision becomes concrete.

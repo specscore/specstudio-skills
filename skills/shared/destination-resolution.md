@@ -4,7 +4,7 @@
 
 ## Purpose
 
-When a skill (currently `specstudio:sidekick`; future skills MAY adopt the same pattern) detects that the user's workspace contains multiple SpecScore-managed repos, it MUST ask the host AI agent to deliberate about which repo the artifact belongs in *before* writing. This file holds the prompt template the skill substitutes candidate-repo identity signals into.
+When a skill (currently `specstudio:sidekick`; future skills MAY adopt the same pattern) detects that the user's workspace contains multiple SpecsCore-managed repos, it MUST ask the host AI agent to deliberate about which repo the artifact belongs in *before* writing. This file holds the prompt template the skill substitutes candidate-repo identity signals into.
 
 Two audiences read this file:
 
@@ -21,7 +21,7 @@ The calling skill substitutes `<seed-one-liner>` with the user's actual one-line
 
 > You are writing a sidekick seed for the one-liner: **`<seed-one-liner>`**.
 >
-> The current workspace contains multiple SpecScore-managed repos (listed in section (b) below). Before the seed is written to disk, deliberate about which repo this idea belongs in. Consider:
+> The current workspace contains multiple SpecsCore-managed repos (listed in section (b) below). Before the seed is written to disk, deliberate about which repo this idea belongs in. Consider:
 >
 > 1. The seed's content — what subject area does it touch?
 > 2. Each candidate repo's identity signals — its `project.repo` value and the names of its top-level Feature directories under `spec/features/*/`.

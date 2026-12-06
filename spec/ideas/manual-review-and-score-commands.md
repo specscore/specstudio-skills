@@ -29,7 +29,7 @@ The reframed reviewer use case — *a BA or developer wants AI feedback on a dra
 
 Two readings of feedback surface in that day — *"did I just break something?"* (a quick check while iterating) and *"is this good enough?"* (a readiness assessment). The original direction split these into two commands (`/review` and `/score`). They are now **unified into one**: once a reviewer run yields an A–F **grade** and `Approved` is *defined* as `grade ≥ threshold` (configurable, default `B`), the quick check and the readiness assessment are the same output read against a cutoff. One command suffices — and because the grade + threshold live in the shared `reviewer-gates` layer, the manual and automatic paths can never disagree.
 
-A literal `/score` also closes the "Score" half of the SpecScore brand: the score the name implies becomes something the tool returns.
+A literal `/score` also closes the "Score" half of the SpecsCore brand: the score the name implies becomes something the tool returns.
 
 ## Recommended Direction
 
@@ -90,7 +90,7 @@ If `/score` cannot produce the same grade/verdict on the same artifact as the pr
 | Should-be-true | AI-only default for manual invocation is acceptable; users do not expect manual `/score` to suspend waiting for human reviewers. | Solicit qualitative feedback from the first reviewers using the skill in the first month. If users are surprised that `type: human` entries are skipped, the silent-skip is wrong; a warning may be the right shape. |
 | Might-be-true | `/score --badge` with `-r` becomes the README-badge mechanism once the `reviewer-gates` grade lands. | Defer; validate only after the grade aggregation ships and at least one rubric revision. Premature validation here biases the rubric toward badge optics over reviewer utility. |
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a single `score-command` Feature (the manual `/score` surface). No second command — grade, persistence (`--save`), and badge (`--badge`) are flags on the one command, not a separate skill.
 - **Existing Features affected:** depends on the [Reviewer Gates Feature](../features/reviewer-gates/README.md), which must add the **grade as verdict currency**: the findings → A–F aggregation function and the configurable Approve threshold (default `B`). `/score` consumes that and carries no grade logic of its own. The default reviewer shape — one multi-role-aware reviewer per stage, with a multi-agent panel opt-in via the reviewer list — is also a reviewer-gates concern.

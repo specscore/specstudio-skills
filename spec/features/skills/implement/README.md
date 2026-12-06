@@ -5,7 +5,7 @@ status: Implementing
 
 # Feature: Implement Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/implement?op=request-change) |
 
 **Status:** Implementing
 **Source Ideas:** specstudio-implement-skill
@@ -13,7 +13,7 @@ status: Implementing
 
 ## Summary
 
-The `specstudio:implement` skill turns an approved SpecScore Plan into focused, AC-traceable source-code changes by dispatching one subagent per task in parallel batches computed from the Plan's `**Depends-On:**` dependency graph. The skill stages all changes via `git add` by default, provides the user a structured `Verifies:` commit-message trailer template, supports an explicit per-batch commit-on-behalf override, and gates batch progression on explicit per-batch user approval of the consolidated staged diff. Implementation lives at [`skills/implement/`](../../../../skills/implement/).
+The `specstudio:implement` skill turns an approved SpecsCore Plan into focused, AC-traceable source-code changes by dispatching one subagent per task in parallel batches computed from the Plan's `**Depends-On:**` dependency graph. The skill stages all changes via `git add` by default, provides the user a structured `Verifies:` commit-message trailer template, supports an explicit per-batch commit-on-behalf override, and gates batch progression on explicit per-batch user approval of the consolidated staged diff. Implementation lives at [`skills/implement/`](../../../../skills/implement/).
 
 **Provenance.** This Feature follows the architectural shape established by `specstudio:specify` and `specstudio:plan` (same `<HARD-GATE>` pattern, same body-metadata schema, same lint → reviewer → user gate sequence, same auto-stage-on-create discipline) and adapts the parallel-dispatch model proven by `superpowers:subagent-driven-development` and `superpowers:dispatching-parallel-agents` to the per-batch checkpointed cadence SpecStudio requires. The departures from those upstream skills — staged-by-default batches with an explicit commit-on-behalf override instead of commit-per-task, per-batch user gate instead of continuous execution — are deliberate and documented in the source Idea.
 

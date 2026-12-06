@@ -1,9 +1,9 @@
 # `specify` skill
 
-The `specstudio:specify` Claude Code skill — turns an approved SpecScore Idea, or a clear buildable intent, into a lint-clean SpecScore Feature with `Given / When / Then` acceptance criteria.
+The `specstudio:specify` Claude Code skill — turns an approved SpecsCore Idea, or a clear buildable intent, into a lint-clean SpecsCore Feature with `Given / When / Then` acceptance criteria.
 
 - **Skill manifest:** [`SKILL.md`](./SKILL.md) — the canonical, machine-readable skill definition.
-- **Feature specification:** [`spec/features/skills/specify/`](../../spec/features/skills/specify/README.md) — the SpecScore Feature this skill implements.
+- **Feature specification:** [`spec/features/skills/specify/`](../../spec/features/skills/specify/README.md) — the SpecsCore Feature this skill implements.
 - **Skills index:** [`../README.md`](../README.md) — all SpecStudio skills with status and lifecycle position.
 
 ## What it does

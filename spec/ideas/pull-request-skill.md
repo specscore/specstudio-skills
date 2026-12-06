@@ -53,7 +53,7 @@ A single-skill, current-branch flow: pre-flight the branch, fire the pull-reques
 | Might-be-true | Teams will want an AI PR-description / diff-sanity reviewer distinct from the spec/score reviewers. | Defer; observe whether projects configure a `type: ai` entry on the PR gate. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a `skills/pull-request` Feature (gate-and-create-one-PR); a slim `pull_request:` config schema (delegate override), likely folded into an existing config Feature.
 - **Existing Features affected:** `reviewer-gates` (a new gate-point event key on the `gates:` map, but no new reviewer type); `flexible-lifecycle-flows` (a non-terminal PR node before `ship`); `change-publication-policy` (the `pull_request.created` checkpoint); `third-party-integration` (the optional delegate handoff contract, shared with ship).

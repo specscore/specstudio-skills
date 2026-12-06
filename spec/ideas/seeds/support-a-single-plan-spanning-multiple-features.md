@@ -4,7 +4,7 @@ status: queued
 ---
 # Support a single Feature-sourced Plan spanning multiple Features
 
-**Problem.** A SpecScore Plan is single-source (`**Source Feature:**` = one Feature). Tightly-coupled clusters — e.g. a parent engine Feature plus thin verb child Features that ship together and share one package — must be split into N Plans, losing one coherent build sequence. Surfaced while planning the `cli/consilium` group (parent + verdict/roster/config) in specscore-cli.
+**Problem.** A SpecsCore Plan is single-source (`**Source Feature:**` = one Feature). Tightly-coupled clusters — e.g. a parent engine Feature plus thin verb child Features that ship together and share one package — must be split into N Plans, losing one coherent build sequence. Surfaced while planning the `cli/consilium` group (parent + verdict/roster/config) in specscore-cli.
 
 **What blocks it:** (1) single-valued `**Source Feature:**` field; (2) lint `P-001` AC-coverage validates against one source — would need to union ACs across all declared sources; (3) reviewer blocker #5 "hidden multi-source scope"; (4) 1:1 Feature↔Plan lifecycle/status sync; (5) plans index renders one source.
 

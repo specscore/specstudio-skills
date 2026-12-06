@@ -1,7 +1,7 @@
 ---
 name: verify
 description: |
-  Consumes an approved SpecScore Feature and produces a machine-checkable
+  Consumes an approved SpecsCore Feature and produces a machine-checkable
   per-AC verdict report at spec/features/<feature-slug>/_verify/<sha>.md.
   Walks `git log` for the `Verifies:` commit-message trailer per AC,
   dispatches one built-in AI subagent per mapped AC (serial, not parallel),
@@ -15,7 +15,7 @@ aliases: [verify]
 
 # Verify
 
-Turn an approved SpecScore Feature plus its `Verifies:` commit trailers into a per-AC verdict report. Close the SpecStudio pipeline's verify slot so `recap` has an honest gate to consume.
+Turn an approved SpecsCore Feature plus its `Verifies:` commit trailers into a per-AC verdict report. Close the SpecStudio pipeline's verify slot so `recap` has an honest gate to consume.
 
 ## Hard Gate
 
@@ -375,7 +375,7 @@ When the subagent returns malformed responses twice in a row, the skill records 
 
 ## References
 
-- [Feature: Verify Skill](../../spec/features/skills/verify/README.md) — the SpecScore Feature this skill implements.
+- [Feature: Verify Skill](../../spec/features/skills/verify/README.md) — the SpecsCore Feature this skill implements.
 - [Feature: Implement Skill](../../spec/features/skills/implement/README.md) — the upstream Feature whose `Verifies:` commit-message trailer this skill consumes.
 - [Plan: Verify Skill MVP](../../spec/plans/verify.md) — the seven-task plan this skill realizes.
 - [philosophy.md](../shared/philosophy.md) — shared tenets.

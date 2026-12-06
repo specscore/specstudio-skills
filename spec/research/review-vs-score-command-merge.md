@@ -40,7 +40,7 @@ artifact"); the other two axes become flags.
 
 - It is the superset; the binary verdict is *derivable* from a grade
   (any `Blocker` finding, or grade below threshold → "not passing").
-- It closes the "Score" half of the **SpecScore** brand — the score the name
+- It closes the "Score" half of the **SpecsCore** brand — the score the name
   implies becomes something the tool returns.
 - One command to learn instead of "which one do I run?"
 

@@ -57,7 +57,7 @@ A single-Feature ship skill: pre-flight on one Feature, run a new 'gates: ship.r
 | Might-be-true | Teams will want an AI release-readiness reviewer distinct from the spec/score reviewer. | Defer; observe whether projects configure one. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** a real `skills/ship` Feature replacing the Draft placeholder; possibly a small `ship:`-config Feature (or fold the schema into an existing config Feature).
 - **Existing Features affected:** `reviewer-gates` (new `ship.ready` stage and likely a new reviewer `type`); `flexible-lifecycle-flows` (add the `recap → ship` terminal node); `change-publication-policy` (the `ship.completed` checkpoint); `third-party-integration` (the delegate handoff contract).

@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Sidekick Consilium
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-consilium?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-05-18
@@ -25,7 +25,7 @@ The non-negotiable requirement: the verdict gate must remain *deterministic*. LL
 
 ### Departures from the source Idea
 
-The sub-Idea ([`sidekick-consilium`](../../ideas/sidekick-consilium.md)) listed three new Features in its SpecScore Integration section: the skill, the `consilium-review` task type (cross-repo: synchestra), and the `specscore consilium verdict` subcommand (cross-repo: specscore-cli). This Feature consolidates all three into one in-repo Feature: the cross-repo work is *contracted* here as REQs (so the contract has a single canonical home), with the *implementation* tracked via companion plan stubs at plan time. This matches the Phase 0 precedent (`sidekick-capture` Feature contracted the `seed-lint-rule`; specscore-cli#6 tracks the implementation).
+The sub-Idea ([`sidekick-consilium`](../../ideas/sidekick-consilium.md)) listed three new Features in its SpecsCore Integration section: the skill, the `consilium-review` task type (cross-repo: synchestra), and the `specscore consilium verdict` subcommand (cross-repo: specscore-cli). This Feature consolidates all three into one in-repo Feature: the cross-repo work is *contracted* here as REQs (so the contract has a single canonical home), with the *implementation* tracked via companion plan stubs at plan time. This matches the Phase 0 precedent (`sidekick-capture` Feature contracted the `seed-lint-rule`; specscore-cli#6 tracks the implementation).
 
 ## Behavior
 
@@ -227,7 +227,7 @@ After the arbiter sets the verdict and the scribe produces its paragraph, the sk
 - A second line linking to the orchestrator task for the structured payload
 - The scribe's prose paragraph
 
-Placement of the new section follows the same rules as Phase 0's `## Sidekick Seeds Generated` back-link (REQ `back-link-section-format` in `sidekick-capture`): immediately before the SpecScore footer line if present, else end-of-file. If a `## Consilium Verdict` section already exists from a prior run (rare — would only happen if a seed was re-enqueued), it MUST be replaced in place, NOT duplicated.
+Placement of the new section follows the same rules as Phase 0's `## Sidekick Seeds Generated` back-link (REQ `back-link-section-format` in `sidekick-capture`): immediately before the SpecsCore footer line if present, else end-of-file. If a `## Consilium Verdict` section already exists from a prior run (rare — would only happen if a seed was re-enqueued), it MUST be replaced in place, NOT duplicated.
 
 #### REQ: consilium-review-task-lifecycle
 
@@ -487,7 +487,7 @@ The calibration set is constructed by the implementer: 5 known-strong seeds, 5 k
 
 **Given** a seed at `spec/ideas/seeds/<slug>.md` and a successful pipeline completion against it
 **When** the seed file is read after the pipeline
-**Then** the seed contains a `## Consilium Verdict` section positioned immediately before the SpecScore footer line; the section's first line is `**Verdict:** <verdict-enum> (<YYYY-MM-DD>)`; the second line links to the orchestrator task; the rest is the scribe's prose paragraph.
+**Then** the seed contains a `## Consilium Verdict` section positioned immediately before the SpecsCore footer line; the section's first line is `**Verdict:** <verdict-enum> (<YYYY-MM-DD>)`; the second line links to the orchestrator task; the rest is the scribe's prose paragraph.
 
 ### AC: reviewed-event-emitted-on-success (verifies REQ:event-reviewed-emitted)
 

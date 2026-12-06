@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Recap Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/recap?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-05-22
@@ -15,7 +15,7 @@ status: Approved
 
 ## Summary
 
-The `specstudio:recap` skill consumes an approved SpecScore Feature plus the latest `specstudio:verify` report at HEAD and produces a per-AC drift report: for each acceptance criterion, it dispatches a built-in AI subagent that compares what the spec asks for against what the commits actually delivered, and classifies the divergence as `no-drift`, `spec-tighter-than-code`, `code-tighter-than-spec`, or `contradiction`. The aggregated report lands at `spec/features/<feature-slug>/_recap/<sha>.md` with a grep-friendly YAML summary block at the top, mirroring verify's layout. The skill closes the pipeline's recap slot so `review` and `ship` have an honest drift gate to consume. Implementation lives at `skills/recap/`.
+The `specstudio:recap` skill consumes an approved SpecsCore Feature plus the latest `specstudio:verify` report at HEAD and produces a per-AC drift report: for each acceptance criterion, it dispatches a built-in AI subagent that compares what the spec asks for against what the commits actually delivered, and classifies the divergence as `no-drift`, `spec-tighter-than-code`, `code-tighter-than-spec`, or `contradiction`. The aggregated report lands at `spec/features/<feature-slug>/_recap/<sha>.md` with a grep-friendly YAML summary block at the top, mirroring verify's layout. The skill closes the pipeline's recap slot so `review` and `ship` have an honest drift gate to consume. Implementation lives at `skills/recap/`.
 
 ## Problem
 
@@ -119,7 +119,7 @@ After writing the report, the skill MUST stage it with `git add spec/features/<f
 
 #### REQ: report-index-readme
 
-The skill MUST create `spec/features/<feature-slug>/_recap/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_recap/` directory. The README MUST follow SpecScore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verify revision | Drift summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.md/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
+The skill MUST create `spec/features/<feature-slug>/_recap/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_recap/` directory. The README MUST follow SpecsCore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verify revision | Drift summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.md/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
 
 ### Exit semantics
 

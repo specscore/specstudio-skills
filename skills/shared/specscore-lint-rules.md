@@ -1,10 +1,10 @@
-# SpecScore Lint Rules Assumed by SDD Skills
+# SpecsCore Lint Rules Assumed by SDD Skills
 
 **Status:** Contract (skills depend on these; changes require a coordinated update)
 
 Both `specstudio:ideate` and `specstudio:specify` assume `specscore spec lint` enforces the rules below. Skills invoke lint as a verification step — if any rule here changes, the corresponding skill checklist step may need to update.
 
-The rules below are SpecStudio's **expectation** of canonical SpecScore lint behavior — they describe the canonical SpecScore artifact shape (no YAML front-matter; bold-prefixed body metadata; title-prefix dispatch keys). The authoritative spec is the SpecScore feature tree at [`specscore/specscore`](https://github.com/specscore/specscore); when this contract diverges, that repo wins.
+The rules below are SpecStudio's **expectation** of canonical SpecsCore lint behavior — they describe the canonical SpecsCore artifact shape (no YAML front-matter; bold-prefixed body metadata; title-prefix dispatch keys). The authoritative spec is the SpecsCore feature tree at [`specscore/specscore`](https://github.com/specscore/specscore); when this contract diverges, that repo wins.
 
 ## Lint CLI Contract
 
@@ -12,7 +12,7 @@ The rules below are SpecStudio's **expectation** of canonical SpecScore lint beh
 - `specscore spec lint` (no arg) — whole-tree mode, scans `spec/**`.
 - Dispatches per-artifact rule sets based on the **title prefix** (`# Idea: …`, `# Feature: …`, `# Plan: …`). The artifact's canonical id is the filename slug (no separate `id:` field).
 
-## Universal Rules (all SpecScore artifacts)
+## Universal Rules (all SpecsCore artifacts)
 
 | ID | Rule | Severity |
 |---|---|---|
@@ -49,7 +49,7 @@ The rules below are SpecStudio's **expectation** of canonical SpecScore lint beh
 | F-004 | Each acceptance criterion uses `Given / When / Then` format | error |
 | F-005 | `**Status:**` ∈ {`Draft`, `Under Review`, `Approved`, `Implementing`, `Stable`, `Deprecated`} | error |
 | F-006 | If `**Supersedes:**` references another Feature, that Feature exists and has `**Status:** Deprecated` | error |
-| F-007 | Required sections present per the SpecScore Feature spec (Summary, Problem, Behavior, Acceptance Criteria, Open Questions) | error |
+| F-007 | Required sections present per the SpecsCore Feature spec (Summary, Problem, Behavior, Acceptance Criteria, Open Questions) | error |
 | oq-section | The canonical questions heading is `## Open Questions`; the legacy `## Outstanding Questions` is rejected and migrated by `specscore spec lint --fix` | error |
 
 ## Plan-Specific Rules (`# Plan: …`)

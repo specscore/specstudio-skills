@@ -61,7 +61,7 @@ A convention update plus representative conversion: revise shared/cli-detection.
 | Might-be-true | Authors will not miss an inline schema reference once it is removed, because running the scaffold once — or opening the per-type specification page — shows the shape and section semantics | Convert the three MVP skills; ask a maintainer to author an artifact with the converted skills and report whether the missing inline schema hurt |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** Likely none new — this revises the existing `cli-detection-convention` (the *Optional* class's fallback disappears for artifact creation) and edits the producer skills. A new shared rule may live in `skills/shared/cli-detection.md` rather than as its own Feature. Confirm at spec time.
 - **Existing Features affected:** `cli-detection-convention` (response table gains a "CLI-required for creation, install-then-retry on 127" rule); producer skills `ideate`, `sidekick`, `specify`, `plan`, `init` (fallback + embedded schema sections deleted; install-then-retry wired in).

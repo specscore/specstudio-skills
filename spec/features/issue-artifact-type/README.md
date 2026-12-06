@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Issue Artifact Type
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/issue-artifact-type?op=request-change) |
 **Status:** Stable
 **Date:** 2026-05-22
 **Owner:** alexandertrakhimenok
@@ -14,11 +14,11 @@ status: Stable
 
 ## Summary
 
-Introduces `issue` as a top-level SpecScore artifact type for reported observations of broken behavior. Defines the frontmatter schema, required body sections, dual-location path convention (root + Feature-scoped), the four-state lifecycle, and the `I-` lint rule namespace. Foundation Feature — no GitHub dependency, no sidekick changes; scope is the artifact itself.
+Introduces `issue` as a top-level SpecsCore artifact type for reported observations of broken behavior. Defines the frontmatter schema, required body sections, dual-location path convention (root + Feature-scoped), the four-state lifecycle, and the `I-` lint rule namespace. Foundation Feature — no GitHub dependency, no sidekick changes; scope is the artifact itself.
 
 ## Problem
 
-SpecScore today has no first-class artifact for reported issues. The closest neighbor — `sidekick-seed` under `spec/ideas/seeds/` — is idea-shaped: deliberated by the consilium, promoted to Ideas, then to Features. Reported issues have an opposite lifecycle: investigated, resolved, or rejected. Forcing them through the idea pipeline either rubber-stamps them (waste of consilium tokens) or worse, votes them down on cost-benefit grounds (catastrophic — broken behavior isn't a feature request). This Feature creates the right-shaped artifact and lets the rest of the system route to it.
+SpecsCore today has no first-class artifact for reported issues. The closest neighbor — `sidekick-seed` under `spec/ideas/seeds/` — is idea-shaped: deliberated by the consilium, promoted to Ideas, then to Features. Reported issues have an opposite lifecycle: investigated, resolved, or rejected. Forcing them through the idea pipeline either rubber-stamps them (waste of consilium tokens) or worse, votes them down on cost-benefit grounds (catastrophic — broken behavior isn't a feature request). This Feature creates the right-shaped artifact and lets the rest of the system route to it.
 
 ## Behavior
 
@@ -102,11 +102,11 @@ Each location that contains issues has an index. Indexes follow the existing `in
 
 #### REQ: issue-root-index-required
 
-When `spec/issues/` contains one or more `issue` artifacts, the system MUST require `spec/issues/README.md` to exist and conform to the SpecScore Index Artifact schema (`type: index`, `**Status:** Stable`, a `## Contents` table, an `## Outstanding Questions` section). An empty `spec/issues/` directory does not require a README.
+When `spec/issues/` contains one or more `issue` artifacts, the system MUST require `spec/issues/README.md` to exist and conform to the SpecsCore Index Artifact schema (`type: index`, `**Status:** Stable`, a `## Contents` table, an `## Outstanding Questions` section). An empty `spec/issues/` directory does not require a README.
 
 #### REQ: issue-feature-scoped-index-required
 
-When `spec/features/<feature-slug>/issues/` contains one or more `issue` artifacts, the system MUST require `spec/features/<feature-slug>/issues/README.md` to exist and conform to the SpecScore Index Artifact schema. An empty Feature-scoped `issues/` directory does not require a README.
+When `spec/features/<feature-slug>/issues/` contains one or more `issue` artifacts, the system MUST require `spec/features/<feature-slug>/issues/README.md` to exist and conform to the SpecsCore Index Artifact schema. An empty Feature-scoped `issues/` directory does not require a README.
 
 #### REQ: issue-index-contents-columns
 
