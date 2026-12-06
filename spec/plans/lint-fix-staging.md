@@ -1,3 +1,8 @@
+---
+format: https://specscore.md/plan-specification
+status: Implemented
+---
+
 # Plan: Stage lint --fix changes from the CLI fixed-files report
 
 **Status:** Implemented

@@ -27,6 +27,10 @@ SpecStudio ships as a set of Claude Code skills, one per phase of the spec-drive
 | [`recap/`](recap/README.md) | Summarize what was built against what was specified; surface spec↔code drift. |
 | [`review/`](review/README.md) | Multi-axis code review of an implementation against the Feature it claims to satisfy. |
 | [`ship/`](ship/README.md) | Pre-launch checklist gated on `verify` and `review` having passed. |
+| [close](close/README.md) | TODO: Add description. |
+| [init](init/README.md) | TODO: Add description. |
+| [lint-fix-staging](lint-fix-staging/README.md) | TODO: Add description. |
+| [pull-request](pull-request/README.md) | TODO: Add description. |
 
 ### ideate
 

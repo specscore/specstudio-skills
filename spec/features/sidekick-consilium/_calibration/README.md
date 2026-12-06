@@ -3,6 +3,9 @@
 | Child | Description |
 |---|---|
 | [ambiguous](ambiguous/README.md) | TODO: Add description. |
+| [out-of-domain](out-of-domain/README.md) | TODO: Add description. |
+| [strong](strong/README.md) | TODO: Add description. |
+| [weak](weak/README.md) | TODO: Add description. |
 
 # Sidekick Consilium Calibration Set
 
