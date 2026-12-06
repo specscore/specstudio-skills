@@ -1,8 +1,8 @@
 ---
 name: specify
 description: |
-  Turns an approved SpecScore Idea (or a clear buildable intent) into a
-  SpecScore Feature with requirements and Given/When/Then acceptance
+  Turns an approved SpecsCore Idea (or a clear buildable intent) into a
+  SpecsCore Feature with requirements and Given/When/Then acceptance
   criteria at spec/features/<slug>/. Gates implementation — no code,
   plans, or scaffolding until the Feature is lint-clean and
   user-approved. Optionally scaffolds Rehearse test stubs.
@@ -13,7 +13,7 @@ aliases: [specify]
 
 # Specify
 
-Turn approved intent into a lintable, testable SpecScore Feature.
+Turn approved intent into a lintable, testable SpecsCore Feature.
 
 ## Hard Gate
 
@@ -29,7 +29,7 @@ This applies to **every** Feature, regardless of perceived simplicity. The only 
 
 ## When to Use
 
-- A SpecScore Idea is `Approved` and ready to become a Feature.
+- A SpecsCore Idea is `Approved` and ready to become a Feature.
 - User has a clear, high-conviction buildable intent (may skip `specstudio:ideate`).
 - Behavior of an existing Feature needs to change — **revise in place** (see [path-conventions.md](../shared/path-conventions.md)).
 

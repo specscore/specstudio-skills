@@ -16,7 +16,7 @@
 ## Mechanics
 
 - Every generated page carries `generated-from: [fact query] · as-of: timestamp · regenerate: command`. A generated page found edited by hand is a **lint error** (the CLI already has the lint muscle for this).
-- Narrative blocks live in git as SpecScore artifacts; Studio ingests them as class-3 facts. Editing happens via the normal repo/CLI flow — Studio links to the edit surface, keeping git the audit trail.
+- Narrative blocks live in git as SpecsCore artifacts; Studio ingests them as class-3 facts. Editing happens via the normal repo/CLI flow — Studio links to the edit surface, keeping git the audit trail.
 - **README policy** for repos: a thin generated header (what this implements, deploy method, gotchas — projected) + hand-written body. The header's honesty is Studio-enforced; the body is human.
 - Retirement path for existing docs: each hand-maintained table/list found in the dataset gets classified — *projection candidate* (replace with generated block), *narrative* (keep), *dead* (archive). The Sneat review effectively performed this classification once by hand; Studio makes it a report.
 

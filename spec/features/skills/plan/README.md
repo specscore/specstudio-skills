@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Plan Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/plan?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** specstudio-plan-skill, specstudio-implement-skill
@@ -13,7 +13,7 @@ status: Approved
 
 ## Summary
 
-The `specstudio:plan` skill turns an approved SpecScore Feature into a lint-clean Plan artifact at `spec/plans/<slug>.md` — an ordered list of tasks, each mapped to one or more AC IDs from its source Feature. Its output is the gating input for `specstudio:implement`. Like `ideate` and `specify`, the skill hard-gates on lint-clean output, a reviewer-subagent verdict, and explicit user approval. Implementation will live at `skills/plan/` once approved.
+The `specstudio:plan` skill turns an approved SpecsCore Feature into a lint-clean Plan artifact at `spec/plans/<slug>.md` — an ordered list of tasks, each mapped to one or more AC IDs from its source Feature. Its output is the gating input for `specstudio:implement`. Like `ideate` and `specify`, the skill hard-gates on lint-clean output, a reviewer-subagent verdict, and explicit user approval. Implementation will live at `skills/plan/` once approved.
 
 **Provenance.** This skill mirrors the shape of `specstudio:specify`: same `<HARD-GATE>` pattern, same body-metadata schema, same lint → reviewer → user gate sequence, same CLI-preferred / fallback-direct-write contract, same auto-stage-on-create discipline. What is *new* in `plan` is the AC-coverage contract — every acceptance criterion in the source Feature must be covered by at least one task, or explicitly deferred with a reason.
 
@@ -21,7 +21,7 @@ The `specstudio:plan` skill turns an approved SpecScore Feature into a lint-clea
 
 ## Problem
 
-`specstudio:specify` produces lint-clean Features with `Given / When / Then` acceptance criteria. The next step — decomposing those ACs into ordered, executable tasks — currently has no SpecStudio skill. Users fall back to generic planning skills (`superpowers:writing-plans`, `agent-skills:planning-and-task-breakdown`), which are SpecScore-blind: they do not consume Feature body metadata, do not map tasks to AC IDs, do not lint, and do not emit events.
+`specstudio:specify` produces lint-clean Features with `Given / When / Then` acceptance criteria. The next step — decomposing those ACs into ordered, executable tasks — currently has no SpecStudio skill. Users fall back to generic planning skills (`superpowers:writing-plans`, `agent-skills:planning-and-task-breakdown`), which are SpecsCore-blind: they do not consume Feature body metadata, do not map tasks to AC IDs, do not lint, and do not emit events.
 
 The result is that spec↔code coherence — the central SpecStudio principle — breaks at exactly the handoff where it matters most: the moment ACs become work. A `plan` skill that consumes a Feature, produces tasks bound to its AC IDs, and gates on full coverage closes that gap.
 
@@ -69,11 +69,11 @@ The Plan `<slug>` MUST default to the source Feature's slug 1:1. When the user e
 
 #### REQ: no-docs-path
 
-The skill MUST NOT write Plan artifacts to `docs/plans/`, `docs/superpowers/plans/`, `notes/`, or any path other than `spec/plans/`. `docs/` is reserved for prose documentation; SpecScore artifacts live under `spec/`.
+The skill MUST NOT write Plan artifacts to `docs/plans/`, `docs/superpowers/plans/`, `notes/`, or any path other than `spec/plans/`. `docs/` is reserved for prose documentation; SpecsCore artifacts live under `spec/`.
 
 #### REQ: auto-create-plans-dir
 
-When invoked in a project that does not yet have a `spec/plans/` directory, the skill MUST create the directory and a lint-clean `spec/plans/README.md` index file before writing the first Plan. The auto-created index MUST be lint-clean per the canonical SpecScore Plans Index spec (title `# Plans`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
+When invoked in a project that does not yet have a `spec/plans/` directory, the skill MUST create the directory and a lint-clean `spec/plans/README.md` index file before writing the first Plan. The auto-created index MUST be lint-clean per the canonical SpecsCore Plans Index spec (title `# Plans`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
 
 ### Schema and body metadata
 
@@ -81,7 +81,7 @@ The Plan artifact conforms to a canonical schema: title-prefix dispatch key, bol
 
 #### REQ: plan-schema-conformance
 
-The Plan `.md` MUST follow the SpecScore Plan template: `# Plan: <Title>` heading, body metadata (`**Status:**`, `**Source Feature:**`, `**Date:**`, `**Owner:**`, `**Supersedes:**`, `**Mode:**`) immediately after, `## Summary` (1–3 sentences), `## Approach` (≤1 paragraph on decomposition strategy), `## Tasks` (with `### Task N: <name>` blocks), optional `## Deferred AC Coverage`, `## Outstanding Questions`, and the adherence footer.
+The Plan `.md` MUST follow the SpecsCore Plan template: `# Plan: <Title>` heading, body metadata (`**Status:**`, `**Source Feature:**`, `**Date:**`, `**Owner:**`, `**Supersedes:**`, `**Mode:**`) immediately after, `## Summary` (1–3 sentences), `## Approach` (≤1 paragraph on decomposition strategy), `## Tasks` (with `### Task N: <name>` blocks), optional `## Deferred AC Coverage`, `## Outstanding Questions`, and the adherence footer.
 
 The `**Mode:**` body-metadata line MAY be absent in pre-existing Plans authored before this revision; absence means `frozen` semantics (treated as `**Mode:** full`). New Plans SHOULD declare `**Mode:**` explicitly.
 
@@ -238,7 +238,7 @@ When a `specscore plan new` (or equivalent) CLI command is on PATH, the skill MU
 
 #### REQ: fallback-direct-write
 
-When no scaffolding CLI is available, the skill MUST fall back to direct file writes using the authoritative SpecScore Plan schema. CLI and fallback paths MUST produce schema-equivalent artifacts. They MAY differ in cosmetic ways (whitespace, blank lines).
+When no scaffolding CLI is available, the skill MUST fall back to direct file writes using the authoritative SpecsCore Plan schema. CLI and fallback paths MUST produce schema-equivalent artifacts. They MAY differ in cosmetic ways (whitespace, blank lines).
 
 ### Lint and self-review
 
@@ -369,7 +369,7 @@ The skill MUST NOT yes-machine weak Plans. When a task is too vague, an AC is un
 | [Specify Skill](../specify/README.md) | `plan` is the downstream gate of `specify`. `plan` consumes the approved Feature via `**Source Feature:**` linkage and reads the Feature's AC list. The `feature.approved` event triggers `plan` (with user confirmation). |
 | [Implement Skill](../implement/README.md) | `plan` is the upstream gate of `implement`. `implement` consumes the approved Plan one task at a time; `plan` never invokes `implement` itself — `transition-to-implement` is the explicit handoff. |
 | [Third-Party Integration](../../third-party-integration/README.md) | Plan reviewers register via the same `reviewers:` extension key in `specscore.yaml` that `specify` uses. The contract (entry shape, prompt-location constraints, AND-composition) is shared. |
-| SpecScore Plan schema | The schema, lint rules, and lifecycle of the produced Plan artifact are owned by SpecScore. `plan` is a producer, not a definer of that schema. The Plan-specific lint rules (`P-001`, `P-002`, …) are reserved by this Feature and defined in the SpecScore lint contract. |
+| SpecsCore Plan schema | The schema, lint rules, and lifecycle of the produced Plan artifact are owned by SpecsCore. `plan` is a producer, not a definer of that schema. The Plan-specific lint rules (`P-001`, `P-002`, …) are reserved by this Feature and defined in the SpecsCore lint contract. |
 | Synchestra Events | Emits `plan.drafted`, `plan.approved`, and `plan.updated`, all with change-context payloads. Consumers (including Hub and a future `implement` skill) observe these to advance their own state. |
 | `specscore` CLI | Preferred crystallization path when `specscore plan new` is available. The skill probes for the CLI once per invocation and falls back to direct write only when absent. |
 

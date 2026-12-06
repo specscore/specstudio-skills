@@ -96,7 +96,7 @@ MVP success is measured by running the consilium on 5–10 real seeds captured d
 | Might-be-true | A 30-day content-hash dedupe window catches re-captures without false-positive collapsing of distinct ideas. | Inspect collisions across the first 30 days; tune window if either too-coarse or too-permissive. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - `skills/shared/sidekick-capture` — the capture directive woven into host skills (heuristic + explicit `/sidekick` paths, write-and-continue discipline).
@@ -105,7 +105,7 @@ MVP success is measured by running the consilium on 5–10 real seeds captured d
   - `skills/consilium` — the worker skill orchestrating the five-stage pipeline (CLI gather → researcher → panel → CLI arbiter → scribe). Roster config, parallel role-agent fan-out, briefing/verdict/summary write-back. Roles live as markdown under `skills/consilium/roles/<role>.md`.
   - `skills/consilium/researcher` — the pre-panel researcher: reads the CLI-gathered raw bundle, emits a fact-only briefing pack. Prompt template lives alongside the skill. Scribe and researcher prompts share a *no-judgment* contract.
   - `cli/consilium/gather` — deterministic context-bundle assembly: calls `specscore feature`, `specscore code`, git log over relevant paths, and dedupe-window seed lookup. Output schema is versioned so the researcher prompt is stable.
-  - `cli/consilium/verdict` — the deterministic CLI arbiter (schema validation + veto rule + consensus rule + verdict emission). Lives in the SpecScore CLI or a sibling, with unit-test fixtures.
+  - `cli/consilium/verdict` — the deterministic CLI arbiter (schema validation + veto rule + consensus rule + verdict emission). Lives in the SpecsCore CLI or a sibling, with unit-test fixtures.
   - `skills/consilium/auto-promote` (Phase 2) — the strict-gate promotion chain that invokes `specstudio:specify` and `specstudio:plan`.
   - `hooks/consilium-drain` (Phase 3) — Claude Code `Stop` hook or scheduled `loop` that auto-invokes `specscore:consilium`.
 - **Existing Features affected:**

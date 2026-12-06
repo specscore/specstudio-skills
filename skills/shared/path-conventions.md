@@ -1,13 +1,13 @@
 # Path Conventions: `spec/` vs. `docs/`
 
 **Status:** Canonical
-**Applies to:** All SpecScore / Synchestra skills in this plugin
+**Applies to:** All SpecsCore / Synchestra skills in this plugin
 
 ## The Rule
 
 | Tree | Purpose | Audience | Format | Tooling |
 |---|---|---|---|---|
-| `spec/` | Machine-addressable SpecScore artifacts (ideas, features, requirements, acceptance criteria, plans) | Tooling (`specscore spec lint`, Rehearse, Synchestra agents) and contributors editing specs | Typed — title-prefix dispatch (`# Idea: …` / `# Feature: …` / `# Plan: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, …), fixed section schema | Lintable, schema-validated, stable IDs (slug = filename), bidirectional links |
+| `spec/` | Machine-addressable SpecsCore artifacts (ideas, features, requirements, acceptance criteria, plans) | Tooling (`specscore spec lint`, Rehearse, Synchestra agents) and contributors editing specs | Typed — title-prefix dispatch (`# Idea: …` / `# Feature: …` / `# Plan: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, …), fixed section schema | Lintable, schema-validated, stable IDs (slug = filename), bidirectional links |
 | `docs/` | User-facing prose | Human readers of the project (adopters, reviewers, contributors) | Freeform markdown | Rendered as-is; no schema constraints |
 
 ## Canonical Paths
@@ -38,7 +38,7 @@
 
 When porting logic from upstream skills, the following path conventions are **deliberately changed**:
 
-| Upstream | Upstream path | SpecScore path | Reason |
+| Upstream | Upstream path | SpecsCore path | Reason |
 |---|---|---|---|
 | `addyosmani/agent-skills` `idea-refine` | `docs/ideas/<name>.md` (optional save) | `spec/ideas/<slug>.md` (mandatory, lintable) | Ideas are typed, not prose; unsaved ideation is waste |
 | `obra/superpowers` `brainstorming` | `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` | `spec/features/<slug>/README.md` | Dates belong in body metadata; slugs are stable IDs; Features have sub-artifacts |
@@ -46,6 +46,6 @@ When porting logic from upstream skills, the following path conventions are **de
 
 ## Enforcement
 
-- `specscore spec lint` refuses SpecScore artifacts outside `spec/`.
+- `specscore spec lint` refuses SpecsCore artifacts outside `spec/`.
 - `specscore spec lint` warns on prose-shaped files inside `spec/` (missing required title prefix, missing required body-metadata lines, missing required sections).
 - CI integration: PRs creating new top-level directories under `spec/` require review.

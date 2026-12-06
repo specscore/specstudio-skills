@@ -54,7 +54,7 @@ A spike across two skills and one config contract: (a) a minimal approval-autono
 | Might-be-true | Branch-agnostic autonomy is sufficient long-term for most users (branch-scoping never needed) | Defer; revisit only if local commits accumulating on an unintended branch becomes a real annoyance in practice |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** an `approval-autonomy` Feature in `specstudio-skills` — a shared contract doc (sibling to `skills/shared/publication-policy.md`) defining the config shape, the bounded "auto-supply the human commit-scope diff approval" semantics, the anomaly-halt set, the explicit re-arm rule, and the cumulative-review push gate; plus the rules `implement` and `plan` follow to honor it.
 - **Existing Features affected:** `specstudio-implement-skill` (per-batch gate, steps 8–13), `specstudio-plan-skill` (approval gate), `reviewer-gates` (the `gates:` block is the natural config home; the human gate is the entry being auto-released), `change-publication-policy` / `publication-policy.md` (a narrow amendment to the never-skip-approval clause carving out the bounded human commit-scope release; push branch-safety unchanged).

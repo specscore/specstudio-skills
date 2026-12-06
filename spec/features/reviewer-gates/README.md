@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Reviewer Gates
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/reviewer-gates?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-05-22
@@ -32,7 +32,7 @@ The MVP shape pinned in [the source Idea](../../ideas/reviewer-gates.md) — a t
 
 #### REQ: gates-block-location
 
-`specscore.yaml` MUST support a top-level `gates:` key. Each child key under `gates:` MUST be a **gate-point event identifier** — either a canonical artifact-lifecycle event from [`events.md`](../../../skills/shared/events.md) that the gate guards (e.g., `feature.approved`, `idea.approved`, `plan.approved`) or a canonical pre-action gate-point event (e.g., `implementation.pre_commit`, `implementation.pre_push`; see `gate-point-events-and-multi-fire`). A bare skill/command name (e.g., `specify`) is NOT a valid gate key and MUST be rejected per `migration-to-event-keys`. The block is preserved across SpecScore tooling reads/writes via the [SpecScore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md)'s `unknown-fields-preserved` requirement; no new file convention or dotfile is introduced.
+`specscore.yaml` MUST support a top-level `gates:` key. Each child key under `gates:` MUST be a **gate-point event identifier** — either a canonical artifact-lifecycle event from [`events.md`](../../../skills/shared/events.md) that the gate guards (e.g., `feature.approved`, `idea.approved`, `plan.approved`) or a canonical pre-action gate-point event (e.g., `implementation.pre_commit`, `implementation.pre_push`; see `gate-point-events-and-multi-fire`). A bare skill/command name (e.g., `specify`) is NOT a valid gate key and MUST be rejected per `migration-to-event-keys`. The block is preserved across SpecsCore tooling reads/writes via the [SpecsCore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md)'s `unknown-fields-preserved` requirement; no new file convention or dotfile is introduced.
 
 #### REQ: per-gate-shape
 
@@ -103,7 +103,7 @@ The gate releases iff the final grade (after any human-phase findings) satisfies
 
 #### REQ: rerun-policy
 
-On `Issues Found`, the consumer MUST address every `Blocker` finding before re-running the gate. On re-run, the consumer MUST re-dispatch every reviewer that previously returned `Issues Found`. Reviewers that previously returned `Approved` MUST be re-dispatched when the fix changes the artifact's structural sections — for SpecScore Feature artifacts these are `## Behavior`, `## Architecture`, and `## Acceptance Criteria`; for other artifact types the structurally-load-bearing sections defined by that artifact's specification. On non-structural fixes (typos, link repair, comment-only changes), previously-Approved reviewers MAY be skipped at the consumer's discretion.
+On `Issues Found`, the consumer MUST address every `Blocker` finding before re-running the gate. On re-run, the consumer MUST re-dispatch every reviewer that previously returned `Issues Found`. Reviewers that previously returned `Approved` MUST be re-dispatched when the fix changes the artifact's structural sections — for SpecsCore Feature artifacts these are `## Behavior`, `## Architecture`, and `## Acceptance Criteria`; for other artifact types the structurally-load-bearing sections defined by that artifact's specification. On non-structural fixes (typos, link repair, comment-only changes), previously-Approved reviewers MAY be skipped at the consumer's discretion.
 
 ### Grade and threshold
 
@@ -191,7 +191,7 @@ The skill `skills/specify/SKILL.md`, the Feature `spec/features/skills/specify/R
 
 ## Architecture
 
-- **Schema owner.** This Feature owns the canonical `gates:` block schema in `specscore.yaml`. The SpecScore Repo Config Feature's `unknown-fields-preserved` requirement is the load-bearing dependency; no upstream change is required.
+- **Schema owner.** This Feature owns the canonical `gates:` block schema in `specscore.yaml`. The SpecsCore Repo Config Feature's `unknown-fields-preserved` requirement is the load-bearing dependency; no upstream change is required.
 - **Consumer (MVP).** `specstudio:specify` — reads `gates.feature.approved.reviewers`, validates each entry's shape per `reviewer-entry-required-fields` / `mvp-type-set` / `ai-entry-shape` / `human-entry-shape` / `no-untyped-entry`, dispatches entries serially per `dispatch-serial`, aggregates verdicts under `and-composition`, and re-runs per `rerun-policy`.
 - **Future consumers (out of MVP scope).** `specstudio:plan`, `specstudio:implement`, `specstudio:verify`, `specstudio:recap`. Each will be a separate follow-on Feature; this contract is designed consumer-agnostic so future wiring needs only schema reads, not contract changes.
 - **Reviewer dispatch surfaces.** `type: ai` dispatches via the consumer skill's Agent tool with the prompt file as the system prompt. `type: human` dispatches via the consumer skill's existing user-prompt + approval-phrase recognizer.
@@ -207,7 +207,7 @@ The skill `skills/specify/SKILL.md`, the Feature `spec/features/skills/specify/R
 | [Plan Skill](../skills/plan/README.md) | Not wired in MVP. The existing reviewer-subagent REQs in `plan` remain until a follow-on Feature wires `plan` to consume `gates.plan`. Out of this Feature's scope. |
 | [Review Skill (archived by this Feature)](../skills/review/README.md) | Per `review-feature-archival`, the standalone `review` pipeline step is archived in favor of stage-internal reviewer gates. |
 | [Score Command](../score-command/README.md) | Consumes this layer's grade + threshold as the manual `/score` surface. The grade is single-sourced here so manual `/score` and the producer-exit gates return identical verdicts (verdict parity). `/score`'s `--save` / `--badge` flags layer on top and are owned there. |
-| SpecScore Repo Config | Hosts the new `gates:` extension key and the top-level `grade.threshold` key. Relies on `unknown-fields-preserved`; no change required upstream. |
+| SpecsCore Repo Config | Hosts the new `gates:` extension key and the top-level `grade.threshold` key. Relies on `unknown-fields-preserved`; no change required upstream. |
 
 ## Acceptance Criteria
 
@@ -216,7 +216,7 @@ ACs are grouped here with explicit REQ back-references, mirroring sibling Featur
 ### AC: gates-block-preserved (verifies REQ:gates-block-location, REQ:per-gate-shape)
 
 **Given** a `specscore.yaml` containing a top-level `gates:` block with a child key `feature.approved:` (an event identifier) whose value is an object containing a `reviewers:` list of two entries in a specific order,
-**When** SpecScore tooling reads and re-writes the file (e.g., `specscore` CLI commands that touch the config),
+**When** SpecsCore tooling reads and re-writes the file (e.g., `specscore` CLI commands that touch the config),
 **Then** the `gates:` block MUST be preserved verbatim on rewrite (per `unknown-fields-preserved`), and consumers MUST be able to resolve `gates.feature.approved.reviewers` to the original ordered list of entries in the original order.
 
 ### AC: untyped-entry-refused (verifies REQ:no-untyped-entry, REQ:reviewer-entry-required-fields)
@@ -424,7 +424,7 @@ Inherited from the source Idea and pinned here:
 - **Reviewer prompt-pack publishing / cross-repo prompt distribution** — prompts stay repo-local for MVP.
 - **Non-catalog gate-point events** — gate keys MUST be registered events (lifecycle or the MVP gate-points `implementation.pre_commit`/`pre_push`). Inventing arbitrary gate-point identifiers, and wiring gate-points for stages other than `implement` (e.g., a `plan.pre_commit`), are deferred to the follow-on Features that wire those consumers.
 - **`gates:` configuration validation as a `specscore` CLI lint rule** — schema lint of `gates:` entries is deferred. Consumers (MVP: `specstudio:specify`) own load-time validation. A future `specscore config validate` (or a lint rule) MAY subsume.
-- **Promotion of the schema into the `specscore` repo** — the `gates:` schema lives in this Feature in `specstudio-skills` for MVP. Promoting to the canonical SpecScore Repo Config Feature happens once a second consumer ships.
+- **Promotion of the schema into the `specscore` repo** — the `gates:` schema lives in this Feature in `specstudio-skills` for MVP. Promoting to the canonical SpecsCore Repo Config Feature happens once a second consumer ships.
 - **`+`/`-` letter grades** — whole letters `A`–`F` only in MVP; half-step precision (`B+`, `B-`) and the comparison rules it needs are deferred.
 - **Per-stage lens-set configuration** — the BA/dev/QA lens set in `multi-role-reviewer` is fixed in MVP. Making the lens set configurable per stage is deferred; a panel of separate reviewer entries already provides per-role flexibility.
 - **Severity-weighted fail band** — the C/D/F mapping is by `Blocker` count (`grade-band-mapping`); weighting `Blocker`s by a sub-severity rank is deferred to avoid introducing a new severity taxonomy.

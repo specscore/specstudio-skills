@@ -3,7 +3,7 @@
 **Status:** Canonical
 **Applies to:** Producer skills that create, edit, stage, commit, push, or emit lifecycle events.
 
-SpecStudio skills do not own the durable publication config schema. The schema lives in SpecScore config, and deterministic mutation and resolution live behind the `specscore publication` CLI group. Skills own the conversational pieces: collecting first-run preferences, tracking the path manifest for the current checkpoint, preserving approval gates, disclosing the resolved policy, and invoking the CLI helpers.
+SpecStudio skills do not own the durable publication config schema. The schema lives in SpecsCore config, and deterministic mutation and resolution live behind the `specscore publication` CLI group. Skills own the conversational pieces: collecting first-run preferences, tracking the path manifest for the current checkpoint, preserving approval gates, disclosing the resolved policy, and invoking the CLI helpers.
 
 ## Checkpoint Protocol
 

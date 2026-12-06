@@ -74,4 +74,4 @@ First: the health strip and shape card — *state* before *structure*. Hidden un
 
 ## Multi-ecosystem note
 
-The IA above is per-ecosystem (per org/workspace). Studio's shell adds an ecosystem switcher; nothing else changes. Cross-ecosystem federation (public standards like SpecScore itself being *consumed* by Sneat) appears as external entities with their own evidence class ("upstream").
+The IA above is per-ecosystem (per org/workspace). Studio's shell adds an ecosystem switcher; nothing else changes. Cross-ecosystem federation (public standards like SpecsCore itself being *consumed* by Sneat) appears as external entities with their own evidence class ("upstream").

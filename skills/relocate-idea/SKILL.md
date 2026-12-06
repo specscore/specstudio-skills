@@ -3,7 +3,7 @@ name: relocate-idea
 description: |
   Thin wrapper over the `specscore idea relocate` CLI verb. Relocates
   an Idea or sidekick-seed artifact from the current repo to another
-  SpecScore-managed repo by shell-execing the CLI and surfacing its
+  SpecsCore-managed repo by shell-execing the CLI and surfacing its
   output verbatim. On success, appends one JSON line to
   `.specscore/destination-resolution-log.jsonl` in the source-repo
   cwd so future destination-resolution tuning can learn from
@@ -30,7 +30,7 @@ This skill MUST NOT replicate any of the CLI verb's logic. No file copy, no in-f
 
 ## When to Use
 
-- The user (or you, on the user's behalf) determines that an Idea or seed in the current repo belongs in a different SpecScore-managed repo.
+- The user (or you, on the user's behalf) determines that an Idea or seed in the current repo belongs in a different SpecsCore-managed repo.
 - The user is reacting to a sidekick-capture destination mismatch: the seed went to repo A but should be in repo B.
 - The user explicitly types `/relocate-idea` or one of the other triggers.
 
@@ -124,7 +124,7 @@ The log write is **best-effort**. On any failure (directory creation fails, file
 | Reading the source artifact, doing the in-file `specscore/` → `specscore/` rewrite locally, then "letting the CLI commit" | The CLI's contract is the *whole* relocate, not a tail end. Splitting the rewrite into the skill creates two implementations of the same substitution rules. |
 | Paraphrasing the CLI's stderr ("The CLI hit a conflict; you may want to ...") | The CLI's stderr includes exact rollback commands per [REQ:stop-on-first-commit-failure](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/idea/relocate/README.md#req-stop-on-first-commit-failure). Paraphrasing strips actionability. |
 | Auto-running `git commit` in the source repo because "the CLI's --no-commit left things staged" | If the user passed `--no-commit`, they want to commit manually. The skill's exit reproduces the CLI's behavior — staged-not-committed is the requested outcome. |
-| Adding `--include-code` or other flags the CLI doesn't yet support | The CLI's scope is the SpecScore-doc relocate. Code-annotation cleanup is deferred to a later CLI version. The skill should not invent flags the CLI rejects. |
+| Adding `--include-code` or other flags the CLI doesn't yet support | The CLI's scope is the SpecsCore-doc relocate. Code-annotation cleanup is deferred to a later CLI version. The skill should not invent flags the CLI rejects. |
 | Hardcoding `--to-repo=specscore` because the most common target is the specscore repo | Forecloses on every other target. The skill is a generic wrapper, not a `specscore`-targeted shortcut. |
 
 ## See also

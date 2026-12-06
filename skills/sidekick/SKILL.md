@@ -161,11 +161,11 @@ Interpret per the same form rules as the [`cli/idea/relocate --to-repo`](https:/
 
 - **No `/` in input** → repo slug. Match against the sibling-dir scan result (step 1) by `project.repo`:
   - **Single match** → use that repo as `<destination-repo-root>`. Proceed to "Collision disambiguation".
-  - **Zero matches** → display `No SpecScore-managed candidate has project.repo=<input>. Try one of: <comma-separated-candidate-slugs>, or a path containing /.` and **re-display the same confirmation prompt** the user was on (step 5 or step 6).
+  - **Zero matches** → display `No SpecsCore-managed candidate has project.repo=<input>. Try one of: <comma-separated-candidate-slugs>, or a path containing /.` and **re-display the same confirmation prompt** the user was on (step 5 or step 6).
   - **Multiple matches** → display `Multiple candidates declare project.repo=<input>: <paths>. Use a path with / to disambiguate.` and re-display the same prompt.
 - **`/` in input** → path. Resolve relative to the source project root (or absolute if starting with `/`). The path MUST be a directory containing a `specscore.yaml`:
   - **Valid path** → use that directory as `<destination-repo-root>`. Proceed to "Collision disambiguation".
-  - **Path missing, not a directory, or lacks `specscore.yaml`** → display `<input> is not a SpecScore-managed directory (no specscore.yaml at that path).` and re-display the same confirmation prompt.
+  - **Path missing, not a directory, or lacks `specscore.yaml`** → display `<input> is not a SpecsCore-managed directory (no specscore.yaml at that path).` and re-display the same confirmation prompt.
 
 No seed file is written on invalid override. Re-prompts always use the SAME confirmation form the user was on (don't switch flows mid-resolution).
 
@@ -241,7 +241,7 @@ In the source artifact's markdown body:
 1. Search for an existing `## Sidekick Seeds Generated` H2 heading anywhere in the file.
 2. If found, append the new entry as the last bullet in that section, **in place**. Do NOT relocate the section.
 3. If not found, create the section. Placement:
-   - If the file contains a SpecScore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
+   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
    - Otherwise, place at end-of-file.
 
 ### Entry format

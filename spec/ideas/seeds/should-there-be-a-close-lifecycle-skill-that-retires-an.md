@@ -8,7 +8,7 @@ status: queued
 
 Should SpecStudio have a dedicated **close** lifecycle skill (parallel to ship, recap, plan, implement) that retires an artifact when its work is done?
 
-Triggered while triaging the seed queue: several seeds were verified as implemented, but there was no clean way to mark them closed. Manual frontmatter edits (status: completed) violate the SpecScore tenet that ALL status transitions go through a CLI verb — see companion seeds audit-all-specscore-skills-for-manual-status-edit and update-ideate-and-specify-skills-to-transition-artifact.
+Triggered while triaging the seed queue: several seeds were verified as implemented, but there was no clean way to mark them closed. Manual frontmatter edits (status: completed) violate the SpecsCore tenet that ALL status transitions go through a CLI verb — see companion seeds audit-all-specscore-skills-for-manual-status-edit and update-ideate-and-specify-skills-to-transition-artifact.
 
 ## Hard requirement
 

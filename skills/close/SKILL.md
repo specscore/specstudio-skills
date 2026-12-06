@@ -1,7 +1,7 @@
 ---
 name: close
 description: |
-  Retires a single SpecScore artifact — an Idea, Feature, or sidekick seed —
+  Retires a single SpecsCore artifact — an Idea, Feature, or sidekick seed —
   by driving the appropriate `specscore <kind> change-status` CLI verb with an
   optional/required `--note`, never by hand-editing. One artifact, one
   change-status call: the status transition, the `## Resolution` note, any
@@ -16,7 +16,7 @@ aliases: [close]
 
 # Close
 
-Retire one SpecScore artifact when its work is done. `close` is a thin driver
+Retire one SpecsCore artifact when its work is done. `close` is a thin driver
 over the `specscore <kind> change-status` CLI verbs: it resolves the artifact's
 kind, confirms the terminal status with the user, captures a reason when one is
 required, and performs **exactly one** `change-status` call. That single call

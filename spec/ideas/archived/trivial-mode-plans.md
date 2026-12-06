@@ -43,7 +43,7 @@ A two-week change to the `plan` skill in this repo: add the `--trivial` flag, th
 - A Feature-level 'trivial' flag in Feature body metadata — pollutes the Feature schema for a plan-side concern; classification belongs in `plan`.
 - Generalizing the same skeleton pattern to ideate→specify — Features need real spec content even when small; different problem, different Idea.
 - Heuristic / LLM-based complexity classification — deterministic AC-count threshold is auditable; classifier drift is not.
-- Effort estimates, velocity, or scheduling metadata on trivial-mode tasks — out of scope; SpecScore is verifiable contracts, not project management.
+- Effort estimates, velocity, or scheduling metadata on trivial-mode tasks — out of scope; SpecsCore is verifiable contracts, not project management.
 
 ## Key Assumptions to Validate
 
@@ -56,7 +56,7 @@ A two-week change to the `plan` skill in this repo: add the `--trivial` flag, th
 | Might-be-true | The journal-during-implement pattern will generalize: trivial-mode task bodies → all task bodies → all Plan summaries → the Plan itself as something accrued, not authored. | Defer. Don't optimize the schema or events for this. Revisit once `specstudio:implement` has shipped and accumulated real journal entries. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** Likely one Feature on the `specstudio:plan` side covering the `--trivial` flag, auto-suggest prompt, placeholder schema, and metadata marker. Possibly a sibling Feature on the `specscore` CLI side reserving the new lint rule (e.g. `P-trivial-placeholder`) in the Plan rule namespace.
 - **Existing Features affected:** The Feature(s) describing the `specstudio:plan` skill — schema for Plan body metadata gains an optional `**Mode:**` line; the `## Tasks` section gains a permitted placeholder body form. `specstudio:implement` (when designed) needs a "replace placeholder + emit `plan.updated`" contract baked in from day one.

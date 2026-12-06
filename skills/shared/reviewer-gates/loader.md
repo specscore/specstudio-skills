@@ -37,7 +37,7 @@ Follow the steps in order. Do not skip ahead. The first failed step is terminal.
 
 ### Step 1 — Read `specscore.yaml`
 
-Read the repo-root `specscore.yaml`. Preserve the file's key order in your working model — this loader MUST NOT rewrite the file, but a consumer that later writes to `specscore.yaml` for unrelated reasons MUST preserve every key under `gates:` verbatim per [SpecScore Repo Config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md)'s `unknown-fields-preserved` requirement (see also [reviewer-gates#ac:gates-block-preserved](../../../spec/features/reviewer-gates/README.md#ac-gates-block-preserved)).
+Read the repo-root `specscore.yaml`. Preserve the file's key order in your working model — this loader MUST NOT rewrite the file, but a consumer that later writes to `specscore.yaml` for unrelated reasons MUST preserve every key under `gates:` verbatim per [SpecsCore Repo Config](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md)'s `unknown-fields-preserved` requirement (see also [reviewer-gates#ac:gates-block-preserved](../../../spec/features/reviewer-gates/README.md#ac-gates-block-preserved)).
 
 If `specscore.yaml` does not exist or cannot be parsed as YAML, refuse with:
 
@@ -216,7 +216,7 @@ After every entry passes Steps 3a–3e and the uniqueness check, return the vali
 3. **Refusal copy.** The error templates above are recommended copy. A consuming skill MAY adapt wording, but every refusal MUST (a) cite the specific REQ slug from the [reviewer-gates Feature](../../../spec/features/reviewer-gates/README.md), (b) include a link to that Feature, and (c) make clear that no reviewer was dispatched and no artifact was modified.
 4. **Halting after first failure inside a single entry.** Within Step 3 for a single entry, the first violation is terminal for that entry (and thus for the load). Do not accumulate multiple errors per entry — surface one clear error and halt. This keeps error messages predictable.
 5. **The validator is consumer-agnostic.** Substitute `<event>` for the gate-point event the calling skill guards (e.g., `feature.approved` for `specstudio:specify`; `implementation.pre_commit` for an implement-time gate). The same loader serves any future consumer (`plan`, `implement`, `verify`, `recap`) without contract changes — see the Feature's `## Architecture` section. Gate keys are event identifiers, never bare skill/command names (Step 1.5).
-6. **`gates:` block preservation across reads.** Reading `specscore.yaml` here is a pure read. If the consuming skill later writes to `specscore.yaml` for unrelated reasons, it MUST preserve the `gates:` block verbatim — every child key, every list-entry order, every field — per the SpecScore Repo Config Feature's `unknown-fields-preserved` requirement. This loader does not itself write to `specscore.yaml`.
+6. **`gates:` block preservation across reads.** Reading `specscore.yaml` here is a pure read. If the consuming skill later writes to `specscore.yaml` for unrelated reasons, it MUST preserve the `gates:` block verbatim — every child key, every list-entry order, every field — per the SpecsCore Repo Config Feature's `unknown-fields-preserved` requirement. This loader does not itself write to `specscore.yaml`.
 
 ## AC verification map
 

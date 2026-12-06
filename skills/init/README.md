@@ -1,9 +1,9 @@
 # `init` skill
 
-The `specstudio:init` Claude Code skill — bootstraps a SpecScore-managed project (creates `specscore.yaml`, scaffolds the `spec/` tree, installs the canonical Producer-shape instruction snippet) in one wizard-driven step.
+The `specstudio:init` Claude Code skill — bootstraps a SpecsCore-managed project (creates `specscore.yaml`, scaffolds the `spec/` tree, installs the canonical Producer-shape instruction snippet) in one wizard-driven step.
 
 - **Skill manifest:** [`SKILL.md`](./SKILL.md) — the canonical, machine-readable skill definition.
-- **Feature specification:** [`spec/features/skills/init/`](../../spec/features/skills/init/README.md) — the SpecScore Feature this skill implements.
+- **Feature specification:** [`spec/features/skills/init/`](../../spec/features/skills/init/README.md) — the SpecsCore Feature this skill implements.
 - **Skills index:** [`../README.md`](../README.md) — all SpecStudio skills with status and lifecycle position.
 
 ## What it does

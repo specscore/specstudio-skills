@@ -28,19 +28,19 @@ The Superpowers / agent-skills inventories below (Section 1) and the gap analysi
 
 Three open-source projects occupy adjacent spaces in AI-driven development:
 
-- **SpecScore** (specscore) — specification format and tooling
+- **SpecsCore** (specscore) — specification format and tooling
 - **Superpowers** (obra) — agentic workflow skills
 - **Agent-Skills** (addyosmani) — engineering discipline enforcement
 
-Each solves a different slice of the same problem: helping AI agents produce production-quality software. This document analyzes where they overlap, where they diverge, and how SpecScore can absorb the best of both while maintaining its unique identity as a specification-first framework.
+Each solves a different slice of the same problem: helping AI agents produce production-quality software. This document analyzes where they overlap, where they diverge, and how SpecsCore can absorb the best of both while maintaining its unique identity as a specification-first framework.
 
 ---
 
 ## 1. What Each Project Does
 
-### SpecScore — The Artifact Layer
+### SpecsCore — The Artifact Layer
 
-SpecScore defines *what* gets built. It provides:
+SpecsCore defines *what* gets built. It provides:
 
 - **Formal specification schema** — features, requirements, acceptance criteria, scenarios, plans, tasks, project definitions
 - **Machine-readable format** — YAML/Markdown with validation rules
@@ -49,7 +49,7 @@ SpecScore defines *what* gets built. It provides:
 - **CLI tooling** — real Go binary, not just prompt files
 - **Spec hierarchy** — Feature > Requirement > Acceptance Criteria > Scenario, with formal relationships
 
-SpecScore is tool-agnostic. It works standalone or with Rehearse (testing) and Synchestra (orchestration).
+SpecsCore is tool-agnostic. It works standalone or with Rehearse (testing) and Synchestra (orchestration).
 
 ### Superpowers — The Workflow Layer
 
@@ -91,9 +91,9 @@ Agent-Skills defines *what standards* agents must meet. It provides:
 
 ---
 
-## 2. Where SpecScore Is Stronger
+## 2. Where SpecsCore Is Stronger
 
-| Capability | SpecScore | Superpowers | Agent-Skills |
+| Capability | SpecsCore | Superpowers | Agent-Skills |
 |---|---|---|---|
 | Formal spec schema with validation | Yes (features, requirements, scenarios, acceptance criteria) | No | No (ad-hoc markdown) |
 | Source-to-spec traceability | Yes (`specscore:` annotations) | No | No |
@@ -104,7 +104,7 @@ Agent-Skills defines *what standards* agents must meet. It provides:
 | Integration with orchestrator (Synchestra) | Yes | No | No |
 | Machine-readable project definition | Yes (`specscore-project.yaml`) | No | No |
 
-**Key insight:** Neither Superpowers nor Agent-Skills has a structured specification format. Their "specs" are freeform markdown. SpecScore's formal schema is a unique differentiator.
+**Key insight:** Neither Superpowers nor Agent-Skills has a structured specification format. Their "specs" are freeform markdown. SpecsCore's formal schema is a unique differentiator.
 
 ---
 
@@ -112,13 +112,13 @@ Agent-Skills defines *what standards* agents must meet. It provides:
 
 ### 3.1 Pre-Spec Ideation
 
-**Gap:** SpecScore has no place for ideas that haven't matured into formal specs.
+**Gap:** SpecsCore has no place for ideas that haven't matured into formal specs.
 
 Both competitors address this:
 - **Agent-Skills** `idea-refine` — divergent/convergent ideation producing a structured one-pager with Problem Statement, MVP Scope, Not-Doing List, Key Assumptions, Open Questions. Output: `docs/ideas/[name].md`.
 - **Superpowers** `brainstorming` — Socratic questioning to refine requirements before planning. More interactive and conversation-driven.
 
-**Proposal:** Merge both approaches into a unified SpecScore ideation workflow (see Section 5).
+**Proposal:** Merge both approaches into a unified SpecsCore ideation workflow (see Section 5).
 
 ### 3.2 Reference Checklists
 
@@ -130,7 +130,7 @@ Agent-Skills ships four:
 - `accessibility-checklist.md` — WCAG 2.1 AA compliance
 - `testing-patterns.md` — test structure and anti-patterns
 
-**Opportunity:** These could become `references/` in SpecScore and eventually inform lint rules (e.g., a security lint rule that checks whether acceptance criteria cover OWASP items).
+**Opportunity:** These could become `references/` in SpecsCore and eventually inform lint rules (e.g., a security lint rule that checks whether acceptance criteria cover OWASP items).
 
 ### 3.3 Agent Personas
 
@@ -138,7 +138,7 @@ Agent-Skills ships four:
 
 Agent-Skills defines three (`code-reviewer`, `security-auditor`, `test-engineer`) as markdown files in `agents/`. These give the AI a specific lens to review through.
 
-**Opportunity:** An `agents/` directory in SpecScore, with personas that reference SpecScore specs during review (e.g., "verify each requirement in spec X has a passing scenario").
+**Opportunity:** An `agents/` directory in SpecsCore, with personas that reference SpecsCore specs during review (e.g., "verify each requirement in spec X has a passing scenario").
 
 ### 3.4 Anti-Rationalization Tables
 
@@ -152,29 +152,29 @@ Agent-Skills includes tables like:
 | "I'll add tests later" | Later never comes. Write the test first. |
 | "The security risk is low" | Attackers decide what's low risk, not developers. |
 
-**Opportunity:** Could be added to SpecScore's spec format itself — a `rationalizations` section in feature specs that documents why shortcuts are unacceptable for that feature.
+**Opportunity:** Could be added to SpecsCore's spec format itself — a `rationalizations` section in feature specs that documents why shortcuts are unacceptable for that feature.
 
 ### 3.5 Deployment/Launch Coverage
 
-**Gap:** SpecScore covers idea through task but has nothing for deployment.
+**Gap:** SpecsCore covers idea through task but has nothing for deployment.
 
 Agent-Skills has `shipping-and-launch` (pre-launch checklists, rollout procedures) and `ci-cd-and-automation` (shift-left principles).
 
-**Opportunity:** A `deployment-gate` or `launch-checklist` SpecScore feature, or simply a reference checklist.
+**Opportunity:** A `deployment-gate` or `launch-checklist` SpecsCore feature, or simply a reference checklist.
 
 ### 3.6 ADR (Architecture Decision Records)
 
 **Gap:** No formal decision-record format.
 
-Agent-Skills' `documentation-and-adrs` skill guides creation of Architecture Decision Records. SpecScore has `architecture/` specs but no lightweight ADR format.
+Agent-Skills' `documentation-and-adrs` skill guides creation of Architecture Decision Records. SpecsCore has `architecture/` specs but no lightweight ADR format.
 
-**Opportunity:** ADRs could live alongside plans as a SpecScore feature or as a convention within `docs/`.
+**Opportunity:** ADRs could live alongside plans as a SpecsCore feature or as a convention within `docs/`.
 
 ---
 
 ## 4. What Neither Has That We Do
 
-These are SpecScore's durable advantages — things that would be difficult for either project to replicate without becoming a different kind of project:
+These are SpecsCore's durable advantages — things that would be difficult for either project to replicate without becoming a different kind of project:
 
 1. **Formal specification format with validation rules** — they're process docs; we're a schema
 2. **Linting engine with pluggable rules** — programmatic spec validation
@@ -200,9 +200,9 @@ Agent-Skills' `idea-refine` and Superpowers' `brainstorming` solve the same prob
 | **Strength** | Produces a tangible artifact with MVP scope and exclusions | Interactive, uncovers unstated assumptions |
 | **Weakness** | Can feel mechanical; may skip user's real intent | No durable artifact; insights lost after conversation |
 
-### Our Melt: SpecScore Ideation
+### Our Melt: SpecsCore Ideation
 
-We can merge both into something neither offers alone — ideation that is both interactive *and* produces a formal artifact that feeds directly into SpecScore's spec pipeline.
+We can merge both into something neither offers alone — ideation that is both interactive *and* produces a formal artifact that feeds directly into SpecsCore's spec pipeline.
 
 **Proposed workflow:**
 
@@ -220,10 +220,10 @@ Phase 2: Diverge & Converge (from Agent-Skills idea-refine)
 ├── Stress-test against user value, feasibility, differentiation
 └── Output: ranked directions with trade-off analysis
 
-Phase 3: Crystallize (unique to SpecScore)
+Phase 3: Crystallize (unique to SpecsCore)
 ├── Produce structured idea document (see format below)
-├── Map to existing SpecScore features if applicable
-├── Identify which SpecScore specs this idea would need
+├── Map to existing SpecsCore features if applicable
+├── Identify which SpecsCore specs this idea would need
 ├── Flag dependencies on other ideas or in-flight work
 └── Output: spec/ideas/[name].md — ready to promote to spec
 ```
@@ -258,7 +258,7 @@ Phase 3: Crystallize (unique to SpecScore)
 ## Key Assumptions to Validate
 [Specific bets that need verification before full investment]
 
-## SpecScore Integration
+## SpecsCore Integration
 - **New features needed:** [list of spec/features/ entries this would require]
 - **Existing features affected:** [specs that would need updates]
 - **Dependencies:** [other ideas or in-flight work this depends on]
@@ -267,7 +267,7 @@ Phase 3: Crystallize (unique to SpecScore)
 [Unanswered items before this can be promoted to spec]
 ```
 
-**What makes this unique:** The "SpecScore Integration" section is something neither competitor has. It connects ideation directly to the formal spec pipeline, making ideas *actionable* rather than just documented.
+**What makes this unique:** The "SpecsCore Integration" section is something neither competitor has. It connects ideation directly to the formal spec pipeline, making ideas *actionable* rather than just documented.
 
 **Promotion path:** When an idea is approved, it gets promoted:
 - Status changes to `Promoted`
@@ -284,7 +284,7 @@ We already use Superpowers (see `docs/superpowers/`). The question is whether to
 ### Complementary Roles
 
 ```
-Agent-Skills                    SpecScore                     Superpowers
+Agent-Skills                    SpecsCore                     Superpowers
 (discipline)                    (artifacts)                   (workflow)
 ─────────────                   ─────────────                 ─────────────
 idea-refine          ──►        docs/ideas/[name].md
@@ -312,17 +312,17 @@ ci-cd-and-automation                                      ◄── verification
 
 **Superpowers** handles *how agents work* (parallel dispatch, worktrees, review loops).
 **Agent-Skills** handles *what agents check* (security, performance, accessibility, launch readiness).
-**SpecScore** handles *what gets written* (specs, plans, tasks) and *validates it* (lint, source refs).
+**SpecsCore** handles *what gets written* (specs, plans, tasks) and *validates it* (lint, source refs).
 
 ### Proposed Integration Model
 
 1. **Keep Superpowers as the workflow engine** — it already orchestrates our development sessions
 2. **Adopt Agent-Skills selectively** — not as a plugin, but by incorporating its best ideas:
    - `references/` directory with quality checklists (adapted, not copied)
-   - `agents/` directory with review personas that reference SpecScore specs
+   - `agents/` directory with review personas that reference SpecsCore specs
    - Anti-rationalization patterns embedded in our skill documentation
    - `spec/ideas/` directory (already created) with our unified ideation format
-3. **SpecScore remains the source of truth** — specs, validation, and traceability are ours; skills from either ecosystem feed into and consume SpecScore artifacts
+3. **SpecsCore remains the source of truth** — specs, validation, and traceability are ours; skills from either ecosystem feed into and consume SpecsCore artifacts
 
 ---
 
@@ -333,16 +333,16 @@ ci-cd-and-automation                                      ◄── verification
 | P0 | Create `spec/ideas/` directory with ideation template | Gives pre-spec ideas a home (this document is the first) |
 | P1 | Design unified ideation skill merging brainstorming + idea-refine | Our unique melt; neither competitor offers this |
 | P1 | Add `references/` directory with security, performance, accessibility checklists | Low effort, high value; can later inform lint rules |
-| P2 | Add `agents/` directory with SpecScore-aware review personas | Review quality improvement |
-| P2 | Evaluate adding anti-rationalization sections to SpecScore feature specs | Defense against agents cutting corners |
+| P2 | Add `agents/` directory with SpecsCore-aware review personas | Review quality improvement |
+| P2 | Evaluate adding anti-rationalization sections to SpecsCore feature specs | Defense against agents cutting corners |
 | P3 | Design `deployment-gate` feature or checklist | Closes the idea-to-ship gap |
-| P3 | Evaluate lightweight ADR format compatible with SpecScore | Decision provenance |
+| P3 | Evaluate lightweight ADR format compatible with SpecsCore | Decision provenance |
 
 ---
 
 ## 8. Open Questions
 
-1. Should the unified ideation skill live in SpecScore or as a Superpowers skill that references SpecScore?
+1. Should the unified ideation skill live in SpecsCore or as a Superpowers skill that references SpecsCore?
 2. Should reference checklists be static markdown or eventually become machine-readable lint rule inputs?
 3. How do we version/deprecate ideas? Is `Archived` status sufficient or do we need explicit expiry?
-4. Should agent personas be part of SpecScore format (formalized) or stay as convention (`agents/` directory with freeform markdown)?
+4. Should agent personas be part of SpecsCore format (formalized) or stay as convention (`agents/` directory with freeform markdown)?

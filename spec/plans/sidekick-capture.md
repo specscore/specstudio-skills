@@ -306,7 +306,7 @@ The 8 keys in the YAML block are required. Their values follow REQ `seed-frontma
 - First non-blank line MUST be an H1 (`# <one-liner>`) containing the verbatim one-liner.
 - Optional markdown content may follow (subheadings, lists, code blocks, etc.).
 - Total body length (everything after the closing `---`, inclusive of the H1 line) MUST NOT exceed 2000 characters.
-- Bodies that need more context have outgrown "seed" status and should become full SpecScore Ideas via `specstudio:ideate`.
+- Bodies that need more context have outgrown "seed" status and should become full SpecsCore Ideas via `specstudio:ideate`.
 ````
 
 - [ ] **Step 3: Lint passes**
@@ -681,7 +681,7 @@ In the source artifact's markdown body:
 1. Search for an existing `## Sidekick Seeds Generated` H2 heading anywhere in the file.
 2. If found, append the new entry as the last bullet in that section, **in place**. Do NOT relocate the section.
 3. If not found, create the section. Placement:
-   - If the file contains a SpecScore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
+   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
    - Otherwise, place at end-of-file.
 
 ### Entry format
@@ -1013,7 +1013,7 @@ Create one file per AC. For each, copy the Given/When/Then verbatim from `spec/f
     - Verification: from a fixture third-party skill (mocked), invoke `specstudio:sidekick` with `captured_by="agent-skills:build"`; assert the seed's frontmatter `captured_by` is verbatim `agent-skills:build`; assert the emitted event's `actor.id` reflects the same value.
 
 14. `back-link-appended-on-capture.md`
-    - Verification: pre-create a fixture Feature at `spec/features/foo/README.md` containing a SpecScore footer line and no existing back-link section. Invoke the skill with `captured_during=spec/features/foo` and a known one-liner. Assert: (a) the seed file exists, (b) the Feature's README now contains a `## Sidekick Seeds Generated` section positioned immediately before the footer line, (c) the section contains exactly one entry in the format `- [<slug>](../../ideas/seeds/<slug>.md) — captured <YYYY-MM-DD> by <captured_by>`, (d) no other content in the Feature's README has changed (diff outside the new section is empty).
+    - Verification: pre-create a fixture Feature at `spec/features/foo/README.md` containing a SpecsCore footer line and no existing back-link section. Invoke the skill with `captured_during=spec/features/foo` and a known one-liner. Assert: (a) the seed file exists, (b) the Feature's README now contains a `## Sidekick Seeds Generated` section positioned immediately before the footer line, (c) the section contains exactly one entry in the format `- [<slug>](../../ideas/seeds/<slug>.md) — captured <YYYY-MM-DD> by <captured_by>`, (d) no other content in the Feature's README has changed (diff outside the new section is empty).
 
 15. `back-link-section-created-when-absent.md`
     - Verification: pre-create two fixtures: (a) a source artifact with a footer and no existing section, (b) a source artifact with no footer and no existing section. Invoke against each. Assert: in case (a), the new section is immediately before the footer; in case (b), the new section is at end-of-file. In both cases, the section heading is exactly `## Sidekick Seeds Generated` and contains exactly one bullet beneath it.
@@ -1092,7 +1092,7 @@ Create `spec/plans/sidekick-capture-lint-rule-companion.md`:
 
 ## What needs to ship in specscore-cli
 
-A new lint rule registered against the SpecScore CLI that:
+A new lint rule registered against the SpecsCore CLI that:
 
 1. Targets files matching `spec/ideas/seeds/*.md`.
 2. Recognizes them as the `sidekick-seed` document type.
@@ -1106,11 +1106,11 @@ A new lint rule registered against the SpecScore CLI that:
 
 ## Why it's not implemented here
 
-This repo (`specstudio-skills`) authors the *contract*. The CLI authors the *enforcement*. Keeping the rule in the CLI repo means every SpecScore project gets the rule by upgrading the CLI, without per-project plumbing.
+This repo (`specstudio-skills`) authors the *contract*. The CLI authors the *enforcement*. Keeping the rule in the CLI repo means every SpecsCore project gets the rule by upgrading the CLI, without per-project plumbing.
 
 ## How to verify the rule is live
 
-After the rule ships in specscore-cli and a SpecScore project upgrades:
+After the rule ships in specscore-cli and a SpecsCore project upgrades:
 
 ```bash
 # Write a fixture seed with an unknown key
@@ -1230,7 +1230,7 @@ In a Claude Code session in this repo, invoke `/sidekick --captured-during=spec/
 
 - A file appears at `spec/ideas/seeds/we-should-test-the-sidekick-skill-end-to-end.md` with the 8-key frontmatter (note `captured_during: spec/features/sidekick-capture`) and an H1 line containing the verbatim one-liner.
 - A line is appended to `.specscore/events.jsonl` (create the file with `touch .specscore/events.jsonl` first; ensure `.specscore/events.jsonl` is in `.gitignore` if it isn't already — check `cat .gitignore | grep '.specscore/events.jsonl'`).
-- **The source artifact (`spec/features/sidekick-capture/README.md`) now contains a `## Sidekick Seeds Generated` section** positioned immediately before the SpecScore footer line, containing one entry: `- [we-should-test-...](../../ideas/seeds/we-should-test-the-sidekick-skill-end-to-end.md) — captured <YYYY-MM-DD> by user`. This is the back-link in action — verifies REQs `writes-back-link-to-source-artifact`, `source-artifact-path-resolution`, `back-link-section-format`.
+- **The source artifact (`spec/features/sidekick-capture/README.md`) now contains a `## Sidekick Seeds Generated` section** positioned immediately before the SpecsCore footer line, containing one entry: `- [we-should-test-...](../../ideas/seeds/we-should-test-the-sidekick-skill-end-to-end.md) — captured <YYYY-MM-DD> by user`. This is the back-link in action — verifies REQs `writes-back-link-to-source-artifact`, `source-artifact-path-resolution`, `back-link-section-format`.
 - The skill's output is one short line: `Captured: ... at spec/ideas/seeds/...`.
 
 After verifying, revert the test changes (both the seed and the back-link entry):

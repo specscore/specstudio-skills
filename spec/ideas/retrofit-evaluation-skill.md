@@ -90,13 +90,13 @@ A three-week spike, started after retrofit-skill MVP exists. **Calibration corpu
 | Might-be-true | Held-out test corpus of 1-2 repos (out of 5+) is enough to detect train/test overfit. May need a larger held-out fraction if iteration count grows | Defer; revisit after first held-out evaluation reveals (or fails to reveal) train/test divergence |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** `retrofit-evaluation-skill` (one parent Feature; likely subdivided at spec time into `feature-matching` (Coverage), `ac-equivalence-grading` (AC faithfulness), `hallucination-detection`, `structural-grading`, and `report-generation`).
 - **Existing Features affected:** Closes the feedback loop on `retrofit-skill`. May share AC-equivalence judge prompts with `specify`'s reviewer-gates Feature (both ask "are these ACs equivalent / faithful?"). Could also be repurposed to grade `survey-skill` output (architecture summary accuracy) — out of scope for retrofit-evaluation MVP but a natural extension.
 - **Dependencies:**
   - `retrofit-skill` MVP must exist with calibration mode (`--ignore-existing-specs --output-dir`) shipped.
-  - Ground-truth calibration corpus must exist — at minimum `specstudio-skills` (already has Features) plus one external repo with hand-written SpecScore specs.
+  - Ground-truth calibration corpus must exist — at minimum `specstudio-skills` (already has Features) plus one external repo with hand-written SpecsCore specs.
   - An LLM provider with a model tier different from retrofit's coordinator/researcher models (cross-model judging discipline).
   - Optional: an existing eval framework (Inspect / promptfoo / deepeval) — see Open Questions; if adopted, becomes a hard dependency.
 

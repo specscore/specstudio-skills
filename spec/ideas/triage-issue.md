@@ -14,15 +14,15 @@ status: Draft
 
 ## Problem Statement
 
-How might we give SpecStudio a skill that takes a GitHub issue URL, classifies it into the SpecScore artifact taxonomy (idea, proposal, issue, or bug), attributes it to an existing Feature when detectable, and scaffolds the right artifact — so a maintainer's triage workflow produces spec-graph-integrated artifacts instead of mental bookkeeping?
+How might we give SpecStudio a skill that takes a GitHub issue URL, classifies it into the SpecsCore artifact taxonomy (idea, proposal, issue, or bug), attributes it to an existing Feature when detectable, and scaffolds the right artifact — so a maintainer's triage workflow produces spec-graph-integrated artifacts instead of mental bookkeeping?
 
 ## Context
 
-Today maintainers triage GitHub issues mentally: they read the issue, decide whether it is a feature request, a change to existing behavior, a problem report, or a diagnosed bug, and then manually create the corresponding artifact (if they create one at all). The issue-to-spec.md marketing initiative envisions converting GitHub issues into draft SpecScore features (Flow 3: /specstudio:from-issue), but that covers only the idea→feature path. The sidekick-issue-tracker-destinations Idea (Implementing) handles the outbound direction — capturing issues from within a host skill to GitHub. This Idea is the inbound complement: GitHub issue in, SpecScore artifact out. The four output types map to existing or in-flight SpecScore primitives: Idea (exists), Proposal/change-request (forward-referenced from feature/plan specs, canonical Feature spec in Draft via idea-types-and-lifecycle Idea), Issue (shipping via issue-artifact-type Feature, Approved), and Bug (defined by the bug-artifact-and-rca Idea in the specscore meta-spec repo — this skill consumes the bug Feature once it ships). The GitHub App auto-triage surface is explicitly a separate Idea.
+Today maintainers triage GitHub issues mentally: they read the issue, decide whether it is a feature request, a change to existing behavior, a problem report, or a diagnosed bug, and then manually create the corresponding artifact (if they create one at all). The issue-to-spec.md marketing initiative envisions converting GitHub issues into draft SpecsCore features (Flow 3: /specstudio:from-issue), but that covers only the idea→feature path. The sidekick-issue-tracker-destinations Idea (Implementing) handles the outbound direction — capturing issues from within a host skill to GitHub. This Idea is the inbound complement: GitHub issue in, SpecsCore artifact out. The four output types map to existing or in-flight SpecsCore primitives: Idea (exists), Proposal/change-request (forward-referenced from feature/plan specs, canonical Feature spec in Draft via idea-types-and-lifecycle Idea), Issue (shipping via issue-artifact-type Feature, Approved), and Bug (defined by the bug-artifact-and-rca Idea in the specscore meta-spec repo — this skill consumes the bug Feature once it ships). The GitHub App auto-triage surface is explicitly a separate Idea.
 
 ## Recommended Direction
 
-Build a specstudio:triage skill that takes a GitHub issue URL, fetches content via the gh CLI, classifies it into {idea, proposal, issue, bug} using the LLM's reading of the issue title, body, labels, and selected comments, attributes it to an existing Feature by matching against spec/features/*/README.md summaries, and scaffolds the right SpecScore artifact with a confirm-before-write gate. The four output paths:
+Build a specstudio:triage skill that takes a GitHub issue URL, fetches content via the gh CLI, classifies it into {idea, proposal, issue, bug} using the LLM's reading of the issue title, body, labels, and selected comments, attributes it to an existing Feature by matching against spec/features/*/README.md summaries, and scaffolds the right SpecsCore artifact with a confirm-before-write gate. The four output paths:
 
 - **Idea:** `specscore idea new` — for feature requests and vague concepts.
 - **Proposal:** writes to `spec/features/<feature>/proposals/<slug>.md` — for changes to existing behavior. Requires Feature attribution to succeed; if attribution fails, the skill asks the user to specify the Feature manually. If the user can't identify a target Feature, the skill reclassifies as an Idea (the change is proposing something that doesn't have a spec yet). If the canonical proposal Feature spec has not shipped, the skill degrades to writing an Idea with "proposed change to Feature X" framing and a source link.
@@ -35,7 +35,7 @@ The skill always confirms the classification with the user before writing.
 
 **Participant role awareness.** The skill distinguishes three roles in the issue thread using the GitHub API's `author_association` field: the **issue submitter** (the person who opened it — their replies are clarification input), **external users** (commenters with association NONE or CONTRIBUTOR — supplementary context, lower weight), and **maintainers** (OWNER, MEMBER, COLLABORATOR — their comments are authoritative triage context). A maintainer comment like "this is a duplicate of #12" or "this affects sidekick-capture" should directly influence classification and attribution. A submitter reply to a clarifying question provides the missing detail. External user comments are read but not treated as authoritative.
 
-Comment posture follows the rules from the issue-to-spec.md initiative: ask at most 3 questions per comment, ask only questions grounded in the issue text, do not repeat if ignored, do not use marketing language. Good comment shape: "SpecScore can draft this into a [type] spec, but two details are missing: 1. Who is the actor? 2. What should happen when [specific edge case from issue]?"
+Comment posture follows the rules from the issue-to-spec.md initiative: ask at most 3 questions per comment, ask only questions grounded in the issue text, do not repeat if ignored, do not use marketing language. Good comment shape: "SpecsCore can draft this into a [type] spec, but two details are missing: 1. Who is the actor? 2. What should happen when [specific edge case from issue]?"
 
 ## Alternatives Considered
 
@@ -43,7 +43,7 @@ Comment posture follows the rules from the issue-to-spec.md initiative: ask at m
 
 **Extend the existing sidekick skill with an inbound mode.** Instead of a new skill, add `--from-url` to `specstudio:sidekick` so it can capture from a GitHub issue URL in addition to capturing from the user's flow. *Lost because:* the use cases are architecturally opposite. Sidekick is "I'm mid-flow, park this observation and keep going" — speed over accuracy, minimal interaction. Triage is "I'm looking at an external issue and deciding what it means for my spec graph" — accuracy over speed, confirm-before-write. Merging them into one skill creates a mode flag that changes the skill's entire interaction model.
 
-**Defer to the GitHub App.** Skip the CLI/SpecStudio skill entirely and build the triage logic directly into the SpecScore GitHub App (the auto-triage surface described in issue-to-spec.md). *Lost because:* the App is a deployment surface that should consume triage logic, not define it. Building triage as a skill first means the logic can be tested locally, dogfooded on first-party repos, and validated before committing to an always-on automation surface. The App becomes a separate Idea that wraps the proven skill logic.
+**Defer to the GitHub App.** Skip the CLI/SpecStudio skill entirely and build the triage logic directly into the SpecsCore GitHub App (the auto-triage surface described in issue-to-spec.md). *Lost because:* the App is a deployment surface that should consume triage logic, not define it. Building triage as a skill first means the logic can be tested locally, dogfooded on first-party repos, and validated before committing to an always-on automation surface. The App becomes a separate Idea that wraps the proven skill logic.
 
 ## MVP Scope
 
@@ -76,7 +76,7 @@ One vertical slice: a maintainer runs `/triage https://github.com/org/repo/issue
 | Might-be-true | Batch triage (triaging multiple issues in one invocation) is worth building in v2. | Wait for the demand signal: if users request it after using single-issue triage for 2+ weeks, build it. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:**
   - `triage-skill` — the SpecStudio skill itself: input parsing, GitHub issue fetching, 4-way classification logic, Feature attribution, clarification loop, confirm-before-write UX, and artifact scaffolding dispatch.

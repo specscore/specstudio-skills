@@ -8,7 +8,7 @@ status: queued
 
 Sidekick seeds have no CLI-driven terminal status for "the idea shipped." `specscore idea change-status` targets only full Ideas (`spec/ideas/<slug>.md`) with the enum {Draft, Approved, Specifying, Specified, Implementing, Implemented, Archived}; `feature change-status` is Features-only; `specscore sidekick` exposes only `new`. None can set a seed under `spec/ideas/seeds/` to a closed state.
 
-The only existing `status: completed` seed (`specscore-cli-companion-implement-plan-feature-lint-rules`) was closed by a manual frontmatter hand-edit (commit 1d273b9), which contradicts the SpecScore tenet that all status transitions go through a CLI verb (see companion seeds `audit-all-specscore-skills-for-manual-status-edit`, `update-ideate-and-specify-skills-to-transition-artifact`).
+The only existing `status: completed` seed (`specscore-cli-companion-implement-plan-feature-lint-rules`) was closed by a manual frontmatter hand-edit (commit 1d273b9), which contradicts the SpecsCore tenet that all status transitions go through a CLI verb (see companion seeds `audit-all-specscore-skills-for-manual-status-edit`, `update-ideate-and-specify-skills-to-transition-artifact`).
 
 ## Suggested direction
 

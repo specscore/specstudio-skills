@@ -187,7 +187,7 @@ A new subcommand `specscore consilium verdict` that:
 
 ## How to verify the rule is live
 
-After the subcommand ships and a SpecScore project upgrades:
+After the subcommand ships and a SpecsCore project upgrades:
 
 ```bash
 specscore consilium verdict \
@@ -1491,7 +1491,7 @@ orchestrator task update <task-id> \
 
 ### Mirror the scribe summary to the seed
 
-Per REQ `verdict-summary-in-seed`, append a `## Consilium Verdict` section to the seed file. Placement: immediately before the SpecScore footer line if present, else end-of-file. If a `## Consilium Verdict` section already exists (re-enqueue case), replace in place (do NOT duplicate).
+Per REQ `verdict-summary-in-seed`, append a `## Consilium Verdict` section to the seed file. Placement: immediately before the SpecsCore footer line if present, else end-of-file. If a `## Consilium Verdict` section already exists (re-enqueue case), replace in place (do NOT duplicate).
 
 Section format:
 

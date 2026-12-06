@@ -53,7 +53,7 @@ A new optional per-task field in the Plan schema (e.g. **Execution:** inline | s
 | Might-be-true | `auto` should sometimes resolve a width-1 batch to inline on its own (e.g. tiny doc edits), rather than always defaulting to subagent unless explicitly inline. | Revisit at specify with real plans; compare default-subagent vs heuristic-inline. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** an `implement-per-task-execution-mode` Feature defining the `**Execution:**` field, its values (`inline` / `subagent` / `auto`), the `inline` ⟺ width-1 constraint, and how implement honors each.
 - **Existing Features affected:** `specstudio-implement-skill` (dispatch logic gains an inline path; generalizes single-pass execution from whole-run to per-task); `specstudio-plan-skill` (the Plan schema and lint gain the per-task field); `implement-workflow-execution-engine` (its width-1 branch hands off to this Idea's inline/subagent choice).

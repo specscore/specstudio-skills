@@ -5,7 +5,7 @@ status: Stable
 
 # Feature: Sidekick Destination Resolution
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/sidekick-capture/destination-resolution?op=request-change) |
 
 **Status:** Stable
 **Source Ideas:** idea-skills-destination-resolution
@@ -13,7 +13,7 @@ status: Stable
 
 ## Summary
 
-Sub-Feature of [`sidekick-capture`](../README.md). Adds a pre-write destination-resolution step to `specstudio:sidekick` so that, in multi-repo SpecScore workspaces, the host AI agent deliberates about which repo the captured seed belongs in before the write happens. The agent's pick + one-line reason is surfaced as an inline confirmation prompt the human can accept (press enter) or override (type a different repo slug or path). Ships alongside a new `specstudio:relocate-idea` skill — a thin shell over the [`specscore idea relocate`](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/idea/relocate/README.md) CLI verb — that handles the recovery path when the picked destination turns out wrong, with opt-in local mismatch logging at `.specscore/destination-resolution-log.jsonl` for future prompt-template tuning.
+Sub-Feature of [`sidekick-capture`](../README.md). Adds a pre-write destination-resolution step to `specstudio:sidekick` so that, in multi-repo SpecsCore workspaces, the host AI agent deliberates about which repo the captured seed belongs in before the write happens. The agent's pick + one-line reason is surfaced as an inline confirmation prompt the human can accept (press enter) or override (type a different repo slug or path). Ships alongside a new `specstudio:relocate-idea` skill — a thin shell over the [`specscore idea relocate`](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/idea/relocate/README.md) CLI verb — that handles the recovery path when the picked destination turns out wrong, with opt-in local mismatch logging at `.specscore/destination-resolution-log.jsonl` for future prompt-template tuning.
 
 ## Problem
 
@@ -169,7 +169,7 @@ Given a workspace at `~/projects/specscore/` containing `specstudio-skills`, `sp
 ### AC: single-repo-bypass-writes-to-cwd
 **Requirements:** [#req:single-repo-bypass](#req-single-repo-bypass)
 
-Given a workspace with no sibling SpecScore repos (the source project is the only `specscore.yaml`-bearing directory in its parent), invoking sidekick capture proceeds directly to the write step without displaying any deliberation prompt or confirmation UX. The seed lands at `spec/ideas/seeds/<slug>.md` in the source project. Today's behavior is preserved.
+Given a workspace with no sibling SpecsCore repos (the source project is the only `specscore.yaml`-bearing directory in its parent), invoking sidekick capture proceeds directly to the write step without displaying any deliberation prompt or confirmation UX. The seed lands at `spec/ideas/seeds/<slug>.md` in the source project. Today's behavior is preserved.
 
 ### AC: helper-file-exists-and-conforms
 **Requirements:** [#req:helper-location](#req-helper-location), [#req:helper-contract](#req-helper-contract)

@@ -1,10 +1,10 @@
-# SpecScore Studio Skills
+# SpecsCore Studio Skills
 
 **Spec-driven development.**
 
 AI skills (and a coming Web UI) for efficient spec-driven development — the full lifecycle: **ideate ⇒ specify ⇒ plan ⇒ implement ⇒ verify ⇒ recap ⇒ ship.** SpecStudio turns vague ideas into lintable, testable specifications and gates implementation on those specifications being clear, complete, and approved. Reviews are stage-internal — see [Reviewer Gates](spec/features/reviewer-gates/README.md).
 
-This repo (`specstudio-skills`) is the AI-agent plugin surface of SpecScore Studio: skills, commands, and supporting tooling for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, and Cursor. The landing/docs site lives at [`specscore-studio`](https://github.com/specscore/specscore-studio), and the `/app/` web client lives at [`specscore-studio-app`](https://github.com/specscore/specscore-studio-app).
+This repo (`specstudio-skills`) is the AI-agent plugin surface of SpecsCore Studio: skills, commands, and supporting tooling for Claude Code, Codex, Gemini CLI, GitHub Copilot CLI, and Cursor. The landing/docs site lives at [`specscore-studio`](https://github.com/specscore/specscore-studio), and the `/app/` web client lives at [`specscore-studio-app`](https://github.com/specscore/specscore-studio-app).
 
 ## Why a studio
 
@@ -12,15 +12,15 @@ A studio is a workspace where something gets made end-to-end. SpecStudio is the 
 
 Alongside it:
 
-- [**SpecScore**](https://specscore.org/) — the open protocol every spec artifact conforms to.
-  - **Rehearse** — the markdown-native test framework for SpecScore specs. SpecStudio scaffolds Rehearse test stubs from acceptance criteria.
-- [**SpecScore AI Marketplace**](https://github.com/specscore/ai-marketplace) — the dedicated marketplace for SpecScore-aligned AI-agent plugins (`specstudio` and `specscore`).
+- [**SpecsCore**](https://specscore.org/) — the open protocol every spec artifact conforms to.
+  - **Rehearse** — the markdown-native test framework for SpecsCore specs. SpecStudio scaffolds Rehearse test stubs from acceptance criteria.
+- [**SpecsCore AI Marketplace**](https://github.com/specscore/ai-marketplace) — the dedicated marketplace for SpecsCore-aligned AI-agent plugins (`specstudio` and `specscore`).
 
 ## Install
 
 ### Claude Code
 
-Published on the [SpecScore AI Marketplace](https://github.com/specscore/ai-marketplace). Install into Claude Code in two steps:
+Published on the [SpecsCore AI Marketplace](https://github.com/specscore/ai-marketplace). Install into Claude Code in two steps:
 
 ```
 /plugin marketplace add specscore/ai-marketplace
@@ -79,7 +79,7 @@ mkdir -p .cursor/skills && cp -R specstudio-skills/skills/* .cursor/skills/
 
 The `specstudio` plugin declares one dependency on a sibling plugin:
 
-- **`specscore`** — wraps the `specscore` CLI as agent skills for SpecScore lint, navigation, and lifecycle operations. Lives in the same SpecScore marketplace (`/plugin install specscore@specscore`). Repo: [`ai-plugin-specscore`](https://github.com/specscore/ai-plugin-specscore).
+- **`specscore`** — wraps the `specscore` CLI as agent skills for SpecsCore lint, navigation, and lifecycle operations. Lives in the same SpecsCore marketplace (`/plugin install specscore@specscore`). Repo: [`ai-plugin-specscore`](https://github.com/specscore/ai-plugin-specscore).
 
 In Claude Code, it's **installed automatically** when you install `specstudio` — Claude Code resolves the dependency graph by plugin name across any marketplaces the user has registered. Uninstalling `specstudio` does not remove the dependency; run `claude plugin prune` (or `claude plugin uninstall specstudio --prune`) to clean it up if you don't want it around.
 
@@ -90,7 +90,7 @@ Once installed, the two plugins coexist as independent slash-command namespaces:
 | Plugin | Slash namespace | Role |
 |---|---|---|
 | `specstudio` | `specstudio:*` | High-level SDD methodology skills (this plugin) |
-| `specscore` | `specscore:*` | SpecScore CLI wrapper |
+| `specscore` | `specscore:*` | SpecsCore CLI wrapper |
 
 ## What's in the box
 
@@ -98,8 +98,8 @@ Once installed, the two plugins coexist as independent slash-command namespaces:
 
 | Skill | Purpose |
 |---|---|
-| `specstudio:ideate` | Refine raw ideas into SpecScore Idea artifacts through structured divergent/convergent thinking. Gates on a lint-clean `spec/ideas/<slug>.md` that the user has approved. |
-| `specstudio:specify` | Turn an approved Idea into a SpecScore Feature with requirements and `Given / When / Then` acceptance criteria at `spec/features/<slug>/`. Gates implementation until the Feature is lint-clean and approved. |
+| `specstudio:ideate` | Refine raw ideas into SpecsCore Idea artifacts through structured divergent/convergent thinking. Gates on a lint-clean `spec/ideas/<slug>.md` that the user has approved. |
+| `specstudio:specify` | Turn an approved Idea into a SpecsCore Feature with requirements and `Given / When / Then` acceptance criteria at `spec/features/<slug>/`. Gates implementation until the Feature is lint-clean and approved. |
 
 More skills covering the rest of the lifecycle (implement, verify, recap, ship) are on the roadmap, alongside a web authoring UI at [`specscore.studio`](https://specscore.studio).
 
@@ -132,7 +132,7 @@ See [`skills/shared/philosophy.md`](./skills/shared/philosophy.md) for the full 
 
 | | What it does | Layer |
 |---|---|---|
-| [SpecScore](https://specscore.org/) | The protocol: feature/requirement/AC format, lint, LSP | Open source |
+| [SpecsCore](https://specscore.org/) | The protocol: feature/requirement/AC format, lint, LSP | Open source |
 | **SpecStudio** | Work on one project end-to-end, including spec↔code coherence — AI skills in your IDE today, web authoring UI on the way | **Open source** |
 
 SpecStudio skills work standalone with Claude Code.
@@ -146,15 +146,15 @@ The SpecStudio family follows the `specstudio-<role>` stem — every repo in the
 - `specscore-studio-app` — `/app/` web client
 - `specstudio-api` — backend (planned)
 
-The wrapper-prefix `ai-plugin-*` (used by [`ai-plugin-specscore`](https://github.com/specscore/ai-plugin-specscore)) is reserved for thin CLI wrappers — SpecScore Studio is a product, not a wrapper.
+The wrapper-prefix `ai-plugin-*` (used by [`ai-plugin-specscore`](https://github.com/specscore/ai-plugin-specscore)) is reserved for thin CLI wrappers — SpecsCore Studio is a product, not a wrapper.
 
-Brand spelling: `SpecScore Studio` (formal copy, first mention, contexts where the SpecScore relationship matters) · `SpecStudio` (casual copy, subsequent mentions, in-product) · `specstudio` (identifier token — repos, namespaces, plugin manifest `name`).
+Brand spelling: `SpecsCore Studio` (formal copy, first mention, contexts where the SpecsCore relationship matters) · `SpecStudio` (casual copy, subsequent mentions, in-product) · `specstudio` (identifier token — repos, namespaces, plugin manifest `name`).
 
 ## Dogfooding
 
 `specstudio-skills` specifies and develops itself with its own tools.
 
-**Specified in SpecScore.** Every feature, idea, and acceptance criterion in this repo lives under [`spec/`](./spec/README.md) as a SpecScore artifact:
+**Specified in SpecsCore.** Every feature, idea, and acceptance criterion in this repo lives under [`spec/`](./spec/README.md) as a SpecsCore artifact:
 
 - [`spec/features/`](./spec/features/README.md) — Feature specs for each skill (`ideate`, `specify`, `plan`, planned `implement`/etc.) with `Given / When / Then` acceptance criteria and Rehearse test stubs.
 - [`spec/ideas/`](./spec/ideas/README.md) — Pre-spec one-pagers for skills that haven't been promoted to Features yet.
@@ -168,7 +168,7 @@ If you want to see the methodology applied at scale, this repo is the reference.
 
 ## Code exploration & spec ↔ code linkage
 
-We use [Codegrapher](https://codegrapher.dev/) for efficient code exploration and bidirectional linkage between specifications and source code. Codegrapher indexes the codebase into a queryable knowledge graph of symbols and their relationships, letting the SpecStudio skills navigate and trace code quickly instead of grepping — and keep SpecScore specs and the code that implements them honest with each other, in both directions.
+We use [Codegrapher](https://codegrapher.dev/) for efficient code exploration and bidirectional linkage between specifications and source code. Codegrapher indexes the codebase into a queryable knowledge graph of symbols and their relationships, letting the SpecStudio skills navigate and trace code quickly instead of grepping — and keep SpecsCore specs and the code that implements them honest with each other, in both directions.
 
 ## Status
 

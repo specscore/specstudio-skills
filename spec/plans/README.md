@@ -4,9 +4,9 @@ format: https://specscore.md/plans-index-specification
 
 # SpecStudio Plans
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/plans?op=request-change) |
 
-Implementation plans for Approved SpecScore Features. Each plan breaks a Feature's REQs and ACs into ordered, verifiable tasks that an engineer (human or agent) can execute task-by-task.
+Implementation plans for Approved SpecsCore Features. Each plan breaks a Feature's REQs and ACs into ordered, verifiable tasks that an engineer (human or agent) can execute task-by-task.
 
 Plans here are authored by `superpowers:writing-plans` today and will be authored by `specstudio:plan` once that skill ships ([Approved Idea](../ideas/specstudio-plan-skill.md)).
 

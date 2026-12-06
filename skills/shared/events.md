@@ -17,7 +17,7 @@ actor:
   id: <e.g., "skill:specstudio:ideate", "user:<username>", "agent:<agent-id>">
 artifact:
   type: idea | feature | plan
-  id: <stable SpecScore ID>
+  id: <stable SpecsCore ID>
   path: <path relative to repo root>
   revision: <git SHA at time of emission>
 payload:
@@ -342,7 +342,7 @@ payload:
 | `reason` | `user-requested` \| `scope-suggested` | `user-requested` when the user chose the option unprompted; `scope-suggested` when the skill's heuristic suggested the lighter path and the user confirmed. |
 | `source_artifact.type` | `idea` \| `feature` | The artifact type that was the input to the menu-presenting skill. |
 | `source_artifact.path` | `string` | Path to the source artifact relative to repo root (e.g., `spec/ideas/fix-typo.md`). |
-| `source_artifact.slug` | `string` | The SpecScore slug of the source artifact. |
+| `source_artifact.slug` | `string` | The SpecsCore slug of the source artifact. |
 
 **Emission rules:**
 
@@ -387,7 +387,7 @@ payload:
   feature_slugs: [<feat-1>, <feat-2>, …]
 ```
 
-This is a stricter event than the previous `idea.specified` (which fired on first Feature linking). The new semantics ("all Features have stabilized") match the canonical SpecScore Idea spec's `Specified` definition.
+This is a stricter event than the previous `idea.specified` (which fired on first Feature linking). The new semantics ("all Features have stabilized") match the canonical SpecsCore Idea spec's `Specified` definition.
 
 **No skill emits these events directly.** Skill authors must not manually edit `promotes_to` or set `Status: Implementing` / `Status: Specified` by hand.
 

@@ -8,7 +8,7 @@
 
 ## Purpose
 
-This doc captures the concrete technical surface — manifests, hooks, file layout, namespacing — for shipping SpecScore as a Spec Kit **preset** and Synchestra as a Spec Kit **extension**. It's the implementation companion to [`README.md`](README.md). Read that first for the strategic context.
+This doc captures the concrete technical surface — manifests, hooks, file layout, namespacing — for shipping SpecsCore as a Spec Kit **preset** and Synchestra as a Spec Kit **extension**. It's the implementation companion to [`README.md`](README.md). Read that first for the strategic context.
 
 ---
 
@@ -44,10 +44,10 @@ Listed in priority order. Each is independently shippable; together they cover a
 
 ### 2.1. `speckit-specscore` — preset (★★★★★)
 
-**Goal:** every Spec Kit run produces machine-validatable SpecScore by default.
+**Goal:** every Spec Kit run produces machine-validatable SpecsCore by default.
 
 **Two parts:**
-- **Preset templates** that replace `spec-template.md`, `plan-template.md`, `tasks-template.md` with SpecScore-structured equivalents (Markdown body + YAML frontmatter matching the SpecScore schema).
+- **Preset templates** that replace `spec-template.md`, `plan-template.md`, `tasks-template.md` with SpecsCore-structured equivalents (Markdown body + YAML frontmatter matching the SpecsCore schema).
 - **A small companion extension** `speckit-specscore-lint` that hooks `after_specify`, `after_plan`, `after_tasks`, `after_analyze` to run `specscore spec lint` and surface drift.
 
 > A preset on its own can't run hooks (presets only override templates). The lint half therefore ships as a thin extension. Keep the names paired so users install both with one command in our docs.
@@ -57,9 +57,9 @@ Listed in priority order. Each is independently shippable; together they cover a
 .specify/presets/specscore/
 ├── preset.yml                         # preset manifest
 ├── templates/
-│  ├── spec-template.md                # SpecScore feature spec template
-│  ├── plan-template.md                # SpecScore plan template
-│  └── tasks-template.md               # SpecScore tasks template
+│  ├── spec-template.md                # SpecsCore feature spec template
+│  ├── plan-template.md                # SpecsCore plan template
+│  └── tasks-template.md               # SpecsCore tasks template
 └── README.md
 ```
 
@@ -68,9 +68,9 @@ Listed in priority order. Each is independently shippable; together they cover a
 schema_version: "1.0"
 extension:
   id: specscore-lint
-  name: SpecScore Lint
+  name: SpecsCore Lint
   version: 0.1.0
-  description: Validate Spec Kit outputs against the SpecScore schema and surface drift.
+  description: Validate Spec Kit outputs against the SpecsCore schema and surface drift.
   author: Synchestra
   repository: https://github.com/specscore/speckit-specscore
   license: Apache-2.0
@@ -96,7 +96,7 @@ hooks:
   after_specify:
     command: speckit.specscore.lint
     optional: false
-    description: Validate spec.md against SpecScore schema immediately after authoring.
+    description: Validate spec.md against SpecsCore schema immediately after authoring.
   after_plan:
     command: speckit.specscore.lint
     optional: false
@@ -108,13 +108,13 @@ hooks:
   after_analyze:
     command: speckit.specscore.lint
     optional: true
-    prompt: "Re-run SpecScore lint after analysis?"
+    prompt: "Re-run SpecsCore lint after analysis?"
     description: Optional re-validation after cross-artifact analysis.
 
 tags: [specscore, validation, schema, lint]
 ```
 
-**Why this lands:** users keep their familiar Spec Kit workflow but their outputs become a portable open standard from day one. SpecScore goes from "another spec format you have to learn" to "the validated form of the spec you're already writing."
+**Why this lands:** users keep their familiar Spec Kit workflow but their outputs become a portable open standard from day one. SpecsCore goes from "another spec format you have to learn" to "the validated form of the spec you're already writing."
 
 ---
 
@@ -284,9 +284,9 @@ What we *cannot* do as a Spec Kit extension, and therefore must keep on the orch
 |---|---|
 | **Optimistic-locking task claim** | Requires a separate state repo with its own git remote — outside `.specify/`. Extensions can call out to it but can't define it. |
 | **Async / Hub execution** | Hub is a remote daemon + dashboard, not a slash command. The extension can dispatch, but the platform lives outside Spec Kit. |
-| **Schema validation at commit time** | Pre-commit/pre-push/CI hooks run on the user's repo, not via Spec Kit's lifecycle. Extensions can lint *during* a flow; only Synchestra/SpecScore tooling can guard *every* commit. |
+| **Schema validation at commit time** | Pre-commit/pre-push/CI hooks run on the user's repo, not via Spec Kit's lifecycle. Extensions can lint *during* a flow; only Synchestra/SpecsCore tooling can guard *every* commit. |
 | **Multi-repo coordination** | Spec Kit assumes one project, one repo. Multi-repo branching/merge is Synchestra-side. |
-| **Hierarchical WBS / nested tasks** | Spec Kit's `tasks.md` is flat by design. We can render a flat list; recursion requires the SpecScore-backed Synchestra state repo. |
+| **Hierarchical WBS / nested tasks** | Spec Kit's `tasks.md` is flat by design. We can render a flat list; recursion requires the SpecsCore-backed Synchestra state repo. |
 | **Outstanding Questions lifecycle** | `/speckit.clarify` is one-shot. Persistent OQs that survive across sessions/agents require the orchestrator's state repo conventions. |
 | **Plugin SPI for Synchestra-on-its-own** | Spec Kit's manifest is for Spec Kit users only. We still need a Synchestra-native plugin SPI for the (large) population who never touch Spec Kit. |
 
@@ -315,7 +315,7 @@ These gaps are not a problem — they're the differentiation. The extension is a
 |---|---|
 | Spec Kit ships breaking manifest changes (1.0 → 2.0) | Pin `requires.speckit_version`; keep extensions in their own repos so we can release patches independently of the orchestrator core. |
 | GitHub absorbs equivalent functionality (e.g. native multi-agent in Spec Kit core) | the orchestrator's substrate value (portable schema, multi-repo, Hub, async) doesn't disappear — it becomes the layer below. We'd lose the "extension is the only way to get this" framing but keep the underlying differentiation. |
-| User confusion: "is this Synchestra or Spec Kit?" | Keep the README crystal: Spec Kit = author, SpecScore = format, Synchestra = run. Use Spec Kit's vocabulary in extension docs. |
+| User confusion: "is this Synchestra or Spec Kit?" | Keep the README crystal: Spec Kit = author, SpecsCore = format, Synchestra = run. Use Spec Kit's vocabulary in extension docs. |
 | Extension becomes the only Synchestra anyone tries | Make sure `orchestrator` standalone CLI ships with first-class onboarding too. The Spec Kit extension is one path, not the path. |
 | Maintenance burden of three extensions | Three small repos, shared release tooling. Each extension is < 1k LoC of glue around our existing CLIs — most "code" is markdown command files. |
 

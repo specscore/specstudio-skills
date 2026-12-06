@@ -1,9 +1,9 @@
 # `plan` skill
 
-The `specstudio:plan` Claude Code skill — turns an approved SpecScore Feature into a lint-clean Plan artifact at `spec/plans/<slug>.md`, an ordered list of tasks where each task references one or more AC IDs from its source Feature.
+The `specstudio:plan` Claude Code skill — turns an approved SpecsCore Feature into a lint-clean Plan artifact at `spec/plans/<slug>.md`, an ordered list of tasks where each task references one or more AC IDs from its source Feature.
 
 - **Skill manifest:** [`SKILL.md`](./SKILL.md) — the canonical, machine-readable skill definition.
-- **Feature specification:** [`spec/features/skills/plan/`](../../spec/features/skills/plan/README.md) — the SpecScore Feature this skill implements.
+- **Feature specification:** [`spec/features/skills/plan/`](../../spec/features/skills/plan/README.md) — the SpecsCore Feature this skill implements.
 - **Skills index:** [`../README.md`](../README.md) — all SpecStudio skills with status and lifecycle position.
 
 ## What it does

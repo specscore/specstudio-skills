@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Verify Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/verify?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-05-22
@@ -15,7 +15,7 @@ status: Approved
 
 ## Summary
 
-The `specstudio:verify` skill consumes an approved SpecScore Feature and produces a machine-checkable per-AC verdict report. For each acceptance criterion in the Feature, the skill walks `git log` for the `Verifies:` commit-message trailer that `specstudio:implement` writes, dispatches a built-in AI subagent with the AC text plus the matching commits and diffs, and aggregates the subagent's verdicts into a Markdown report with a grep-friendly YAML summary block at the top. The skill closes the SpecStudio pipeline's verify slot so downstream skills (`recap`, `review`, `ship`) have an honest gate to consume. Implementation lives at `skills/verify/`.
+The `specstudio:verify` skill consumes an approved SpecsCore Feature and produces a machine-checkable per-AC verdict report. For each acceptance criterion in the Feature, the skill walks `git log` for the `Verifies:` commit-message trailer that `specstudio:implement` writes, dispatches a built-in AI subagent with the AC text plus the matching commits and diffs, and aggregates the subagent's verdicts into a Markdown report with a grep-friendly YAML summary block at the top. The skill closes the SpecStudio pipeline's verify slot so downstream skills (`recap`, `review`, `ship`) have an honest gate to consume. Implementation lives at `skills/verify/`.
 
 ## Problem
 
@@ -107,7 +107,7 @@ After writing the report, the skill MUST stage it with `git add spec/features/<f
 
 #### REQ: report-index-readme
 
-The skill MUST create `spec/features/<feature-slug>/_verify/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_verify/` directory. The README MUST follow SpecScore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verdict summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.md/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
+The skill MUST create `spec/features/<feature-slug>/_verify/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_verify/` directory. The README MUST follow SpecsCore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verdict summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.md/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
 
 ### Exit semantics
 

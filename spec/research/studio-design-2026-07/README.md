@@ -1,10 +1,10 @@
-# SpecScore Studio — Product Design (2026-07)
+# SpecsCore Studio — Product Design (2026-07)
 
 **Author:** Claude (Chief Product Architect / Knowledge Architect / DX Lead) · **Dataset:** the Sneat ecosystem (~190 repos, 63 domains, 30 products) · **Method:** the 2026-07 ecosystem review (`sneat-co/backstage/spec/research/ecosystem-review-2026-07/`) plus one full execution night in which the author and ~20 AI agents *were* the target users — every friction logged here was actually hit, with a timestamp.
 
 ## 1 · Product vision
 
-**SpecScore Studio is the answer layer for software ecosystems.**
+**SpecsCore Studio is the answer layer for software ecosystems.**
 
 Not a documentation site (docs become projections of it), not an IDE (it never edits code), not a graph explorer (graphs are its evidence, not its UX). Studio is the place where any question about an ecosystem — asked by a human or an AI agent — gets an **instant, cited, freshness-stamped answer**, and where knowledge produced while working (decisions, gotchas, session outcomes) lands as navigable facts instead of chat ephemera.
 

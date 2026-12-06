@@ -65,7 +65,7 @@ Done when running any specstudio skill that triggers `lint --fix` stages every f
 | Might-be-true | Users will sometimes want lint syncs in a separate commit | Defer; the human can split the staged set manually — only revisit if requested repeatedly |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** "Stage lint --fix changes from the CLI fixed-files report" (shared skill auto-stage step).
 - **Existing Features affected:** the auto-stage step in the `ideate`, `specify`, `plan`, and `implement` skills, plus the shared guidance they inherit.

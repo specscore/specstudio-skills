@@ -2,7 +2,7 @@
 format: https://specscore.md/scenario-specification
 ---
 
-# Scenario: `gates:` block is preserved verbatim across SpecScore tooling read/write cycles
+# Scenario: `gates:` block is preserved verbatim across SpecsCore tooling read/write cycles
 
 **Status:** pending
 **Validates:** [reviewer-gates#ac:gates-block-preserved](../README.md#ac-gates-block-preserved)

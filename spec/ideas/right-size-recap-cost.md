@@ -58,7 +58,7 @@ A timeboxed (~1 week) spike: add a top-level recap config policy (default requir
 | Might-be-true | Incremental re-recap can reliably detect "changed ACs" from the mapped commit-set diff between two recap revisions. | Defer until the fast-follow; spike a commit-set comparison against two real recap runs and confirm unchanged-AC verdicts can be safely carried forward. |
 
 
-## SpecScore Integration
+## SpecsCore Integration
 
 - **New Features this would create:** A recap-gate-policy capability (config schema + ship enforcement behavior) — likely an amendment to the Ship Skill Feature rather than a standalone Feature. The incremental-re-recap fast-follow would amend the Recap Skill Feature.
 - **Existing Features affected:** Ship Skill (`refuses-on-recap-contradiction` AC gains a config-gated waiver path; `bars-execution-and-orchestration` boundary must be checked since it constrains the `ship:` block); Recap Skill (only for the fast-follow incremental mode). Repo config schema (`specscore.yaml`) gains a `recap:` block.

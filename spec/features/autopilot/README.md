@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Autopilot: end-to-end autonomous run
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/autopilot?op=request-change) |
 **Status:** Approved
 **Date:** 2026-07-03
 **Owner:** alexander.trakhimenok

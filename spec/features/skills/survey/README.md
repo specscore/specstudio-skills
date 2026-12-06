@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Survey Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/survey?op=request-change) |
 
 **Status:** Approved
 **Date:** 2026-05-31
@@ -58,7 +58,7 @@ The skill MUST restrict content reads to the v1 allowlist in [`skills/shared/sur
 | CI and tooling | `.github/workflows/*.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`, `Makefile`, `justfile`, `Taskfile.yml` |
 | Release and packaging | `.goreleaser.yml`, `.goreleaser.yaml`, `release-please-config.json`, `.release-please-manifest.json`, `.releaserc`, `.releaserc.json`, `.changeset/config.json` |
 | Runtime pinning | `.tool-versions`, `.nvmrc`, `.python-version`, `.ruby-version` |
-| SpecScore | `specscore.yaml` |
+| SpecsCore | `specscore.yaml` |
 | Docs | repo-root `README*`, `ARCHITECTURE*`, `CONTRIBUTING*`, and top-level `docs/**` filenames; docs content reads are size-capped |
 
 The skill MUST summarize any skipped allowlisted file whose content exceeds the size cap as "skipped due to size" rather than reading it partially without disclosure.
@@ -130,7 +130,7 @@ The Markdown artifact MUST contain, in order:
 8. `## Sensitive Path Inventory`.
 9. `## Warnings`.
 10. `## Open Questions`.
-11. SpecScore research-artifact footer.
+11. SpecsCore research-artifact footer.
 
 The Markdown MAY include Mermaid diagrams, but it MUST remain useful when Mermaid is not rendered.
 

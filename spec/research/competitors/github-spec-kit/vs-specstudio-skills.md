@@ -5,7 +5,7 @@
 **Author:** Alexander Trakhimenok (with Claude)
 **Audience:** Internal / self
 **Companion docs:**
-- [`README.md`](README.md) — the broader product-level (CLI vs. CLI) analysis: Spec Kit vs. SpecScore + Synchestra + Rehearse
+- [`README.md`](README.md) — the broader product-level (CLI vs. CLI) analysis: Spec Kit vs. SpecsCore + Synchestra + Rehearse
 - [`extension-integration.md`](extension-integration.md) — manifest-level integration plan
 - [`../../ideate-vs-brainstorming-skills-analysis.md`](../../ideate-vs-brainstorming-skills-analysis.md) — the upstream pattern that `specstudio:ideate` / `specstudio:specify` were derived from
 
@@ -21,7 +21,7 @@ Same job — *get from prompt to spec without writing the wrong thing* — solve
 | **Skill set, freeform output** | `obra/superpowers` (`brainstorming`) + `addyosmani/agent-skills` (`idea-refine`, `spec-driven-development`, …) | Markdown skill files invoked via the host runtime's Skill tool; produce prose markdown to `docs/` |
 | **Skill set, schema-validated output** | `specscore/specstudio-skills` (`specstudio:ideate`, `specstudio:specify`) | Same Skill-tool invocation surface, but artifacts land in `spec/` and are gated by `specscore lint` |
 
-**SpecStudio skills are the schema-bearing skill-layer expression of the same SDD methodology Spec Kit popularized at the CLI layer.** They share Spec Kit's funnel shape (idea → spec → …) but inherit Superpowers' hard-gate discipline and agent-skills' divergent/convergent ideation, then bind every artifact to a typed SpecScore tree so the output is machine-checkable rather than prose-by-convention.
+**SpecStudio skills are the schema-bearing skill-layer expression of the same SDD methodology Spec Kit popularized at the CLI layer.** They share Spec Kit's funnel shape (idea → spec → …) but inherit Superpowers' hard-gate discipline and agent-skills' divergent/convergent ideation, then bind every artifact to a typed SpecsCore tree so the output is machine-checkable rather than prose-by-convention.
 
 If Spec Kit is the on-ramp, and Superpowers/agent-skills are the workflow library, **SpecStudio skills are the slot where SDD becomes a typed contract** — the same activities, but their outputs are addressable, lintable, and queryable.
 
@@ -35,7 +35,7 @@ If Spec Kit is the on-ramp, and Superpowers/agent-skills are the workflow librar
 | **Invocation** | Slash commands generated *by the CLI* into the agent's command directory | Skill tool (`Skill` / `skill` / `activate_skill`), plus optional slash aliases | Skill tool, plus `/ideate` and `/specify` aliases |
 | **Authoring funnel** | 7 stages: constitution → specify → clarify → plan → tasks → analyze → implement | 2 disjoint pieces: `idea-refine` (agent-skills) for divergence; `brainstorming` (superpowers) for design gating | 2 composed stages: `specstudio:ideate` (divergence + convergence) → `specstudio:specify` (design + gating) |
 | **Output location** | `.specify/specs/{N}-{name}/spec.md` (etc.) inside the product repo | `docs/ideas/<name>.md` (agent-skills) and `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` (superpowers) | `spec/ideas/<slug>.md` and `spec/features/<slug>/README.md` — typed, lintable |
-| **Output format** | Prose markdown with `[NEEDS CLARIFICATION]` string markers | Freeform markdown | SpecScore-typed: title-prefix dispatch key (`# Idea: …` / `# Feature: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, …), fixed section schema, promotion graph, status lifecycle |
+| **Output format** | Prose markdown with `[NEEDS CLARIFICATION]` string markers | Freeform markdown | SpecsCore-typed: title-prefix dispatch key (`# Idea: …` / `# Feature: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, …), fixed section schema, promotion graph, status lifecycle |
 | **Validation** | None at the format level (agent is expected to follow templates) | None | `specscore lint` rejects placeholders, missing sections, broken promotion links |
 | **"Too simple to spec" defense** | Implicit via funnel | Explicit (Superpowers `brainstorming` `<HARD-GATE>`) | Explicit, inherited from Superpowers, plus enforced by lint failure |
 | **Divergent ideation** | Not a first-class step | Yes — agent-skills `idea-refine` ships SCAMPER, HMW, JTBD, etc. | Yes — `specstudio:ideate` references `frameworks.md` borrowed from agent-skills |
@@ -45,7 +45,7 @@ If Spec Kit is the on-ramp, and Superpowers/agent-skills are the workflow librar
 | **Multi-agent / async** | Single session, single agent | Single session | Skill-level: single session. But artifacts are addressable so Synchestra can dispatch the resulting plans to many agents/sessions/machines |
 | **Cross-artifact link integrity** | None | None | `promotes_to`, `supersedes`, `depends_on` resolve as relative paths inside `spec/`; lint catches broken links |
 | **Per-agent install matrix** | Required (`specify init --integration <agent>`) | Not required (skills are runtime-agnostic) | Not required (same — runtime-agnostic via Skill tool) |
-| **License** | MIT | MIT (both) | Apache-2.0 (skills) + CC BY 4.0 (SpecScore spec text) |
+| **License** | MIT | MIT (both) | Apache-2.0 (skills) + CC BY 4.0 (SpecsCore spec text) |
 
 ---
 
@@ -63,7 +63,7 @@ SpecStudio skills are **skills that the agent loads natively**. There is no sepa
 
 Spec Kit produces prose markdown with conventions. The conventions are useful for humans and pliable for agents, but `[NEEDS CLARIFICATION]` is a string match, not a schema. Two Spec Kit users producing two `spec.md` files cannot in general be diffed, merged, queried, or lint-coupled across a fleet.
 
-SpecStudio skills emit SpecScore-typed artifacts: title-prefix dispatch key (`# Idea: …` / `# Feature: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, …), and a fixed section schema. `specscore lint` rejects placeholders, missing required sections, missing required header fields, broken promotion links, and Idea/Feature graph violations. The artifacts are tool-readable: Synchestra agents pick them up by slug-as-ID; Rehearse generates test stubs from the Given/When/Then ACs; CI gates merges that touch features tracing to archived Ideas.
+SpecStudio skills emit SpecsCore-typed artifacts: title-prefix dispatch key (`# Idea: …` / `# Feature: …`), bold-prefixed body metadata (`**Status:**`, `**Date:**`, `**Owner:**`, …), and a fixed section schema. `specscore lint` rejects placeholders, missing required sections, missing required header fields, broken promotion links, and Idea/Feature graph violations. The artifacts are tool-readable: Synchestra agents pick them up by slug-as-ID; Rehearse generates test stubs from the Given/When/Then ACs; CI gates merges that touch features tracing to archived Ideas.
 
 **Consequence:** SpecStudio skills' deliverable is a **typed contract** that survives the conversation. Spec Kit's deliverable is a **shared convention** that needs everyone in the loop to agree.
 
@@ -98,7 +98,7 @@ Spec Kit's methodology is **invented in-house by GitHub** (with prior art credit
 SpecStudio's methodology is **explicitly composed from upstream skills**:
 - The divergent/convergent shape and `frameworks.md` come from `addyosmani/agent-skills/idea-refine`.
 - The hard-gate, one-question-at-a-time, reviewer-subagent, and visual-companion patterns come from `obra/superpowers/brainstorming`.
-- The schema discipline, lint-clean output, and addressable artifacts come from SpecScore.
+- The schema discipline, lint-clean output, and addressable artifacts come from SpecsCore.
 
 The merge logic is documented in [`../../ideate-vs-brainstorming-skills-analysis.md`](../../ideate-vs-brainstorming-skills-analysis.md). The decision to keep two skills (rather than one fat skill) is justified there too: divergence and gating are different jobs with different cadences, and conflating them weakens both.
 
@@ -112,7 +112,7 @@ The companion [`README.md`](README.md) makes the case to **integrate, not compet
 
 That argument is unchanged here, but the skill-layer view adds a separate observation:
 
-**Spec Kit's plugin model can carry SpecScore's schema, but it can't carry SpecStudio skills' gating.** Because Spec Kit extensions are *namespaced commands plus before/after hooks*, they can run lint after `/speckit.specify` (good) but cannot replace `/speckit.specify` itself with a skill that interrogates the user one question at a time, dispatches a reviewer subagent, and refuses to advance until the artifact lints. That's outside the extension contract.
+**Spec Kit's plugin model can carry SpecsCore's schema, but it can't carry SpecStudio skills' gating.** Because Spec Kit extensions are *namespaced commands plus before/after hooks*, they can run lint after `/speckit.specify` (good) but cannot replace `/speckit.specify` itself with a skill that interrogates the user one question at a time, dispatches a reviewer subagent, and refuses to advance until the artifact lints. That's outside the extension contract.
 
 So the integration story is asymmetric:
 
@@ -130,7 +130,7 @@ Already covered exhaustively in [`../../ideate-vs-brainstorming-skills-analysis.
 
 - **vs. agent-skills `idea-refine`:** SpecStudio's `ideate` keeps the 3-phase divergent/convergent structure and the framework library, but makes the artifact mandatory (`spec/ideas/<slug>.md`, lintable) instead of optional, and adds an explicit promotion graph to Features.
 - **vs. Superpowers `brainstorming`:** SpecStudio's `specify` keeps the `<HARD-GATE>`, the one-question-at-a-time cadence, the reviewer subagent, and the visual companion (optional), but replaces freeform `docs/superpowers/specs/YYYY-MM-DD-*.md` with a typed `spec/features/<slug>/` tree; date and authorship live in bold-prefixed body metadata, not the filename.
-- **vs. agent-skills `spec-driven-development`:** Both push "spec before code"; agent-skills produces prose, SpecStudio produces a SpecScore Feature. Where agent-skills relies on the agent's discipline, SpecStudio backstops with lint and a reviewer subagent.
+- **vs. agent-skills `spec-driven-development`:** Both push "spec before code"; agent-skills produces prose, SpecStudio produces a SpecsCore Feature. Where agent-skills relies on the agent's discipline, SpecStudio backstops with lint and a reviewer subagent.
 
 In short: SpecStudio skills don't *replace* the upstream skills — they restate the same disciplines on top of a typed substrate, then add the substrate-specific affordances (graph, lint, events, addressability) the upstreams can't have because they don't have a substrate.
 
@@ -140,5 +140,5 @@ In short: SpecStudio skills don't *replace* the upstream skills — they restate
 
 1. **Should SpecStudio skills explicitly declare the upstreams they descend from in their skill front-matter?** Today the lineage is in research notes only. Making it visible in the skill itself would help onboarders understand why the patterns look the way they do — and would honor the credit.
 2. **Does `specstudio:specify` need a Spec-Kit-style `before_implement` hook concept** so projects can plug in custom gating beyond the reviewer subagent? Plausible if the skill grows a plugin model itself; out of scope for the MVP.
-3. **Where does `/speckit.constitution` live in the SpecStudio model?** Probably as a new artifact `spec/principles.md` or in the SpecScore project definition — see action item #1 in [`../superpowers-and-agent-skills-analysis.md`](../superpowers-and-agent-skills-analysis.md). The skill that authors it would be a sibling of `ideate` and `specify`, not part of either.
+3. **Where does `/speckit.constitution` live in the SpecStudio model?** Probably as a new artifact `spec/principles.md` or in the SpecsCore project definition — see action item #1 in [`../superpowers-and-agent-skills-analysis.md`](../superpowers-and-agent-skills-analysis.md). The skill that authors it would be a sibling of `ideate` and `specify`, not part of either.
 4. **Should there be a CLI front-door for SpecStudio skills**, mirroring Spec Kit's `specify init` per-agent install matrix? `specscore install` is the closest equivalent today, scoped to installing the lint binary. A skill installer with `--agent claude|copilot|gemini|cursor` flags would close the parity gap.

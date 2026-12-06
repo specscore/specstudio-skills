@@ -115,7 +115,7 @@ Read content only from the operational allowlist at [`skills/shared/survey-manif
 - CI and tooling: `.github/workflows/*.yml`, `.gitlab-ci.yml`, `.circleci/config.yml`, `Makefile`, `justfile`, `Taskfile.yml`
 - Release and packaging: `.goreleaser.yml`, `.goreleaser.yaml`, `release-please-config.json`, `.release-please-manifest.json`, `.releaserc`, `.releaserc.json`, `.changeset/config.json`
 - Runtime pinning: `.tool-versions`, `.nvmrc`, `.python-version`, `.ruby-version`
-- SpecScore: `specscore.yaml`
+- SpecsCore: `specscore.yaml`
 - Docs: root `README*`, `ARCHITECTURE*`, `CONTRIBUTING*`; top-level `docs/**` filenames only unless a doc file is small enough to read under the size cap
 
 Generated release outputs remain excluded. Do not read `dist/**`, packaged archives, generated checksums, generated changelogs, or binary artifacts as release manifests.

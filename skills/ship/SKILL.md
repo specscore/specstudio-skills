@@ -142,6 +142,6 @@ All of these belong to the delegate or to a separate orchestration layer. The `s
 
 ## References
 
-- [Feature: Ship Skill](../../spec/features/skills/ship/README.md) — the SpecScore Feature this skill implements.
+- [Feature: Ship Skill](../../spec/features/skills/ship/README.md) — the SpecsCore Feature this skill implements.
 - [Plan: Ship Skill](../../spec/plans/ship.md) — the six-task plan this skill realizes.
 - [verify SKILL.md](../verify/SKILL.md), [recap SKILL.md](../recap/SKILL.md) — sibling pipeline skills whose pre-flight and report-resolution conventions ship mirrors.

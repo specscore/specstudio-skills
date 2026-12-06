@@ -1,6 +1,6 @@
 # SpecStudio Skills
 
-The Claude Code skills that make up SpecStudio. Each skill owns one phase of the spec-driven development lifecycle and gates the next on a lint-clean SpecScore artifact.
+The Claude Code skills that make up SpecStudio. Each skill owns one phase of the spec-driven development lifecycle and gates the next on a lint-clean SpecsCore artifact.
 
 For the product overview and install instructions, see the [repo README](../README.md). For the design philosophy these skills share, see [`shared/philosophy.md`](./shared/philosophy.md).
 
@@ -25,10 +25,10 @@ Each in-line phase consumes the previous phase's lint-clean artifact and gates t
 
 | Skill | Status | Purpose |
 |---|---|---|
-| [`init`](./init/SKILL.md) | Shipped | Bootstrap a SpecScore-managed project: `specscore.yaml`, `spec/` tree, instruction snippet, orchestration setup. One-time-per-project. |
+| [`init`](./init/SKILL.md) | Shipped | Bootstrap a SpecsCore-managed project: `specscore.yaml`, `spec/` tree, instruction snippet, orchestration setup. One-time-per-project. |
 | [`survey`](./survey/SKILL.md) | Shipped | Produce a fast architecture survey from file topology and structural manifests without reading source files. |
-| [`ideate`](./ideate/SKILL.md) | Shipped | Refine raw ideas into lint-clean SpecScore Idea artifacts. |
-| [`specify`](./specify/SKILL.md) | Shipped | Turn an approved Idea into a lint-clean SpecScore Feature with G/W/T acceptance criteria. |
+| [`ideate`](./ideate/SKILL.md) | Shipped | Refine raw ideas into lint-clean SpecsCore Idea artifacts. |
+| [`specify`](./specify/SKILL.md) | Shipped | Turn an approved Idea into a lint-clean SpecsCore Feature with G/W/T acceptance criteria. |
 | [`plan`](./plan/SKILL.md) | Shipped | Turn an approved Feature into an ordered, AC-mapped Plan artifact at `spec/plans/<slug>.md`. |
 | [`implement`](./implement/SKILL.md) | Shipped | Dispatch one subagent per Plan task in parallel batches; stage AC-traceable code changes with a `Verifies:` commit-message trailer; per-batch user-approval gate. |
 | [`verify`](./verify/SKILL.md) | Shipped | Produce a per-AC verdict report from `Verifies:` commit trailers; stage at `spec/features/<slug>/_verify/`. |
@@ -38,13 +38,13 @@ Each in-line phase consumes the previous phase's lint-clean artifact and gates t
 
 ### Recovery & tooling
 
-Skills outside the lifecycle spine — invoked on demand to recover from misroutes or operate on existing SpecScore artifacts.
+Skills outside the lifecycle spine — invoked on demand to recover from misroutes or operate on existing SpecsCore artifacts.
 
 | Skill | Status | Purpose |
 |---|---|---|
 | [`sidekick`](./sidekick/SKILL.md) | Shipped | Capture a sideline idea as a lint-clean seed at `spec/ideas/seeds/<slug>.md` without derailing the host task. |
 | [`consilium`](./consilium/SKILL.md) | Shipped | Drain queued sidekick seeds through a 5-stage expert-panel pipeline; produce per-seed verdicts. |
-| [`relocate-idea`](./relocate-idea/SKILL.md) | Shipped | Relocate an Idea or sidekick-seed from the current repo to another SpecScore-managed repo. Thin shell over the `specscore idea relocate` CLI verb; appends a best-effort mismatch-log line on success. |
+| [`relocate-idea`](./relocate-idea/SKILL.md) | Shipped | Relocate an Idea or sidekick-seed from the current repo to another SpecsCore-managed repo. Thin shell over the `specscore idea relocate` CLI verb; appends a best-effort mismatch-log line on success. |
 
 ### Status definitions
 
@@ -58,7 +58,7 @@ The status cell links to the most-precise artifact that exists for each skill (`
 
 ### `init` — Shipped
 
-Bootstraps a SpecScore-managed project in one wizard-driven step. Detects current state by direct repo inspection, then idempotently creates `specscore.yaml`, scaffolds the `spec/` tree, pastes the canonical Producer-shape instruction snippet into the right platform agent-instructions file, and runs orchestration setup.
+Bootstraps a SpecsCore-managed project in one wizard-driven step. Detects current state by direct repo inspection, then idempotently creates `specscore.yaml`, scaffolds the `spec/` tree, pastes the canonical Producer-shape instruction snippet into the right platform agent-instructions file, and runs orchestration setup.
 
 - **Output:** `specscore.yaml` + lint-clean `spec/{,ideas,features}/README.md` + the canonical snippet pasted into one of `CLAUDE.md` / `AGENTS.md` / `GEMINI.md` / `.cursor/rules/specstudio.md` per the explicit platform-detection rule.
 - **Triggers:** `specstudio:init`, `/specstudio:init`, "set up specstudio", "bootstrap a spec repo".
@@ -77,7 +77,7 @@ Produces a fast architecture survey for an existing codebase without reading sou
 
 ### `ideate` — Shipped
 
-Refines raw, vague ideas into SpecScore Idea artifacts through structured divergent and convergent thinking.
+Refines raw, vague ideas into SpecsCore Idea artifacts through structured divergent and convergent thinking.
 
 - **Output:** lint-clean `spec/ideas/<slug>.md` with Problem Statement, Recommended Direction, Alternatives Considered, MVP Scope, Not Doing, Key Assumptions, Open Questions.
 - **Triggers:** `ideate`, `/ideate`, "refine this idea", "stress-test this".
@@ -86,7 +86,7 @@ Refines raw, vague ideas into SpecScore Idea artifacts through structured diverg
 
 ### `specify` — Shipped
 
-Turns an approved Idea (or a clear buildable intent) into a SpecScore Feature with requirements and `Given / When / Then` acceptance criteria.
+Turns an approved Idea (or a clear buildable intent) into a SpecsCore Feature with requirements and `Given / When / Then` acceptance criteria.
 
 - **Output:** lint-clean `spec/features/<slug>/` containing the Feature, requirements, ACs, and optional Rehearse test stubs.
 - **Triggers:** `specify`, `/specify`, "spec this out", or the `idea.approved` event.
@@ -95,7 +95,7 @@ Turns an approved Idea (or a clear buildable intent) into a SpecScore Feature wi
 
 ### `plan` — Shipped
 
-Turns an approved Feature into a single-file Plan at `spec/plans/<slug>.md` — an ordered, AC-mapped task list. Closes the gap where users previously fell back to SpecScore-blind planning skills.
+Turns an approved Feature into a single-file Plan at `spec/plans/<slug>.md` — an ordered, AC-mapped task list. Closes the gap where users previously fell back to SpecsCore-blind planning skills.
 
 - **Output:** lint-clean `spec/plans/<slug>.md` with tasks numbered 1..N, each bound to ≥1 AC ID from the source Feature.
 - **Triggers:** `plan`, `/plan`, `specstudio:plan`, "plan this feature", or the `feature.approved` event.
@@ -163,7 +163,7 @@ Drains queued sidekick seeds through a 5-stage pipeline: CLI gather → research
 
 ### `relocate-idea` — Shipped
 
-A thin shell over the [`specscore idea relocate`](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/idea/relocate/README.md) CLI verb. Relocates an Idea (`spec/ideas/<slug>.md`) or sidekick seed (`spec/ideas/seeds/<slug>.md`) from the current repo to another SpecScore-managed repo. The CLI handles every mechanic — pre-flight clean-tree checks, file copy + in-file rewrite, cross-repo link cleanup, per-repo commits, rollback on failure. The skill's job is argument collection, shell-out, verbatim output surfacing, and a single best-effort mismatch-log line on success.
+A thin shell over the [`specscore idea relocate`](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/idea/relocate/README.md) CLI verb. Relocates an Idea (`spec/ideas/<slug>.md`) or sidekick seed (`spec/ideas/seeds/<slug>.md`) from the current repo to another SpecsCore-managed repo. The CLI handles every mechanic — pre-flight clean-tree checks, file copy + in-file rewrite, cross-repo link cleanup, per-repo commits, rollback on failure. The skill's job is argument collection, shell-out, verbatim output surfacing, and a single best-effort mismatch-log line on success.
 
 - **Output:** the CLI verb's per-repo lines plus summary (verbatim), and one JSON line appended to `.specscore/destination-resolution-log.jsonl` in the source repo's cwd on exit 0.
 - **Triggers:** `specstudio:relocate-idea`, `/relocate-idea`, "relocate this idea", "move this seed to another repo".

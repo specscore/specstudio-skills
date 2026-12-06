@@ -5,22 +5,22 @@ status: Approved
 
 # Feature: Specify Skill
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills/specify?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —
 
 ## Summary
 
-The `specstudio:specify` skill turns an approved SpecScore Idea — or a clear buildable intent — into a lint-clean SpecScore Feature with requirements and `Given / When / Then` acceptance criteria. Its output (`spec/features/<slug>/`) is the gating input for `specstudio:plan` and any implementation skill. Unlike `ideate` (single-file artifact), `specify` produces a multi-file directory with a README, one requirement per file, optional Rehearse stubs, and optional assets. Implementation lives at [`skills/specify/`](../../../../skills/specify/).
+The `specstudio:specify` skill turns an approved SpecsCore Idea — or a clear buildable intent — into a lint-clean SpecsCore Feature with requirements and `Given / When / Then` acceptance criteria. Its output (`spec/features/<slug>/`) is the gating input for `specstudio:plan` and any implementation skill. Unlike `ideate` (single-file artifact), `specify` produces a multi-file directory with a README, one requirement per file, optional Rehearse stubs, and optional assets. Implementation lives at [`skills/specify/`](../../../../skills/specify/).
 
-**Provenance.** This skill is adapted from `obra/superpowers`'s `brainstorming` skill — its checklist flow, `<HARD-GATE>` pattern, "too simple to spec" anti-pattern, one-question-at-a-time cadence, spec-document reviewer (now consumed via the [reviewer-gates](../../reviewer-gates/README.md) Feature as an opt-in `type: ai` entry), and `writing-plans` terminal handoff are inherited and rebuilt against canonical SpecScore conventions (multi-file `spec/features/<slug>/`, body-metadata header fields, lint-enforced `Given / When / Then` acceptance criteria). Lens-based divergence (inversion, constraint removal, simplification, 10x, …) and the painkiller-vs-vitamin evaluation tier are grafted from `addyosmani/agent-skills`'s `idea-refine`. The full mapping of inherited vs. grafted vs. dropped patterns lives in [`spec/research/ideate-vs-brainstorming-skills-analysis.md`](../../../research/ideate-vs-brainstorming-skills-analysis.md).
+**Provenance.** This skill is adapted from `obra/superpowers`'s `brainstorming` skill — its checklist flow, `<HARD-GATE>` pattern, "too simple to spec" anti-pattern, one-question-at-a-time cadence, spec-document reviewer (now consumed via the [reviewer-gates](../../reviewer-gates/README.md) Feature as an opt-in `type: ai` entry), and `writing-plans` terminal handoff are inherited and rebuilt against canonical SpecsCore conventions (multi-file `spec/features/<slug>/`, body-metadata header fields, lint-enforced `Given / When / Then` acceptance criteria). Lens-based divergence (inversion, constraint removal, simplification, 10x, …) and the painkiller-vs-vitamin evaluation tier are grafted from `addyosmani/agent-skills`'s `idea-refine`. The full mapping of inherited vs. grafted vs. dropped patterns lives in [`spec/research/ideate-vs-brainstorming-skills-analysis.md`](../../../research/ideate-vs-brainstorming-skills-analysis.md).
 
 ## Problem
 
 Even when an Idea is well-formed, the jump from "approved direction" to "buildable contract" is non-trivial. Without a structured skill, that jump happens ad-hoc: requirements get scattered into prose, acceptance criteria get omitted or written as vibes, the Source Idea linkage gets lost, Rehearse stubs are forgotten, and the Feature ends up as a description rather than a contract that downstream skills (`plan`, `build`, `verify`) can consume.
 
-`specify` exists to enforce the structural discipline of a SpecScore Feature — canonical title prefix, body-metadata header fields, inline `#### REQ:` requirement decomposition, G/W/T ACs, reviewer gate (consumed from [reviewer-gates](../../reviewer-gates/README.md)), Rehearse coverage decision — without forcing the user to memorize the schema. The Feature defines exactly what that discipline must look like, so the artifact is machine-verifiable and downstream skills can rely on it.
+`specify` exists to enforce the structural discipline of a SpecsCore Feature — canonical title prefix, body-metadata header fields, inline `#### REQ:` requirement decomposition, G/W/T ACs, reviewer gate (consumed from [reviewer-gates](../../reviewer-gates/README.md)), Rehearse coverage decision — without forcing the user to memorize the schema. The Feature defines exactly what that discipline must look like, so the artifact is machine-verifiable and downstream skills can rely on it.
 
 ## Behavior
 
@@ -65,23 +65,23 @@ The skill MUST write Feature artifacts under `spec/features/<slug>/` relative to
 
 #### REQ: artifact-structure
 
-The Feature directory MUST contain a single `README.md` — the Feature artifact per the canonical SpecScore Feature spec, with topic-grouped `### <Topic>` headings and `#### REQ: <slug>` requirements inline inside `## Behavior`. Requirements are a heading convention, not a separate file artifact (per `https://specscore.md/requirement-specification`). Optional sub-directories: `_tests/` (Rehearse scenarios), `assets/` (diagrams, mockups), `proposals/` (post-Stable change requests).
+The Feature directory MUST contain a single `README.md` — the Feature artifact per the canonical SpecsCore Feature spec, with topic-grouped `### <Topic>` headings and `#### REQ: <slug>` requirements inline inside `## Behavior`. Requirements are a heading convention, not a separate file artifact (per `https://specscore.md/requirement-specification`). Optional sub-directories: `_tests/` (Rehearse scenarios), `assets/` (diagrams, mockups), `proposals/` (post-Stable change requests).
 
 #### REQ: no-docs-path
 
-The skill MUST NOT write Feature artifacts to `docs/features/`, `docs/superpowers/specs/`, `notes/`, or any path other than `spec/features/<slug>/`. `docs/` is reserved for prose documentation; SpecScore artifacts live under `spec/`.
+The skill MUST NOT write Feature artifacts to `docs/features/`, `docs/superpowers/specs/`, `notes/`, or any path other than `spec/features/<slug>/`. `docs/` is reserved for prose documentation; SpecsCore artifacts live under `spec/`.
 
 #### REQ: auto-create-features-dir
 
-When invoked in a project that does not yet have a `spec/features/` directory, the skill MUST create the directory and a lint-clean `spec/features/README.md` index file before writing the first Feature. The auto-created index MUST be lint-clean per the canonical SpecScore Features Index spec (title `# Features`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
+When invoked in a project that does not yet have a `spec/features/` directory, the skill MUST create the directory and a lint-clean `spec/features/README.md` index file before writing the first Feature. The auto-created index MUST be lint-clean per the canonical SpecsCore Features Index spec (title `# Features`, `**Status:** Stable`, empty Contents table, "None at this time." Outstanding Questions, adherence footer). Auto-creation MUST NOT happen silently — the skill MUST tell the user it is bootstrapping the directory.
 
 ### Schema and body metadata
 
-The Feature artifact conforms to the canonical SpecScore Feature spec — title-prefix dispatch key, bold-prefixed body metadata, fixed section schema, no YAML front-matter.
+The Feature artifact conforms to the canonical SpecsCore Feature spec — title-prefix dispatch key, bold-prefixed body metadata, fixed section schema, no YAML front-matter.
 
 #### REQ: feature-schema-conformance
 
-The Feature `README.md` MUST follow the SpecScore Feature template: `# Feature: <Title>` heading, `**Status:**` field immediately after, `## Summary` (1–3 sentences), `## Problem`, `## Behavior` (with `#### REQ: <slug>` rules under topic headings), `## Acceptance Criteria` (with `### AC: <slug>` blocks bundling REQs), `## Outstanding Questions`, and the adherence footer.
+The Feature `README.md` MUST follow the SpecsCore Feature template: `# Feature: <Title>` heading, `**Status:**` field immediately after, `## Summary` (1–3 sentences), `## Problem`, `## Behavior` (with `#### REQ: <slug>` rules under topic headings), `## Acceptance Criteria` (with `### AC: <slug>` blocks bundling REQs), `## Outstanding Questions`, and the adherence footer.
 
 #### REQ: feature-status-domain
 
@@ -121,7 +121,7 @@ When a `specscore feature new` (or equivalent) CLI command is on PATH, the skill
 
 #### REQ: fallback-direct-write
 
-When no scaffolding CLI is available, the skill MUST fall back to direct file writes using the authoritative SpecScore Feature schema. CLI and fallback paths MUST produce schema-equivalent artifacts (identical title prefix, identical body-metadata fields, identical sections, identical required content). They MAY differ in cosmetic ways (whitespace, blank lines, comment style).
+When no scaffolding CLI is available, the skill MUST fall back to direct file writes using the authoritative SpecsCore Feature schema. CLI and fallback paths MUST produce schema-equivalent artifacts (identical title prefix, identical body-metadata fields, identical sections, identical required content). They MAY differ in cosmetic ways (whitespace, blank lines, comment style).
 
 ### Lint and self-review
 
@@ -243,7 +243,7 @@ The skill MUST NOT yes-machine weak Features. When a requirement is vague, an AC
 | [Ideate Skill](../ideate/README.md) | `specify` is the downstream gate of `ideate`. `specify` consumes the approved Idea via `Source Ideas` linkage and surfaces its assumptions, alternatives, and Not-Doing list as initial Feature material. The `idea.approved` event triggers `specify` (with user confirmation). |
 | [Reviewer Gates](../../reviewer-gates/README.md) | `specify` consumes its reviewer gate — including the user's own approval — from `gates.specify.reviewers` per `reviewer-gates`'s `specify-loads-gate`, `dispatch-serial`, `and-composition`, `rerun-policy`, and `missing-gates-block-refuses` REQs. No built-in baseline reviewer and no separate downstream user-approval step. |
 | [Plan Skill](../plan/README.md) | `specify` is the upstream gate of `plan`. `plan` consumes the approved Feature; `specify` never invokes `plan` itself — `writing-plans` is the explicit transition. |
-| [SpecScore Feature](https://github.com/specscore/specscore/blob/main/spec/features/feature/README.md) | The schema, lint rules, and lifecycle of the produced Feature artifact are owned by SpecScore's Feature feature. `specify` is a producer, not a definer of that schema. |
+| [SpecsCore Feature](https://github.com/specscore/specscore/blob/main/spec/features/feature/README.md) | The schema, lint rules, and lifecycle of the produced Feature artifact are owned by SpecsCore's Feature feature. `specify` is a producer, not a definer of that schema. |
 | Synchestra Events | Emits `feature.specified`, `feature.approved`, and `feature.updated`, all with change-context payloads. Consumers — including downstream Features that declare this Feature as a dependency, and Hub — observe these to advance their own state. |
 | `specscore` CLI | Preferred crystallization path when a `specscore feature new` (or equivalent) command is available. The skill probes for the CLI once per invocation and falls back to direct write only when absent. |
 | Rehearse | The `_tests/` directory under each Feature holds Rehearse-executable scenario files. `specify` decides per-AC whether to scaffold a stub via the rehearse-heuristic. |
@@ -260,7 +260,7 @@ The skill cannot invoke `writing-plans` or any implementation skill until the Fe
 
 **Requirements:** specify#req:artifact-path, specify#req:no-docs-path, specify#req:auto-create-features-dir, specify#req:auto-stage-on-create, specify#req:artifact-structure, specify#req:feature-schema-conformance, specify#req:requirement-format, specify#req:ac-format
 
-Every produced Feature lives under `spec/features/<slug>/` as a single canonical `README.md` (plus optional `_tests/`, `assets/`), conforms to the SpecScore Feature schema, has body metadata with the required fields, decomposes behavior into inline `#### REQ: <slug>` requirements scoped under `### <Topic>` headings inside `## Behavior`, and uses `Given / When / Then` for every AC. When `spec/features/` does not exist, the skill bootstraps it (with a lint-clean index) and tells the user. All created files are staged in git; the skill never commits.
+Every produced Feature lives under `spec/features/<slug>/` as a single canonical `README.md` (plus optional `_tests/`, `assets/`), conforms to the SpecsCore Feature schema, has body metadata with the required fields, decomposes behavior into inline `#### REQ: <slug>` requirements scoped under `### <Topic>` headings inside `## Behavior`, and uses `Given / When / Then` for every AC. When `spec/features/` does not exist, the skill bootstraps it (with a lint-clean index) and tells the user. All created files are staged in git; the skill never commits.
 
 ### AC: source-idea-linkage
 

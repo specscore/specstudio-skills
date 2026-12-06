@@ -10,7 +10,7 @@
 - Sibling repos in `specscore/`: `specscore` (open spec format, CC BY 4.0; CLI at `specscore-cli`, Apache-2.0) and `orchestrator` (Go CLI + MCP + Hub, Apache-2.0)
 
 **Related docs in this directory:**
-- [`extension-integration.md`](extension-integration.md) — concrete mapping: how SpecScore can ship as a Spec Kit *preset* and Synchestra as a Spec Kit *extension*, with manifest examples and hook points
+- [`extension-integration.md`](extension-integration.md) — concrete mapping: how SpecsCore can ship as a Spec Kit *preset* and Synchestra as a Spec Kit *extension*, with manifest examples and hook points
 - [`vs-specstudio-skills.md`](vs-specstudio-skills.md) — skill-layer comparison: how `specstudio:ideate` / `specstudio:specify` compare to Spec Kit's slash-command funnel and to upstream Superpowers/agent-skills
 
 ---
@@ -28,7 +28,7 @@ Output is a `.specify/specs/{N}-{name}/` tree of **prose markdown** files (`spec
 
 **Recommendation: integrate, don't compete.** Spec Kit is the on-ramp; Synchestra is the runway. The smart move is to publish two artifacts into Spec Kit's official ecosystem:
 
-1. **`speckit-specscore` preset** — replaces Spec Kit's prose templates with SpecScore-structured ones (machine-readable spec/plan/task), and adds an `after_*` lint hook so every Spec Kit run produces validated SpecScore.
+1. **`speckit-specscore` preset** — replaces Spec Kit's prose templates with SpecsCore-structured ones (machine-readable spec/plan/task), and adds an `after_*` lint hook so every Spec Kit run produces validated SpecsCore.
 2. **`speckit-synchestra` extension** — adds `speckit.synchestra.claim`, `.status`, `.complete`, `.handoff` commands plus an `after_tasks` hook that enqueues the generated task list into a Synchestra state repo for multi-agent, multi-session, async execution.
 
 Both ride Spec Kit's distribution (92k stars, GitHub blessing, 30 agents) instead of fighting it. The competitive surface that's left — **portable open standard, multi-agent coordination, async execution, schema validation** — is the part Spec Kit explicitly does not solve.
@@ -37,11 +37,11 @@ Both ride Spec Kit's distribution (92k stars, GitHub blessing, 30 agents) instea
 
 ## 1. The Two Products Side-by-Side
 
-| | Spec Kit | SpecScore + Synchestra |
+| | Spec Kit | SpecsCore + Synchestra |
 |---|---|---|
 | **Purpose** | Methodology toolkit: turn vague intent into a spec, plan, and task list. | Substrate: machine-readable spec format + multi-agent/async execution coordination. |
-| **Core artifact** | `.specify/specs/{N}-{name}/spec.md` (prose markdown, no schema) | SpecScore tree: features → plans → tasks (Markdown + YAML, schema-validated) |
-| **Workflow** | Fixed 7-command funnel | Open: SpecScore is format-only; Synchestra is the orchestration layer |
+| **Core artifact** | `.specify/specs/{N}-{name}/spec.md` (prose markdown, no schema) | SpecsCore tree: features → plans → tasks (Markdown + YAML, schema-validated) |
+| **Workflow** | Fixed 7-command funnel | Open: SpecsCore is format-only; Synchestra is the orchestration layer |
 | **Spec format** | Informal markdown templates with `[NEEDS CLARIFICATION]` markers | Versioned schema, validator (`specscore spec lint`), LSP, linter |
 | **Coordination** | Single-session: one agent runs `/speckit.implement` to completion | Optimistic-locking on a state repo; many agents/sessions/machines in parallel |
 | **Execution** | Synchronous, local, in the user's IDE/terminal | Local, daemon, or remote via Hub (close laptop → work continues) |
@@ -49,7 +49,7 @@ Both ride Spec Kit's distribution (92k stars, GitHub blessing, 30 agents) instea
 | **Plugin model** | First-class: extensions (new commands + lifecycle hooks), presets (template overrides) | Skills library, archetypes, MCP — but no third-party plugin registry yet |
 | **Stars / maturity** | ~92k stars, 138 releases, 100+ community extensions | Pre-1.0, narrow audience, ~no community plugins |
 | **Backed by** | GitHub | Independent OSS |
-| **License** | MIT | Apache-2.0 (CLIs); CC BY 4.0 (SpecScore spec text) |
+| **License** | MIT | Apache-2.0 (CLIs); CC BY 4.0 (SpecsCore spec text) |
 
 **One-sentence framing:** Spec Kit is a **template stack with a slash-command funnel**; Synchestra is **a coordination protocol** for what Spec Kit produces.
 
@@ -91,7 +91,7 @@ Both are mechanically simple; both are real ideas worth borrowing.
 These are advantages Spec Kit explicitly does not address.
 
 ### 3.1. Formal spec schema
-SpecScore is a versioned, validated, lintable format. Spec Kit's "specs" are prose markdown with conventions but no machine-checked structure — `[NEEDS CLARIFICATION]` markers are a string convention, not a schema. *Anything Spec Kit produces could be made stricter by piping through SpecScore.*
+SpecsCore is a versioned, validated, lintable format. Spec Kit's "specs" are prose markdown with conventions but no machine-checked structure — `[NEEDS CLARIFICATION]` markers are a string convention, not a schema. *Anything Spec Kit produces could be made stricter by piping through SpecsCore.*
 
 ### 3.2. Multi-agent coordination
 Spec Kit assumes one agent, one session, one user. `/speckit.implement` is a single linear run. the orchestrator's optimistic-locking state repo lets many agents on many machines pick tasks off a shared queue without stepping on each other. There is no equivalent in Spec Kit's model.
@@ -100,7 +100,7 @@ Spec Kit assumes one agent, one session, one user. `/speckit.implement` is a sin
 Spec Kit's lifetime = your terminal. Close the laptop and the run dies.  keeps execution running on a VM and resumes when you reconnect. Nothing in Spec Kit does this.
 
 ### 3.4. Hierarchical, recursive WBS
-Spec Kit's task model is **flat per spec** — `tasks.md` is a single ordered list with `[P]` parallel markers. SpecScore tasks contain sub-tasks contain sub-sub-tasks; the directory tree *is* the work breakdown. For non-trivial work, flat task lists hit a wall.
+Spec Kit's task model is **flat per spec** — `tasks.md` is a single ordered list with `[P]` parallel markers. SpecsCore tasks contain sub-tasks contain sub-sub-tasks; the directory tree *is* the work breakdown. For non-trivial work, flat task lists hit a wall.
 
 ### 3.5. State separated from product history
 Spec Kit's state lives in `.specify/` inside the product repo, mixed with code commits. Synchestra splits state repo (`{project}-synchestra`) from code repo, so machine commits (claim, release, status, retry) don't pollute the product's git log.
@@ -115,10 +115,10 @@ Persistent OQ blocks per directory survive across sessions and link to sub-tasks
 Synchestra agents can use the CLI, the MCP server, or read/write files directly — three independent surfaces for the same state. Spec Kit's "agent surface" is the templated slash-command files in the agent's own command directory. If your runtime doesn't have slash commands, you don't have Spec Kit.
 
 ### 3.9. Tool-agnostic without per-agent install logic
-Skills are markdown + a CLI binary; they work in any runtime that can read instructions and shell out. Spec Kit's per-agent install matrix is impressive *and* fragile — every new agent needs a maintained integration. SpecScore + Synchestra need neither.
+Skills are markdown + a CLI binary; they work in any runtime that can read instructions and shell out. Spec Kit's per-agent install matrix is impressive *and* fragile — every new agent needs a maintained integration. SpecsCore + Synchestra need neither.
 
 ### 3.10. Open standard the user keeps
-If Spec Kit is abandoned, the user is left with `.specify/` markdown that no other tool understands. If Synchestra is abandoned, the user is left with a SpecScore tree that any tool can validate, render, or migrate. The substrate outlives the orchestrator by design.
+If Spec Kit is abandoned, the user is left with `.specify/` markdown that no other tool understands. If Synchestra is abandoned, the user is left with a SpecsCore tree that any tool can validate, render, or migrate. The substrate outlives the orchestrator by design.
 
 ---
 
@@ -126,9 +126,9 @@ If Spec Kit is abandoned, the user is left with `.specify/` markdown that no oth
 
 | Spec Kit surface | Synchestra-side equivalent | Real overlap? |
 |---|---|---|
-| `/speckit.specify` (write spec from prompt) | SpecScore feature template + `synchestra-feature-discover` skill | **Same job, different output.** Spec Kit produces prose; SpecScore produces structured spec. Solvable via a preset. |
-| `/speckit.plan` (technical plan, data-model, contracts) | SpecScore plan + plan-template | **Same job.** Solvable via a preset. |
-| `/speckit.tasks` (generate task list) | SpecScore tasks + `synchestra-task-new` | **Same job.** Plus Synchestra writes the tasks into a state repo with lifecycle. |
+| `/speckit.specify` (write spec from prompt) | SpecsCore feature template + `synchestra-feature-discover` skill | **Same job, different output.** Spec Kit produces prose; SpecsCore produces structured spec. Solvable via a preset. |
+| `/speckit.plan` (technical plan, data-model, contracts) | SpecsCore plan + plan-template | **Same job.** Solvable via a preset. |
+| `/speckit.tasks` (generate task list) | SpecsCore tasks + `synchestra-task-new` | **Same job.** Plus Synchestra writes the tasks into a state repo with lifecycle. |
 | `/speckit.implement` (run the tasks) | `orchestrator` daemon + Hub | **Different jobs.** Spec Kit = single-session local; Synchestra = multi-agent async. Synchestra wins here, Spec Kit doesn't try. |
 | `/speckit.constitution` | (no equivalent — gap to fill) | Gap on our side. Borrow it. |
 | `/speckit.clarify` | Outstanding Questions + clarification skill | Partial. Spec Kit's structured-question UX is cleaner. |
@@ -137,7 +137,7 @@ If Spec Kit is abandoned, the user is left with `.specify/` markdown that no oth
 | Extensions API | (no equivalent) | Gap on our side. Big one. |
 | Presets API | (no equivalent) | Gap on our side. |
 
-**Read:** Five of seven Spec Kit core commands map cleanly onto SpecScore concepts. Two — `constitution` and `checklist` — are real ideas worth borrowing wholesale. Spec Kit's plugin architecture is a strict superset of what we have.
+**Read:** Five of seven Spec Kit core commands map cleanly onto SpecsCore concepts. Two — `constitution` and `checklist` — are real ideas worth borrowing wholesale. Spec Kit's plugin architecture is a strict superset of what we have.
 
 ---
 
@@ -161,7 +161,7 @@ If Spec Kit is abandoned, the user is left with `.specify/` markdown that no oth
 Three concrete artifacts to ship into the Spec Kit ecosystem:
 
 #### 5.1. `speckit-specscore` preset (★★★★★)
-Override Spec Kit's `spec-template.md`, `plan-template.md`, `tasks-template.md` with SpecScore-structured equivalents. Add an `after_specify`/`after_plan`/`after_tasks` hook that runs `specscore spec lint` and reports drift. End state: every Spec Kit user produces machine-validatable SpecScore by default, without changing their workflow. This is **the single highest-leverage move** — it makes SpecScore the canonical output format of the most-used SDD toolkit.
+Override Spec Kit's `spec-template.md`, `plan-template.md`, `tasks-template.md` with SpecsCore-structured equivalents. Add an `after_specify`/`after_plan`/`after_tasks` hook that runs `specscore spec lint` and reports drift. End state: every Spec Kit user produces machine-validatable SpecsCore by default, without changing their workflow. This is **the single highest-leverage move** — it makes SpecsCore the canonical output format of the most-used SDD toolkit.
 
 #### 5.2. `speckit-synchestra` extension (★★★★★)
 Adds:
@@ -176,9 +176,9 @@ Adds `speckit.rehearse.run` and `speckit.rehearse.verify` so acceptance criteria
 
 ### Marketing positioning under this strategy
 
-> *Spec Kit gets you from idea to spec. SpecScore makes the spec machine-readable. Synchestra runs it across as many agents and machines as you need. Use one, two, or all three — they compose.*
+> *Spec Kit gets you from idea to spec. SpecsCore makes the spec machine-readable. Synchestra runs it across as many agents and machines as you need. Use one, two, or all three — they compose.*
 
-Spec Kit becomes our **acquisition channel**. SpecScore becomes the **format moat** (open standard). Synchestra becomes the **execution moat** (orchestration + Hub). We're not in their lane — we're the lane after theirs.
+Spec Kit becomes our **acquisition channel**. SpecsCore becomes the **format moat** (open standard). Synchestra becomes the **execution moat** (orchestration + Hub). We're not in their lane — we're the lane after theirs.
 
 ### What we lose by integrating
 
@@ -198,9 +198,9 @@ Ranked by value-per-effort.
 
 ### ★★★★★ Must-steal
 
-**1. `/speckit.constitution` → SpecScore "project principles" artifact.**
+**1. `/speckit.constitution` → SpecsCore "project principles" artifact.**
 A first-class top-level file that captures non-negotiable principles (security, performance, style, compliance) referenced by every later command. Currently Synchestra spreads this across CLAUDE.md, AGENTS.md, and skills — none of which is a single canonical artifact for *the project's principles*.
-*Lands in:* SpecScore project definition spec; new optional `principles.md` at spec repo root.
+*Lands in:* SpecsCore project definition spec; new optional `principles.md` at spec repo root.
 
 **2. `/speckit.clarify` → first-class structured-clarification skill.**
 Coverage-based questioning before planning. Synchestra has Outstanding Questions as a *storage* concept, but no skill that *generates* the questions interactively. Spec Kit's coverage approach is mechanically clean.
@@ -237,7 +237,7 @@ Public registry of community skills, archetypes, presets. Lightweight (a curated
 For users who really do not want a second repo, allow Synchestra to operate in a `.specscore/` subdirectory. Trades audit-trail purity for onboarding ease. Already in flight as `embedded-state` plan — Spec Kit's success suggests it should be a supported mode, not a fallback.
 
 **10. Brownfield templates / explicit modernization mode.**
-Spec Kit names the brownfield use-case. Ship example SpecScore templates for "modernize a legacy module" and "add a feature to existing code" with the call-out in marketing.
+Spec Kit names the brownfield use-case. Ship example SpecsCore templates for "modernize a legacy module" and "add a feature to existing code" with the call-out in marketing.
 
 ### ★★ Nice to have
 
@@ -245,7 +245,7 @@ Spec Kit names the brownfield use-case. Ship example SpecScore templates for "mo
 Spec Kit's split is clean: extensions *add* capabilities, presets *override* templates. If we ship a plugin SPI (idea #3), preserve this distinction.
 
 **12. `requires.speckit_version`-style version constraints.**
-Plugin manifests should declare which Synchestra/SpecScore versions they target. Cheap to add, expensive to retrofit.
+Plugin manifests should declare which Synchestra/SpecsCore versions they target. Cheap to add, expensive to retrofit.
 
 ---
 
@@ -262,7 +262,7 @@ Plugin manifests should declare which Synchestra/SpecScore versions they target.
 │                                                             │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  SpecScore + Synchestra:  EXECUTION SUBSTRATE               │
+│  SpecsCore + Synchestra:  EXECUTION SUBSTRATE               │
 │  Independent, schema-validated, multi-agent, async, git-    │
 │  native, portable open standard, Apache-2.0.                │
 │  Question it answers: "How do I run that spec across many   │
@@ -271,13 +271,13 @@ Plugin manifests should declare which Synchestra/SpecScore versions they target.
 └─────────────────────────────────────────────────────────────┘
 ```
 
-Different layers. Stackable. The layer Spec Kit *doesn't* solve (substrate, multi-agent, async, portability) is the layer where SpecScore + Synchestra are uniquely positioned to win.
+Different layers. Stackable. The layer Spec Kit *doesn't* solve (substrate, multi-agent, async, portability) is the layer where SpecsCore + Synchestra are uniquely positioned to win.
 
 The biggest strategic risk is **not** Spec Kit eating the orchestrator's category — it's Synchestra refusing to integrate, getting outcompeted at top-of-funnel, and arriving at the substrate fight without the audience that already self-selected as spec-driven.
 
 ### Recommended priorities (next 4–8 weeks)
 
-1. **Ship `speckit-specscore` preset** — replace prose templates with SpecScore-structured ones; add `after_*` lint hooks. *(1–2 weeks)*
+1. **Ship `speckit-specscore` preset** — replace prose templates with SpecsCore-structured ones; add `after_*` lint hooks. *(1–2 weeks)*
 2. **Ship `speckit-synchestra` extension** — `claim|status|complete|queue|dispatch` commands + `after_tasks` hook. *(2 weeks)*
 3. **Ship `speckit-rehearse` extension** — make ACs executable from the Spec Kit flow. *(1 week)*
 4. **Add `/sync-constitution` and `/sync-clarify`** to match Spec Kit's authoring-side rituals. *(1 week)*
@@ -303,13 +303,13 @@ See [`extension-integration.md`](extension-integration.md) for the concrete `ext
 
 ## Appendix B: Feature Matrix
 
-| Capability | Spec Kit | SpecScore | Synchestra | Rehearse |
+| Capability | Spec Kit | SpecsCore | Synchestra | Rehearse |
 |---|---|---|---|---|
 | Live, GA today | ✅ (v0.8.3) | ✅ | ✅ | ✅ |
 | Authoring funnel (idea → spec → plan → tasks) | ✅ 7-stage | partial | partial | n/a |
-| Spec format is a versioned schema | ❌ prose templates | ✅ | via SpecScore | via SpecScore |
+| Spec format is a versioned schema | ❌ prose templates | ✅ | via SpecsCore | via SpecsCore |
 | Schema validation / lint | ❌ | ✅ (`specscore spec lint`) | ✅ (inGitDB + hooks) | partial |
-| LSP for specs | ❌ | ✅ | via SpecScore | n/a |
+| LSP for specs | ❌ | ✅ | via SpecsCore | n/a |
 | Constitution / project principles | ✅ first-class | partial | ❌ | ❌ |
 | Structured clarification (coverage-based questions) | ✅ `clarify` | partial (OQs) | partial | ❌ |
 | Cross-artifact consistency check | ✅ `analyze` | ✅ via lint | ✅ via lint | ❌ |

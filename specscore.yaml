@@ -1,4 +1,4 @@
-# SpecScore Repo Config Schema: https://specscore.md/repo-config
+# SpecsCore Repo Config Schema: https://specscore.md/repo-config
 
 project:
     title: specstudio-skills
@@ -12,7 +12,7 @@ gates:
       - name: spec-document-reviewer
         type: ai
         prompt: skills/specify/references/reviewer-prompt.md
-        description: Baseline SpecScore Feature reviewer — enforces six blocker categories
+        description: Baseline SpecsCore Feature reviewer — enforces six blocker categories
       - name: user-approval
         type: human
   implementation.pre_commit:

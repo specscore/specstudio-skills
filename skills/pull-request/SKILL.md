@@ -124,7 +124,7 @@ Those belong to other skills (`ship`, the merge step) or to the delegate, never 
 
 ## References
 
-- [Feature: Pull Request Skill](../../spec/features/skills/pull-request/README.md) — the SpecScore Feature this skill implements.
+- [Feature: Pull Request Skill](../../spec/features/skills/pull-request/README.md) — the SpecsCore Feature this skill implements.
 - [ship SKILL.md](../ship/SKILL.md) — the sibling gate-and-dispatch skill whose structure this mirrors.
 - [reviewer-gates/loader.md](../shared/reviewer-gates/loader.md), [reviewer-gates/runner.md](../shared/reviewer-gates/runner.md) — load + run the `gates.pull_request.pre_dispatch` reviewer list.
 - [events.md](../shared/events.md) — the `pull_request.pre_dispatch` and `pull_request.created` event payloads this skill fires/emits.

@@ -5,7 +5,7 @@ status: Approved
 
 # Feature: Skills
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=explore) | [Edit](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=edit) | [Ask question](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=ask) | [Request change](https://specscore.studio/app/github.com/specscore/specstudio-skills/spec/features/skills?op=request-change) |
 
 **Status:** Approved
 **Source Ideas:** —
@@ -19,8 +19,8 @@ SpecStudio ships as a set of Claude Code skills, one per phase of the spec-drive
 | Directory | Description |
 |---|---|
 | [`survey/`](survey/README.md) | Produce a fast architecture survey for an existing codebase without reading source files. |
-| [`ideate/`](ideate/README.md) | Refine raw ideas into lint-clean SpecScore Idea artifacts. |
-| [`specify/`](specify/README.md) | Turn an approved Idea (or a clear buildable intent) into a SpecScore Feature with G/W/T acceptance criteria. |
+| [`ideate/`](ideate/README.md) | Refine raw ideas into lint-clean SpecsCore Idea artifacts. |
+| [`specify/`](specify/README.md) | Turn an approved Idea (or a clear buildable intent) into a SpecsCore Feature with G/W/T acceptance criteria. |
 | [`plan/`](plan/README.md) | Turn an approved Feature into an ordered, AC-mapped Plan artifact. |
 | [`implement/`](implement/README.md) | Implement Plan tasks one at a time, mapping each commit back to AC IDs. |
 | [`verify/`](verify/README.md) | Run a Feature's Rehearse tests and report per-AC coverage. |
@@ -34,7 +34,7 @@ The `specstudio:ideate` skill produces a lint-clean `spec/ideas/<slug>.md` throu
 
 ### specify
 
-The `specstudio:specify` skill produces a lint-clean SpecScore Feature at `spec/features/<slug>/`. It accepts either an approved Idea or a clear buildable intent — `ideate` is skippable when the problem and scope are already obvious.
+The `specstudio:specify` skill produces a lint-clean SpecsCore Feature at `spec/features/<slug>/`. It accepts either an approved Idea or a clear buildable intent — `ideate` is skippable when the problem and scope are already obvious.
 
 ### plan
 
@@ -59,10 +59,10 @@ The `review` skill is intended to perform multi-axis code review (correctness, r
 ### ship
 
 The `ship` skill is intended to run the pre-launch checklist, gated on `verify` and `review` having passed. Scope not yet defined — first step is to `ideate` it.
-| [init](init/README.md) | The specstudio:init skill bootstraps a SpecScore-managed project in one wizard-driven step: scaffolds the spec/ tree, creates specscore.yaml, installs the canonical Producer-shape instruction snippet into the appropriate platform agent-instructions file, and runs synchestra init for orchestration-side setup. Prefers specscore init and synchestra init CLIs with AI-agent fallback. Delegates CLI installation to specscore:install and specscore:install. Idempotent rerun and --update mode for drift reconciliation. |
+| [init](init/README.md) | The specstudio:init skill bootstraps a SpecsCore-managed project in one wizard-driven step: scaffolds the spec/ tree, creates specscore.yaml, installs the canonical Producer-shape instruction snippet into the appropriate platform agent-instructions file, and runs synchestra init for orchestration-side setup. Prefers specscore init and synchestra init CLIs with AI-agent fallback. Delegates CLI installation to specscore:install and specscore:install. Idempotent rerun and --update mode for drift reconciliation. |
 | [lint-fix-staging](lint-fix-staging/README.md) | Specstudio skills stage exactly the files specscore spec lint --fix reports as modified, instead of inferring the change set from a git diff. |
 | [pull-request](pull-request/README.md) | TODO: Add description. |
-| [close](close/README.md) | The close skill retires a SpecScore artifact (Idea, Feature, or sidekick seed) by driving the appropriate specscore <kind> change-status CLI verb with a --note reason, never by hand-editing. Negative transitions (Rejected) require a reason. |
+| [close](close/README.md) | The close skill retires a SpecsCore artifact (Idea, Feature, or sidekick seed) by driving the appropriate specscore <kind> change-status CLI verb with a --note reason, never by hand-editing. Negative transitions (Rejected) require a reason. |
 
 ## Problem
 

@@ -1,6 +1,6 @@
 # Competitors & Adjacent Tools
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/research/competitors?op=request-change) |
 
 How **SpecStudio skills** (`specstudio:ideate`, `specstudio:specify`, …) sit alongside other tools in the Spec-Driven Development (SDD) and AI-engineering-discipline space.
 
@@ -37,13 +37,13 @@ These notes are research, not contracts. The comparison subject is the *skill se
                   │   specscore/specstudio-skills      │
                   │   ideate + specify (so far).           │
                   │   Same Skill-tool surface as upstreams.│
-                  │   Output: SpecScore-typed artifacts in │
+                  │   Output: SpecsCore-typed artifacts in │
                   │   spec/ideas/, spec/features/.         │
                   │   Lint-gated. Apache-2.0 + CC BY 4.0.  │
                   └────────────────────────────────────────┘
 ```
 
-**The core claim:** SpecStudio skills are the **schema-bearing skill-layer expression of SDD**. They borrow Superpowers' gating discipline, agent-skills' divergent/convergent ideation, and Spec Kit's funnel topology — then bind every artifact to a typed SpecScore tree so the output is machine-checkable rather than prose-by-convention.
+**The core claim:** SpecStudio skills are the **schema-bearing skill-layer expression of SDD**. They borrow Superpowers' gating discipline, agent-skills' divergent/convergent ideation, and Spec Kit's funnel topology — then bind every artifact to a typed SpecsCore tree so the output is machine-checkable rather than prose-by-convention.
 
 ---
 
@@ -54,7 +54,7 @@ These notes are research, not contracts. The comparison subject is the *skill se
 | **github/spec-kit** | Python CLI + per-agent install matrix; 7-stage slash-command funnel | Prose markdown in `.specify/specs/{N}-{name}/` | None at the format level (`[NEEDS CLARIFICATION]` is a string, not a schema) | MIT |
 | **obra/superpowers** | Skill set (Claude Code / Copilot CLI / Gemini CLI / Codex / OpenCode) | Freeform markdown in `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` | None; relies on `<HARD-GATE>` + reviewer subagent + user approval | MIT |
 | **addyosmani/agent-skills** | Skill set (Claude Code) + reference checklists + agent personas | Freeform markdown in `docs/ideas/<name>.md`, etc. | None; relies on per-skill checklists and anti-rationalization tables | MIT |
-| **specscore/specstudio-skills** | Skill set (Claude Code / Copilot CLI / Gemini CLI) backed by `specscore` CLI | Typed artifacts in `spec/ideas/<slug>.md`, `spec/features/<slug>/` — bold-prefixed body metadata (`**Status:**`, `**Date:**`, …) per the SpecScore convention, plus a fixed section schema | `specscore lint` + reviewer subagent + user approval | Apache-2.0 (skills) + CC BY 4.0 (SpecScore spec text) |
+| **specscore/specstudio-skills** | Skill set (Claude Code / Copilot CLI / Gemini CLI) backed by `specscore` CLI | Typed artifacts in `spec/ideas/<slug>.md`, `spec/features/<slug>/` — bold-prefixed body metadata (`**Status:**`, `**Date:**`, …) per the SpecsCore convention, plus a fixed section schema | `specscore lint` + reviewer subagent + user approval | Apache-2.0 (skills) + CC BY 4.0 (SpecsCore spec text) |
 
 ---
 
@@ -63,7 +63,7 @@ These notes are research, not contracts. The comparison subject is the *skill se
 ### vs. **github/spec-kit**
 
 - **Different runtime layer.** Spec Kit is a CLI that *generates* slash commands into the agent's command directory; SpecStudio skills *are* the skills the agent loads natively. No per-agent install matrix; no template generation step.
-- **Typed contracts vs. shared conventions.** Spec Kit emits prose markdown with conventions; SpecStudio emits SpecScore-typed artifacts (title-prefix dispatch key, bold-prefixed body metadata, fixed section schema) that lint clean against `specscore lint` and survive the conversation as machine-readable contracts.
+- **Typed contracts vs. shared conventions.** Spec Kit emits prose markdown with conventions; SpecStudio emits SpecsCore-typed artifacts (title-prefix dispatch key, bold-prefixed body metadata, fixed section schema) that lint clean against `specscore lint` and survive the conversation as machine-readable contracts.
 - **Hierarchical WBS.** Spec Kit's `tasks.md` is flat with `[P]` parallel markers; SpecStudio artifacts compose into Idea → Feature(s) → Requirement(s) → AC(s) → Plan(s) → Task(s) graphs.
 - **Stronger gates.** Spec Kit funnels but doesn't refuse — skip a stage and nothing stops you. SpecStudio's `<HARD-GATE>` plus lint refuses to advance until the artifact is structurally correct *and* humanly approved.
 - **Different distribution arithmetic.** Spec Kit has GitHub's distribution (~92k stars, 30+ agent integrations, 100+ community extensions); SpecStudio is pre-1.0. The product-level recommendation in [`github-spec-kit/README.md`](github-spec-kit/README.md) is to *integrate, not compete* — ship `speckit-specscore` as a preset and `speckit-synchestra` as an extension.

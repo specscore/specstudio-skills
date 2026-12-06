@@ -7,7 +7,7 @@ status: queued
 
 ## Observation
 
-In multi-repo SpecScore workspaces, Idea-generation skills — `specstudio:ideate`, `specstudio:sidekick`, and `agent-skills:idea-refine` — write to `spec/ideas/` of whatever repo `cwd` happens to be. No inference, no prompt, no audit of where the content's natural home is.
+In multi-repo SpecsCore workspaces, Idea-generation skills — `specstudio:ideate`, `specstudio:sidekick`, and `agent-skills:idea-refine` — write to `spec/ideas/` of whatever repo `cwd` happens to be. No inference, no prompt, no audit of where the content's natural home is.
 
 ## Concrete dogfood evidence
 

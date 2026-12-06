@@ -1,7 +1,7 @@
 ---
 name: init
 description: |
-  Bootstraps a SpecScore-managed project in one wizard-driven step. Detects
+  Bootstraps a SpecsCore-managed project in one wizard-driven step. Detects
   current project state by direct repo inspection, asks 3-4 batched wizard
   questions with defaults pre-filled from detection, then idempotently
   scaffolds: specscore.yaml + spec/{,ideas,features}/README.md (via
@@ -18,7 +18,7 @@ aliases: [init]
 
 # Init
 
-Bootstrap a SpecScore-managed project — `specscore.yaml`, `spec/` tree, snippet pasted — in one wizard.
+Bootstrap a SpecsCore-managed project — `specscore.yaml`, `spec/` tree, snippet pasted — in one wizard.
 
 ## Hard Gate
 
@@ -30,8 +30,8 @@ Non-default mode: `--update`. In update mode the skill MUST NOT scaffold anythin
 
 ## When to Use
 
-- A user wants to bootstrap a SpecScore-managed project (greenfield or brownfield).
-- An existing SpecScore project's snippet has drifted from the canonical version (e.g., the SpecStudio repo shipped a snippet update; adopters need to reconcile). Use `--update`.
+- A user wants to bootstrap a SpecsCore-managed project (greenfield or brownfield).
+- An existing SpecsCore project's snippet has drifted from the canonical version (e.g., the SpecStudio repo shipped a snippet update; adopters need to reconcile). Use `--update`.
 - An existing project is partially initialized (e.g., `spec/ideas/` exists from a previous `ideate` run, but no `specscore.yaml`). The skill resumes the missing pieces without erroring.
 
 **Skip** when: the project is fully initialized AND no drift is detected. The skill detects this state and exits cleanly with "already initialized; nothing to do" — no wizard, no event.
@@ -216,7 +216,7 @@ Direct, helpful, honest about partial states and degraded paths. The skill is a 
 - [`spec/features/skills/init/`](../../spec/features/skills/init/README.md) — the Feature spec this skill implements
 - [`spec/features/third-party-integration/`](../../spec/features/third-party-integration/README.md) — the Feature defining the canonical snippet and the platform-detection rule
 - [`spec/features/third-party-integration/snippet.md`](../../spec/features/third-party-integration/snippet.md) — the canonical Producer-shape instruction snippet this skill installs
-- [SpecScore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md) — the schema `specscore.yaml` conforms to
-- [SpecScore CLI init Feature](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/init/README.md) — the `specscore init` subcommand contract this skill delegates to
+- [SpecsCore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md) — the schema `specscore.yaml` conforms to
+- [SpecsCore CLI init Feature](https://github.com/specscore/specscore-cli/blob/main/spec/features/cli/init/README.md) — the `specscore init` subcommand contract this skill delegates to
 - [`specscore:install`](https://github.com/specscore/ai-plugin-specscore/blob/main/skills/install/SKILL.md) — install delegate for the `specscore` CLI
 - [`shared/events.md`](../shared/events.md) — event vocabulary `project.initialized` / `project.updated` participate in

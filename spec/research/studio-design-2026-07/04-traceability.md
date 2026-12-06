@@ -19,7 +19,7 @@ The prompt's 24-hop chain (Vision→…→Documentation) is the right *aspiratio
 | Domain → product → deployment | registry + wrangler/workflow parses + live probe | derived + verified |
 | AC → test | test files referenced by Verifies-commits; naming/registration conventions | derived (weak) → attested |
 
-**Derived hops fill the gaps**: Vision→Idea is a narrative link (authored, one per idea, cheap); Requirement→ACs is internal to SpecScore already; API endpoint/Command/Permission/UI-component hops come from framework-aware extractors (the Sneat extension model is unusually parseable: routes, extension configs, and contract tokens are all conventional — an extractor per convention, added incrementally).
+**Derived hops fill the gaps**: Vision→Idea is a narrative link (authored, one per idea, cheap); Requirement→ACs is internal to SpecsCore already; API endpoint/Command/Permission/UI-component hops come from framework-aware extractors (the Sneat extension model is unusually parseable: routes, extension configs, and contract tokens are all conventional — an extractor per convention, added incrementally).
 
 ## The trace view (UX)
 

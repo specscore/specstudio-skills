@@ -12,7 +12,7 @@ format: https://specscore.md/scenario-specification
 
 **Given** a seed file with any of: (a) an unknown frontmatter key, (b) a missing required key, (c) `type` other than `sidekick-seed`, (d) `trigger` outside the enumerated set, (e) a body whose first non-blank line is not an H1 heading, (f) a `queued` body exceeding 3000 characters or a closed/terminal-status body exceeding 5000 characters
 **When** `specscore spec lint` is run on the project
-**Then** lint reports a violation pointing at the offending file and the specific rule fired; exit code is non-zero (per the SpecScore CLI exit-code contract).
+**Then** lint reports a violation pointing at the offending file and the specific rule fired; exit code is non-zero (per the SpecsCore CLI exit-code contract).
 
 ## Verification approach
 

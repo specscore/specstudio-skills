@@ -1,8 +1,8 @@
 # SpecStudio — Specifications
 
-> [SpecScore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=request-change) |
+> [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec?op=request-change) |
 
-This directory contains the SpecScore-formatted specifications that drive SpecStudio's own development. SpecStudio dogfoods its own format and skills: every feature here was authored with `specstudio:ideate` and `specstudio:specify`, every artifact lints clean against `specscore`.
+This directory contains the SpecsCore-formatted specifications that drive SpecStudio's own development. SpecStudio dogfoods its own format and skills: every feature here was authored with `specstudio:ideate` and `specstudio:specify`, every artifact lints clean against `specscore`.
 
 ## Contents
 
@@ -14,7 +14,7 @@ This directory contains the SpecScore-formatted specifications that drive SpecSt
 
 ## Conventions
 
-All artifacts under `spec/` follow [SpecScore](https://specscore.org/) conventions and lint clean against `specscore spec lint`. Where the layout prescribed by `specstudio:specify` conflicts with `specscore` lint rules, **SpecScore wins**.
+All artifacts under `spec/` follow [SpecsCore](https://specscore.org/) conventions and lint clean against `specscore spec lint`. Where the layout prescribed by `specstudio:specify` conflicts with `specscore` lint rules, **SpecsCore wins**.
 
 ## Open Questions
 None at this time.

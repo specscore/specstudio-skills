@@ -4,7 +4,7 @@ format: https://specscore.md/scenarios-index-specification
 
 # Scenarios — `score-command`
 
-Scenarios validating the [Score Command feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecScore Scenario specification](https://specscore.md/scenario-specification).
+Scenarios validating the [Score Command feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecsCore Scenario specification](https://specscore.md/scenario-specification).
 
 All scenarios are scaffolded with `**Status:** pending`; their concrete Given/When/Then steps are authored during the implementation plan, not at spec time.
 

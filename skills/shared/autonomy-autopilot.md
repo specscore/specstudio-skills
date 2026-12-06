@@ -30,7 +30,7 @@ Every field resolves to a built-in default when unset at all scopes — a `specs
 
 ### Resolution across the scope ladder
 
-`autonomy.autopilot` values resolve across the publication-policy **scope ladder** (run → session → project → user), narrower overriding broader, exactly as `autonomy.implement.commit_cadence` does. When a value is unset at every scope, the built-in default above applies. Durable scopes (project / user) are set through the SpecScore config; the run scope is set by the verbal trigger (below) and is not durable.
+`autonomy.autopilot` values resolve across the publication-policy **scope ladder** (run → session → project → user), narrower overriding broader, exactly as `autonomy.implement.commit_cadence` does. When a value is unset at every scope, the built-in default above applies. Durable scopes (project / user) are set through the SpecsCore config; the run scope is set by the verbal trigger (below) and is not durable.
 
 ## The run-scoped autonomy signal
 

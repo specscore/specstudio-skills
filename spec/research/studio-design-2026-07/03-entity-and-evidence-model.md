@@ -35,8 +35,8 @@ Entities are **stable-ID'd nouns**; everything else about them is facts. Kinds (
 | Capability | slug | registry + GraphSpec modules |
 | Repository | host/org/name | git |
 | Package/Module | registry coords (npm/go) | manifests |
-| Specification | repo+path-slug (SpecScore identity rule) | spec trees |
-| AcceptanceCriterion | spec-slug#ac:id (exists in SpecScore today) | spec trees |
+| Specification | repo+path-slug (SpecsCore identity rule) | spec trees |
+| AcceptanceCriterion | spec-slug#ac:id (exists in SpecsCore today) | spec trees |
 | Decision | repo+number/slug | decision dirs + seeds with rulings |
 | Model / ModelEntity | modelspec URI (`modelspec:///<module>.<Name>` exists today) | ModelSpec files |
 | Symbol | repo+package+name (CodeGrapher node) | codegraph snapshots |
@@ -65,7 +65,7 @@ Evidence {
 
 1. **verified-behavior** — an executed check: live HTTP probe, CI run, test pass, deploy success. *(Tonight: curl of book-online.app beat every document.)*
 2. **derived-from-code** — CodeGrapher edges, go.mod/package.json parses, wrangler configs, GA config. Machine-read, deterministic, re-runnable.
-3. **declared** — GraphSpec relationships, SpecScore frontmatter (`Source Ideas`, `Promotes To`, `Verifies:` trailers), specscore: annotations, registry entries. Human-authored *in a lintable format* — trustworthy but can lag.
+3. **declared** — GraphSpec relationships, SpecsCore frontmatter (`Source Ideas`, `Promotes To`, `Verifies:` trailers), specscore: annotations, registry entries. Human-authored *in a lintable format* — trustworthy but can lag.
 4. **attested** — a human/agent explicitly confirmed an inferred fact (one click; recorded who/when). Attestation *upgrades* an inference; it decays (re-attest after N months).
 5. **claimed** — free-text sources: READMEs, landing copy, marketing. Displayed with the grey chip. *(The datatug-core README's false claim is this class's poster child.)*
 6. **inferred** — AI-proposed from patterns/similarity. **Quarantined**: visible only in "proposed" trays and to agents who ask for it explicitly, until attested.
@@ -82,4 +82,4 @@ Every evidence class has a re-verification cadence (behavior: hours; code-derive
 
 ## Link classification (generated / discovered / manual / inferred / verified)
 
-The prompt's question mapped to the ladder: **generated** = class 2 (never hand-maintain what a parser can read); **discovered** = class 1 probes + class 2 scans; **manually maintained** = class 3 declarations, kept small and lint-enforced (SpecScore's existing sync rules are exactly this); **inferred** = class 6, quarantined; **verified** = class 1 or attested. Design rule: *for any relationship, prefer moving it DOWN the maintenance ladder* — if a manual link can become derivable (e.g. product↔repo via feature registrations), build the deriver and retire the manual copy.
+The prompt's question mapped to the ladder: **generated** = class 2 (never hand-maintain what a parser can read); **discovered** = class 1 probes + class 2 scans; **manually maintained** = class 3 declarations, kept small and lint-enforced (SpecsCore's existing sync rules are exactly this); **inferred** = class 6, quarantined; **verified** = class 1 or attested. Design rule: *for any relationship, prefer moving it DOWN the maintenance ladder* — if a manual link can become derivable (e.g. product↔repo via feature registrations), build the deriver and retire the manual copy.

@@ -18,7 +18,7 @@ A new subcommand `specscore consilium verdict` that:
 
 ## How to verify the rule is live
 
-After the subcommand ships and a SpecScore project upgrades:
+After the subcommand ships and a SpecsCore project upgrades:
 
 ```bash
 specscore consilium verdict \
