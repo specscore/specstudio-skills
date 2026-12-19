@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -113,7 +113,7 @@ CLI and fallback paths MUST produce schema-equivalent artifacts. Schema equivale
 
 #### REQ: specscore-yaml-conformance
 
-The created `specscore.yaml` MUST conform to the canonical [SpecsCore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md): line 1 is exactly the schema-pointer comment (`# SpecsCore Repo Config Schema: https://specscore.md/repo-config`), the optional `project:` block is populated from git-remote-inferred and wizard-confirmed values, and any orchestrator extension fields (e.g., `reviewers:` per the [`third-party-integration`](../../third-party-integration/README.md) Feature) are NOT pre-populated by init — those are added by their respective consumer Features when registration happens.
+The created `specscore.yaml` MUST conform to the canonical [SpecsCore Repo Config Feature](https://github.com/specscore/specscore/blob/main/spec/features/repo-config/README.md): line 1 is exactly the schema-pointer comment (`# SpecsCore Repo Config Schema: https://specscore.org/repo-config`), the optional `project:` block is populated from git-remote-inferred and wizard-confirmed values, and any orchestrator extension fields (e.g., `reviewers:` per the [`third-party-integration`](../../third-party-integration/README.md) Feature) are NOT pre-populated by init — those are added by their respective consumer Features when registration happens.
 
 ### Instruction snippet installation
 
@@ -392,4 +392,4 @@ Rehearse stubs are scaffolded with `**Status:** pending` per the rehearse-heuris
 - **Reviewer registration UX home.** REQ `specscore-yaml-conformance` explicitly excludes init from pre-populating the `reviewers:` extension key (defined by [`third-party-integration`](../../third-party-integration/README.md)). That leaves "where do reviewers actually get added to `specscore.yaml`?" unanswered. Candidates: (a) a future `specstudio:reviewers:add` skill, (b) adopters edit the file by hand, (c) a sub-flow in `specstudio:specify` when a registered-but-uninstalled reviewer is referenced. Defer to the downstream Feature that owns reviewer registration UX; init only conforms to the schema, it does not own this decision.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

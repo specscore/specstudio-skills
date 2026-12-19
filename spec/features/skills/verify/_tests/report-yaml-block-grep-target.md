@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: report opens with a fenced YAML block listing per-AC verdicts and followed by per-AC body sections
@@ -17,4 +17,4 @@ AND each `verdicts` entry contains `ac`, `verdict`, and `justification` fields
 AND below the YAML block the report contains one `## AC: a`, `## AC: b`, and `## AC: c` section
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

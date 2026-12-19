@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -208,4 +208,4 @@ Rehearse scenarios are deferred for this Feature pending the dependency resoluti
 - [run-recap-s-per-ac-drift-narrators-via-dynamic-parallel](../../../ideas/seeds/run-recap-s-per-ac-drift-narrators-via-dynamic-parallel.md) — captured 2026-06-04 by specstudio:specify
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

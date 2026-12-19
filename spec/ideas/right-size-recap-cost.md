@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -71,4 +71,4 @@ A timeboxed (~1 week) spike: add a top-level recap config policy (default requir
 - Is config-plus-event-log sufficient for "explicit + logged," or should ship also require a loud per-run acknowledgement when it proceeds on a waived recap?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

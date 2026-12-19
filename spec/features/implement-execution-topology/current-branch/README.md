@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -151,4 +151,4 @@ Every AC here is testable against a git-fixture harness (initialize a temp repo,
 - How the `pre-run-revert-ref` is surfaced (a printed commit SHA vs. a named ref such as `refs/specscore/revert/<run>`) — left open here so the plan can pick a concrete form for the `revert-ref-recorded` harness assertion.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

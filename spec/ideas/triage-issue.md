@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -99,4 +99,4 @@ One vertical slice: a maintainer runs `/triage https://github.com/org/repo/issue
 - **Who removes the label?** When the skill scaffolds the artifact after a reply, it removes the label automatically. But if the author replies directly without the maintainer re-running `/triage`, the label stays stale. Is this acceptable? Lean: yes for MVP — the webhook-driven GitHub App is the right fix for stale labels.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

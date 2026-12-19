@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: _verify/README.md index is created on first run and appended on subsequent runs
@@ -17,7 +17,7 @@ AND that README contains a one-paragraph description
 AND that README contains a `## Contents` table with columns `Report | Run revision | Verdict summary`
 AND the `## Contents` table contains exactly one row whose `Report` cell links to `<sha-1>.md`
 AND that README contains an `## Open Questions` section whose body is the literal `None at this time.`
-AND that README ends with the line `*This document follows the https://specscore.md/index-specification*`
+AND that README ends with the line `*This document follows the https://specscore.org/index-specification*`
 AND `git diff --cached --name-only` lists both `spec/features/example/_verify/README.md` and `spec/features/example/_verify/<sha-1>.md`
 AND `specscore spec lint` exits zero
 
@@ -31,4 +31,4 @@ AND `git diff --cached --name-only` lists both `spec/features/example/_verify/RE
 AND `specscore spec lint` exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

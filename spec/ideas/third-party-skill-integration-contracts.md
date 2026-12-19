@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -83,4 +83,4 @@ A single approved SpecsCore Feature at `spec/features/third-party-integration/` 
 - **How are snippet revisions communicated to adopters who already pasted an older version?** Candidates: (a) embed a version comment in the snippet itself and let an `specstudio:init --update` flow detect drift; (b) make the snippet a single line that points to a hosted URL the agent fetches (rejected if it requires network); (c) leave it manual — adopters re-paste on contract revisions. Tightly related to the contract-versioning rule already surfaced as a Should-be-true assumption.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

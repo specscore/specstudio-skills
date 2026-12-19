@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -162,7 +162,7 @@ At-a-glance summary of which shape may write to which path. Authoritative requir
 
 **Given** a third-party Producer skill (e.g., Superpowers `brainstorming`) runs in a repo with the canonical snippet pasted in `CLAUDE.md`
 **When** the Producer skill completes its output
-**Then** its produced markdown sits in the user's working dialogue (NOT in `spec/ideas/` or `spec/features/`); contains the section headings appropriate for the artifact shape it is drafting (Idea-shaped drafts contain at least `## Problem Statement`, `## Recommended Direction`, `## MVP Scope`, `## Not Doing (and Why)`, `## Key Assumptions to Validate` per the [SpecsCore Idea schema](https://specscore.md/idea-specification); Feature-shaped drafts contain at least `## Summary`, `## Problem`, `## Behavior`, `## Acceptance Criteria` per the [SpecsCore Feature schema](https://specscore.md/feature-specification)); contains a `## Acceptance Criteria` section using `Given / When / Then` form when drafting a Feature-shaped artifact; ends with an explicit handoff prompt naming `specstudio:ideate` (for Idea-shaped drafts) or `specstudio:specify` (for Feature-shaped drafts). The Producer never commits on the user's behalf and never writes the draft to `spec/`.
+**Then** its produced markdown sits in the user's working dialogue (NOT in `spec/ideas/` or `spec/features/`); contains the section headings appropriate for the artifact shape it is drafting (Idea-shaped drafts contain at least `## Problem Statement`, `## Recommended Direction`, `## MVP Scope`, `## Not Doing (and Why)`, `## Key Assumptions to Validate` per the [SpecsCore Idea schema](https://specscore.org/idea-specification); Feature-shaped drafts contain at least `## Summary`, `## Problem`, `## Behavior`, `## Acceptance Criteria` per the [SpecsCore Feature schema](https://specscore.org/feature-specification)); contains a `## Acceptance Criteria` section using `Given / When / Then` form when drafting a Feature-shaped artifact; ends with an explicit handoff prompt naming `specstudio:ideate` (for Idea-shaped drafts) or `specstudio:specify` (for Feature-shaped drafts). The Producer never commits on the user's behalf and never writes the draft to `spec/`.
 
 ### AC: capability-invocation-and-output
 
@@ -192,4 +192,4 @@ At-a-glance summary of which shape may write to which path. Authoritative requir
 - **Authoring of `snippet.md`.** This Feature defines where the snippet lives, what it must contain, and how it versions, but the snippet's actual text is authored as a separate work item (it is an asset of this Feature, not its primary deliverable). Authoring is gated by approval of this Feature; once approved, the snippet is added as an additive in-place revision with version `0.1.0`. The empirical conformance gate carried over from the originating Idea — author the snippet, run a Producer-shape skill (Superpowers `brainstorming`) against three real prompts in a repo with the snippet pasted, audit ≥80% conformance on artifact shape and 100% on the handoff-prompt signal — gates the version-`0.1.0` snippet ship, not this Feature's approval.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

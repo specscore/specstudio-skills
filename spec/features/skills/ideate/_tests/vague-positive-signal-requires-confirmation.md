@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Vague positive signals require explicit confirmation before status transition
@@ -26,4 +26,4 @@ THEN the skill MUST NOT transition the status
 AND the `**Status:**` body-metadata value remains `Draft`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

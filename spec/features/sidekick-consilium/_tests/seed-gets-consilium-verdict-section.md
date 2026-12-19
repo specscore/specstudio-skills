@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: seed-gets-consilium-verdict-section
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: seed-gets-consilium-verdict-section
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Place a fixture seed with a SpecsCore footer line into `spec/ideas/seeds/`; run the pipeline against the matching queued task; re-read the seed file and assert a `## Consilium Verdict` section appears immediately before the footer. Assert the section's first line matches `^**Verdict:** (should-implement|should-not-implement|needs-human-review) \(\d{4}-\d{2}-\d{2}\)$`, the second line is a markdown link to the orchestrator task, and the remaining lines equal the task's `scribe_summary`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

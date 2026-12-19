@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -31,7 +31,7 @@ Add a **creation** row to the response table (on `127` → install-then-retry; o
 
 **Verifies:** cli-detection-convention#ac:creation-uses-scaffold, cli-detection-convention#ac:no-schema-block, cli-detection-convention#ac:no-command-v, cli-detection-convention#ac:spec-url-not-fetched, cli-detection-convention#ac:producers-cite
 
-Remove the embedded authoritative schema block and the Step 3c direct-write fallback; require `specscore idea new`; on `127` emit the install message and offer install-then-retry, on exit `8` upgrade-then-retry, other non-zero surface; add the read-only `https://specscore.md/idea-specification` pointer; cite the `cli-detection.md` creation row. This is the reference conversion that establishes the generic creation behavior.
+Remove the embedded authoritative schema block and the Step 3c direct-write fallback; require `specscore idea new`; on `127` emit the install message and offer install-then-retry, on exit `8` upgrade-then-retry, other non-zero surface; add the read-only `https://specscore.org/idea-specification` pointer; cite the `cli-detection.md` creation row. This is the reference conversion that establishes the generic creation behavior.
 
 ### Task 3: Convert `skills/specify/SKILL.md` to CLI-required creation
 
@@ -74,4 +74,4 @@ Replace the embedded Plan schema and direct write with `specscore plan new`, wir
 - Task 6 (`plan`) was implemented once `specscore plan new` shipped in CLI v0.7.0. Task 5 (`sidekick`) was implemented once `specscore sidekick new` (v0.7.2) and its `--slug` override (v0.7.3) shipped. All tasks in this Plan are now complete.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

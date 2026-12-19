@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: an entry with no `name:` defaults its effective name to `type:`
@@ -15,4 +15,4 @@ THEN the entry's effective name is `auto-approve` (its `type:` value)
 AND the gate loads without error
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: After feature.approved, the only sanctioned transition is to writing-plans
@@ -25,4 +25,4 @@ THEN the skill MUST surface the missing-skill condition to the user
 AND the skill MUST NOT silently substitute a different downstream skill
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -73,4 +73,4 @@ A single-Feature ship skill: pre-flight on one Feature, run a new 'gates: ship.r
 - Where does the `ship:` schema live — its own config Feature, or an extension of an existing one?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -68,4 +68,4 @@ In-session implement only: one predefined Workflow script, invoked once per exec
 - **Concurrency cap vs dependency graph:** the existing `≤5 concurrent` cap and the Workflow tool's own `min(16, cores-2)` cap both operate *within* an already-dependency-respecting batch — confirm the skill's topological batching still owns ordering and the Workflow only ever sees independently-runnable tasks.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

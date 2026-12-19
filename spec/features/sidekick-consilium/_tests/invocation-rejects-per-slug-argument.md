@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: invocation-rejects-per-slug-argument
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: invocation-rejects-per-slug-argument
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run `/consilium some-slug` against a fixture project with at least one queued task; assert non-zero exit code and exact error string on stderr. Confirm via `specscore:task` listing that the queued task's state is unchanged (no claim transition occurred).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

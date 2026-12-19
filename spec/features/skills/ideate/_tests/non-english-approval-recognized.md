@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Direct semantic equivalents in non-English languages count as explicit approval
@@ -36,4 +36,4 @@ THEN the skill MUST NOT treat the response as explicit approval
 AND the skill MUST ask one explicit confirmation question
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

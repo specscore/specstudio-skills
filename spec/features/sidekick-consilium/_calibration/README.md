@@ -47,4 +47,4 @@ For each verdict, the human reviewer notes whether they would have made the same
 - None at this time.
 
 ---
-*This document follows the https://specscore.md/calibration-specification*
+*This document follows the https://specscore.org/calibration-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: recap refuses a Draft Feature
@@ -18,4 +18,4 @@ AND no report is written under `spec/features/example/_recap/`
 AND the skill exits non-zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

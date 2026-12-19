@@ -35,4 +35,4 @@ specscore consilium verdict \
 - Until the subcommand ships, the consilium skill (Task 8) cannot complete its arbiter stage and the calibration set (Task 10) cannot run.
 
 ---
-*This document follows the https://specscore.md/plans-index-specification*
+*This document follows the https://specscore.org/plans-index-specification*

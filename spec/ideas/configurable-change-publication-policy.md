@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specifying
 ---
 
@@ -112,4 +112,4 @@ Staging should therefore be manifest-based. Each skill tracks the paths it touch
 - **Push target.** Should auto-push only push to the current branch's configured upstream, or may config define a remote and branch pattern? Lean: current upstream only in MVP; no implicit `--set-upstream` without an ask gate.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

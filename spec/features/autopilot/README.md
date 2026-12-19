@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -174,4 +174,4 @@ Every AC is testable against a harness that drives an autopilot run over git fix
 - The concrete re-arm signal vocabulary shared with `approval-autonomy` when an anomaly-halt interrupts an otherwise autonomous run — align with that Feature's open question at plan time rather than inventing a second dialect.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

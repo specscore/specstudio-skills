@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Empty Not-Doing list is rejected
@@ -21,4 +21,4 @@ AND lint exits non-zero
 AND the `hard-gate` AC blocks any downstream `specstudio:specify` invocation
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

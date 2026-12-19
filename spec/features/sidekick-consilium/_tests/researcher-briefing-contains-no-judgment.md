@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: researcher-briefing-contains-no-judgment
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: researcher-briefing-contains-no-judgment
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline against a fixture seed; read `briefing_pack` from the completed task payload; assert a case-insensitive regex search for the curated set of judgment-laden tokens returns zero hits. Also assert the briefing contains the expected structured-fact shape (file paths, line ranges, related-artifact slugs).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -33,4 +33,4 @@ The cap *value* stays at 2000 — it's a forcing function for the workflow bound
 ## Resolution
 
 Implemented: the 2000-char seed body cap is enforced at capture time by `specscore sidekick new` (CLI), not discovered at lint time.
-*This document follows the https://specscore.md/sidekick-seed-specification*
+*This document follows the https://specscore.org/sidekick-seed-specification*

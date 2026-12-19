@@ -1,7 +1,7 @@
 ---
 type: rehearse-skip-record
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: Skipped ACs
@@ -13,4 +13,4 @@ format: https://specscore.md/scenario-specification
 **Coverage approach:** manual transcript review during host-skill QA. A future Rehearse pattern for transcript-shape assertions (e.g., "no user-facing question between the capture line and the next checklist step") would pick this up automatically. Tracked as a Rehearse roadmap item, not blocking Phase 0.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

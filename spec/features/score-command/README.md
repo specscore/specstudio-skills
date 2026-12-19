@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
@@ -412,4 +412,4 @@ Inherited from the source Idea's MVP scope and Not-Doing list, plus spec-level c
 - **Surfacing of skipped artifacts in single-artifact mode** — when the user invokes `specstudio:score` on exactly one artifact and that artifact is skipped (e.g., it's an index file or `spec/research/notes.md`), the output is the per-artifact section with verdict `Skipped`. Whether the skill should additionally print a recommendation ("this artifact has no gate — did you mean a different path?") is left to implementation polish.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Lint failure triggers one --fix pass, then surfaces remaining violations
@@ -33,4 +33,4 @@ THEN the skill MUST NOT add its own carve-out for that rule
 AND the skill MUST treat the silent fix as a `specscore` CLI bug to be reported against the CLI repo, not as something to compensate for in the skill
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

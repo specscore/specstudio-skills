@@ -41,7 +41,7 @@ The in-repo plan ships the contracts and the orchestrator skill. The cross-repo 
 
 ### 5. The dogfood seed stays in working tree until specscore-cli#6 ships
 
-The seed at `spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.md` (captured live during the specify session for this Feature) is gated on the Phase 0 lint rule landing. Once `specscore-cli#6` ships and a `specscore` upgrade is pulled, the seed lints cleanly and can be committed. Task 11 includes the verification step.
+The seed at `spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.org` (captured live during the specify session for this Feature) is gated on the Phase 0 lint rule landing. Once `specscore-cli#6` ships and a `specscore` upgrade is pulled, the seed lints cleanly and can be committed. Task 11 includes the verification step.
 
 ---
 
@@ -204,7 +204,7 @@ specscore consilium verdict \
 - Until the subcommand ships, the consilium skill (Task 8) cannot complete its arbiter stage and the calibration set (Task 10) cannot run.
 
 ---
-*This document follows the https://specscore.md/plans-index-specification*
+*This document follows the https://specscore.org/plans-index-specification*
 ```
 
 - [ ] **Step 3: Create the task-type companion plan stub**
@@ -247,7 +247,7 @@ orchestrator task claim <task-id>
 - Until the task type ships, the consilium skill (Task 8) cannot claim tasks or write verdicts.
 
 ---
-*This document follows the https://specscore.md/plans-index-specification*
+*This document follows the https://specscore.org/plans-index-specification*
 ```
 
 - [ ] **Step 4: Open upstream issue in specscore-cli for the arbiter**
@@ -1652,7 +1652,7 @@ feature: sidekick-consilium
 <2–4 sentences describing how to actually execute this scenario: fixture setup, command run, assertion target.>
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*
 ```
 
 - [ ] **Step 3: Write all 25 stubs**
@@ -1710,7 +1710,7 @@ feature: sidekick-consilium
 **Coverage approach:** manual gate per Task 10 of `spec/plans/sidekick-consilium.md`. A future Rehearse pattern for "AC verified by human review of a Synchestra task field" could pick this up automatically. Tracked as a Rehearse roadmap item; not blocking Phase 1.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*
 ```
 
 - [ ] **Step 5: Add `_tests/README.md`**
@@ -1798,7 +1798,7 @@ orchestrator task list --type consilium-review --status complete
 For each verdict, the human reviewer notes whether they would have made the same call. Calibration passes if ≥ 95% match.
 
 ---
-*This document follows the https://specscore.md/calibration-specification*
+*This document follows the https://specscore.org/calibration-specification*
 ```
 
 (Note: a `calibration-specification` adherence-footer rule may not exist yet in specscore; if lint complains, use the closest available adherence footer or remove the footer with a note.)
@@ -1933,13 +1933,13 @@ If this fails, Phase 1 is not yet ready. Task type must land in `orchestrator` f
 
 - [ ] **Step 4: Commit the dogfood seed (now unblocked)**
 
-Once Step 1 confirms `specscore-cli#6` has shipped, the seed at `spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.md` lints cleanly:
+Once Step 1 confirms `specscore-cli#6` has shipped, the seed at `spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.org` lints cleanly:
 
 ```bash
 specscore spec lint --severity warning
 # Expected: 0 violations.
 
-git add spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.md
+git add spec/ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.org
 git commit -m "$(cat <<'EOF'
 spec(ideas/seeds): land the dogfood seed (specscore-cli#6 shipped)
 

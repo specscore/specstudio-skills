@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: repo-root `README.md` contains a link to this Feature and the pipeline sentence no longer includes `review` as a discrete step
@@ -14,4 +14,4 @@ WHEN <to be authored during implementation plan>
 THEN <to be authored during implementation plan>
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

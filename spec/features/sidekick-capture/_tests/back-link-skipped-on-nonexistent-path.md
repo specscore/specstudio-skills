@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: back-link-skipped-on-nonexistent-path
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: back-link-skipped-on-nonexistent-path
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with `captured_during=spec/features/this-feature-does-not-exist`. Assert: seed exists, event emitted, exit code 0, no back-link write attempted, no error reported.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

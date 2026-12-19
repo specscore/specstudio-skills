@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -69,4 +69,4 @@ A spike across two skills and one config contract: (a) a minimal approval-autono
 - In the current-branch / `main` opt-in topology (see `implement-execution-topology`), the worktree-isolation safety net that justifies commit-autonomy is **gone** — auto-committed work is no longer cheaply revertable. What autonomy, if any, is permitted there? Lean: sharply restrict or disable commit-autonomy in current-branch mode (and hardest on `main`/`master`), so autonomy is only available where isolation backstops it; decide the exact reduced policy at specify time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

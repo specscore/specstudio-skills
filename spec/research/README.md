@@ -20,4 +20,4 @@ Research notes are prose-first and may reference upstream URLs, screenshots, and
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

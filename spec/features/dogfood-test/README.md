@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Deprecated
 ---
 
@@ -61,4 +61,4 @@ The root `README.md` MUST contain a section heading `## Contributing` with body 
 - **Fixture lifecycle.** This Feature exists for one-shot dogfooding. Should it be `**Supersedes:**`-ed by a follow-on, or simply transitioned to `**Status:** Deprecated` after the test completes? Recommendation: Deprecated, with a note linking to the dogfood findings.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

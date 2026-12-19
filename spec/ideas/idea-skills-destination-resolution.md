@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implemented
 ---
 
@@ -133,4 +133,4 @@ Out of scope for MVP:
 - **Cross-repo change sequencing.** The CLI verb in `specscore-cli` must land before the skill in this repo can rely on it. Recommended: ship CLI verb behind an experimental flag, ship skill changes here, then promote CLI verb to GA. Detail at implementation time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

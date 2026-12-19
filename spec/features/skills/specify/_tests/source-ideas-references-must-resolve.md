@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Source Ideas references must resolve to existing Approved/Specified Ideas
@@ -31,4 +31,4 @@ THEN the skill refuses
 AND the skill explains that those lines are managed by lifecycle tooling in response to the Feature's `**Source Ideas:**` declaration
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

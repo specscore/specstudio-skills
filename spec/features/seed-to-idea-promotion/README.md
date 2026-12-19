@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -136,4 +136,4 @@ No `_tests/` stubs are scaffolded in this repo. The CLI ACs (`missing-seed-error
 - Resolved and folded into the REQs above: cross-repo back-link format (`<repo-slug>:` prefix, defined in `sidekick-capture`); verdict carry-forward surface (config default + `--verdict` flag, flag wins); retained-seed location (`spec/ideas/archived/`); consilium-offer suppression (`promote.offer_consilium`) and empty-response default (yes).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

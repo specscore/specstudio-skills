@@ -1,10 +1,10 @@
 ---
-format: https://specscore.md/scenarios-index-specification
+format: https://specscore.org/scenarios-index-specification
 ---
 
 # Scenarios — `reviewer-gates`
 
-Scenarios validating the [Reviewer Gates feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecsCore Scenario specification](https://specscore.md/scenario-specification).
+Scenarios validating the [Reviewer Gates feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecsCore Scenario specification](https://specscore.org/scenario-specification).
 
 All scenarios are scaffolded with `**Status:** pending`; their concrete Given/When/Then steps are authored during the implementation plan, not at spec time.
 
@@ -49,4 +49,4 @@ All scenarios are scaffolded with `**Status:** pending`; their concrete Given/Wh
 None at this time.
 
 ---
-*This document follows the https://specscore.md/scenarios-index-specification*
+*This document follows the https://specscore.org/scenarios-index-specification*

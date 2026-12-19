@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: invalid-status-value-rejected
@@ -18,4 +18,4 @@ Rehearse stub for AC `invalid-status-value-rejected` from `spec/features/issue-a
 Passing. Implemented in `specscore-cli/pkg/lint/issue_rules.go` with corresponding test fixtures in `pkg/lint/rules/issue/testdata/`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

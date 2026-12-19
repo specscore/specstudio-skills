@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Reviewer subagent must approve before the User Review Gate runs
@@ -33,4 +33,4 @@ THEN the user's approval is independent of and downstream from the reviewer's
 AND both verdicts are required for the hard gate to release
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

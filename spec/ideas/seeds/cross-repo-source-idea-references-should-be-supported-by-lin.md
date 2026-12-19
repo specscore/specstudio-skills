@@ -26,4 +26,4 @@ Allow two Source Ideas forms:
 - Possibly `specstudio:specify` (cross-repo destination-aware writing)
 
 ---
-*This document follows the https://specscore.md/sidekick-seed-specification*
+*This document follows the https://specscore.org/sidekick-seed-specification*

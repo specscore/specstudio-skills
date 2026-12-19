@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implemented
 ---
 
@@ -116,4 +116,4 @@ Add a **destination axis** to `specstudio:sidekick` plus a new **top-level `issu
 - **Premature lint validation of `bugs: []`.** The field is reserved but the `bug` artifact doesn't exist yet. Should lint reject *any* non-empty `bugs: []` on issues in this Idea's MVP (since referenced bug slugs would resolve to nothing), or should it accept the field as opaque and defer validation to the sibling Idea? Lean: accept-as-opaque — gives users a place to manually record root-cause hypotheses before formal `bug` artifacts exist, and the sibling Idea adds link integrity later as a strictly-stronger rule.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

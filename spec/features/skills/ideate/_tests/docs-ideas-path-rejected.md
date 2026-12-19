@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Writing to docs/ideas/ is rejected
@@ -21,4 +21,4 @@ THEN lint reports rule `U-007` (file location matches canonical path for type) a
 AND `specstudio:specify` cannot consume the misplaced artifact
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

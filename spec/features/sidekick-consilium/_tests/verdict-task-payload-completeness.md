@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: verdict-task-payload-completeness
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: verdict-task-payload-completeness
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline against a fixture queued task; load the completed task payload; assert presence and basic shape of every required field: `roster_snapshot`, `votes` (one entry per roster member), `briefing_pack`, `rule_trace`, `verdict` (must be one of the three enum values), `content_hash` (matches the recomputed seed hash), `tokens_total` > 0, and `scribe_summary` length ≤ 500.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

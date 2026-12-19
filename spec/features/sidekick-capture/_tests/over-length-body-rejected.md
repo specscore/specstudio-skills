@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: over-length-body-rejected
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: over-length-body-rejected
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with a valid one-liner and `--body` content that pushes the total body length to 3001 chars; assert non-zero exit with the 3000-char body message; assert no file or event change.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

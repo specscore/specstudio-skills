@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: panel-fans-out-in-parallel
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: panel-fans-out-in-parallel
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline with the default 9-role roster against a fixture seed; inspect the orchestrator's recorded transcript and assert the panel stage emits 9 Agent tool uses in one assistant message (not 9 sequential messages). Compute panel-stage wall-clock from `pipeline_transcript.panel.started_at` and `ended_at` and assert it is closer to max(per-role-duration) than to sum(per-role-duration).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

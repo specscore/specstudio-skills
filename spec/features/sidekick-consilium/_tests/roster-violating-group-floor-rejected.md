@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: roster-violating-group-floor-rejected
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: roster-violating-group-floor-rejected
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Configure a fixture `specscore.yaml` excluding all three default adversaries with no custom adversary defined; run `/consilium` against a fixture project with a queued task. Assert non-zero exit code, the stderr contains the exact error string `"adversaries group has 0 members; ≥1 required"`, and the queued task remains unclaimed.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

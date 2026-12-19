@@ -174,4 +174,4 @@ When a new tool enters the SDD or agent-discipline space:
 None at this time.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

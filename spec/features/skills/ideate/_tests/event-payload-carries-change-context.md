@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: idea.drafted and idea.updated payloads carry change-context fields
@@ -36,4 +36,4 @@ THEN `changed_sections` lists the parent H2 (`Behavior`) only
 AND H3 changes are NOT separately enumerated
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

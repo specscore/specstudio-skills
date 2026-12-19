@@ -72,4 +72,4 @@ A two-week change to the `plan` skill in this repo: add the `--trivial` flag, th
 - Should "trivial" be a one-way door (once a Plan is trivial-mode, it stays that way) or reversible (a Plan can be re-classified as full-mode mid-flight if scope grows)?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

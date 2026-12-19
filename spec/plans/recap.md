@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -70,4 +70,4 @@ Enforce the hard gate: the skill MUST NOT invoke `ideate`, `specify`, `plan`, `i
 - The drift-narrator subagent receives the verify verdict + justification snippet verbatim; if dogfood reveals the subagent over-anchors to verify's narrative and misses drift verify itself missed, the carry-over may need to be truncated, paraphrased, or omitted. The Feature's `AC:subagent-prompt-shape` locks verbatim carry-over today; revisiting requires an AC edit. Surfaces at dogfood-validation time, not at Plan time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

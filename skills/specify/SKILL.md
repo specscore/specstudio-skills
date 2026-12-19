@@ -86,7 +86,7 @@ spec/features/<slug>/
 └── assets/                  # Optional — diagrams, mockups
 ```
 
-The skill carries **no embedded schema** — `specscore feature new` is the single source of truth for the Feature's structure (title prefix, body metadata, `## Behavior` / `#### REQ:` / `## Acceptance Criteria` sections). For a read-only spec reference, see [`https://specscore.md/feature-specification`](https://specscore.md/feature-specification) — never fetch it to write the file; the CLI scaffold produces the canonical structure.
+The skill carries **no embedded schema** — `specscore feature new` is the single source of truth for the Feature's structure (title prefix, body metadata, `## Behavior` / `#### REQ:` / `## Acceptance Criteria` sections). For a read-only spec reference, see [`https://specscore.org/feature-specification`](https://specscore.org/feature-specification) — never fetch it to write the file; the CLI scaffold produces the canonical structure.
 
 ## Artifact Creation
 

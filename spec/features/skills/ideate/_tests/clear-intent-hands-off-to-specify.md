@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Clear intent triggers explicit hand-off to specify
@@ -22,4 +22,4 @@ THEN the skill proceeds with the three-phase dialogue
 AND the skill does NOT hand off to `specstudio:specify`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -56,4 +56,4 @@ Add a new `## Contributing` H2 section to root `README.md`, placed after the exi
 - **Fixture cleanup after dogfood.** This Plan and the dogfood-test Feature are synthetic — they exist to test `implement`, not to persist. After the dogfood completes and findings are recorded, both should be transitioned to `**Status:** Deprecated` (or moved to an archived/ subdirectory). The actual `CONTRIBUTING.md` / `CHANGELOG.md` / README updates produced by the test are useful and stay.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

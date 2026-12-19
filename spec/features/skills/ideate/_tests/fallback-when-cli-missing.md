@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Fallback to direct write when specscore CLI is missing
@@ -22,4 +22,4 @@ AND the body metadata immediately after the title contains the required fields i
 AND every required Idea section (`Problem Statement`, `Recommended Direction`, `MVP Scope`, `Not Doing`, `Key Assumptions to Validate`) is present and non-empty
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

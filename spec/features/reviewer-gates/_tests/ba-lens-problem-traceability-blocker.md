@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the BA lens raises a Blocker when requirements do not address the stated Problem
@@ -16,4 +16,4 @@ AND the aggregated `Blocker` count is at least 1
 AND the gate does not release at the default threshold `B` (verdict `Issues Found`)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

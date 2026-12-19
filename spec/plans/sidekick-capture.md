@@ -681,7 +681,7 @@ In the source artifact's markdown body:
 1. Search for an existing `## Sidekick Seeds Generated` H2 heading anywhere in the file.
 2. If found, append the new entry as the last bullet in that section, **in place**. Do NOT relocate the section.
 3. If not found, create the section. Placement:
-   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
+   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.org/`), place the new section immediately before that footer line.
    - Otherwise, place at end-of-file.
 
 ### Entry format

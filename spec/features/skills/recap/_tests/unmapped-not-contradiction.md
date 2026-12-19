@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: unmapped ACs are informational, not contradictions
@@ -17,4 +17,4 @@ AND the YAML summary's `drift` list includes AC `c` with `verdict: unmapped`
 AND the skill exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

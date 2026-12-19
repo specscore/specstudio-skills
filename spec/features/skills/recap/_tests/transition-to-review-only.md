@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: after a successful run the skill transitions only to specstudio:review and to no other skill
@@ -25,4 +25,4 @@ AND the skill does NOT invoke `frontend-design`
 AND the skill does NOT invoke `mcp-builder`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

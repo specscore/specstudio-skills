@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Feature with zero matching trailers produces a report with all ACs unmapped and exits zero
@@ -19,4 +19,4 @@ AND the event payload's count fields are `passed_count: 0`, `failed_count: 0`, `
 AND the skill exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

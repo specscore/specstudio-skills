@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -75,4 +75,4 @@ A focused spike that pins the new schema and wires only `specstudio:specify` to 
 - How `gates:` entries identify *which* `ideate`/`specify`/`plan` skill they belong to when the plugin namespace grows (e.g., `gates.specify` vs. `gates.specstudio:specify`). Resolved at specify time when the wiring is pinned.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

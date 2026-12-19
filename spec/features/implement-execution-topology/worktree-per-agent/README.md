@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -164,4 +164,4 @@ Every AC here is testable against a git-fixture harness (initialize a temporary 
 - On `integration-conflict-halt`, what resume affordance does the user get (manual resolve in the retained worktree, then re-integrate) — concrete at plan time, and interacts with the `approval-autonomy` re-arm semantics.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

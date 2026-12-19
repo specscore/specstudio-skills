@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: host-skill-references-directive
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: host-skill-references-directive
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Grep `skills/ideate/SKILL.md` and `skills/specify/SKILL.md` for the link `../shared/sidekick-capture.md`; assert both contain it inside their `## Checklist` section.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

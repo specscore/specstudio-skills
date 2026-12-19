@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: CLI path is preferred when specscore is available
@@ -23,4 +23,4 @@ THEN it uses the `Edit` tool to replace the CLI-generated HTML-comment prompts w
 AND the artifact remains lint-clean after the edits
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

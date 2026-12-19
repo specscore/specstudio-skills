@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -188,4 +188,4 @@ This Idea was subjected to a pre-approval review pass on 2026-05-22 by a 5-role 
 The five reviewers converged independently on four findings, which are now load-bearing in the design: (1) MVP timeline was dishonest at 2 weeks, (2) `Status: Stable` default was asymmetrically dangerous, (3) the researcher structured-output schema needed retry/validation policy, (4) dedup was hand-waved. The first three are resolved in the design above; (4) remains an Open Question targeted at spec time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

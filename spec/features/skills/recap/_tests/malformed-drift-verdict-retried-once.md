@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a malformed drift verdict is retried exactly once
@@ -15,4 +15,4 @@ AND if the second response is also malformed, the orchestrator records the AC's 
 AND the orchestrator does NOT call the subagent a third time
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

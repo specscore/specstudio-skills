@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a `recap.completed` event is emitted exactly once per successful run
@@ -26,4 +26,4 @@ AND `no_drift_count + spec_tighter_count + code_tighter_count + contradiction_co
 AND the payload does NOT include per-AC drift details
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

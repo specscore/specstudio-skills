@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: dispatched subagent prompt contains AC text, commits, fetch-on-demand instruction, and verdict contract
@@ -18,4 +18,4 @@ AND the dispatched prompt contains an explicit instruction to fetch diffs and re
 AND the dispatched prompt contains the verbatim verdict contract listing allowed values `{pass, fail, error}`, the required justification length, and the evidence-reference requirement
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

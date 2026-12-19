@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Archived
 ---
 
@@ -41,4 +41,4 @@ Not defined yet.
 - Does `review` run as a single pass or as one pass per axis, with axis-specific sub-skills?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

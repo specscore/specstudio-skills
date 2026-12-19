@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: back-link-write-failure-does-not-roll-back-seed
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: back-link-write-failure-does-not-roll-back-seed
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Pre-create a fixture Feature and `chmod 0444` its README.md (or otherwise make it unwritable while the parent dir remains writable). Invoke the skill pointing at it. Assert: seed file exists, event emitted, warning surfaced about back-link failure (substring "back-link write to <source-path> failed"), exit code 0. Reset permissions after the test.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

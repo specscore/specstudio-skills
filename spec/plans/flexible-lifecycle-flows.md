@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -57,4 +57,4 @@ Modify `skills/implement/skill.md`: update the Pre-Flight / Hard Gate to accept 
 - When plan accepts an Idea, should it still require the reviewer subagent, or is that overkill for trivial plans?
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

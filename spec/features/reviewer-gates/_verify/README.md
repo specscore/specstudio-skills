@@ -13,4 +13,4 @@ Per-AC verify-verdict reports for the [Reviewer Gates feature](../README.md). Ea
 None at this time.
 
 ---
-*This document follows the https://specscore.md/verify-reports-index-specification*
+*This document follows the https://specscore.org/verify-reports-index-specification*

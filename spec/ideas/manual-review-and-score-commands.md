@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implementing
 ---
 
@@ -113,4 +113,4 @@ If `/score` cannot produce the same grade/verdict on the same artifact as the pr
 - Re-injection on subsequent `/score` runs: replace the existing badge in-place (idempotent), append a history line, or refuse to overwrite without `--force`? Affects how cleanly the badge tracks the artifact's current grade.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

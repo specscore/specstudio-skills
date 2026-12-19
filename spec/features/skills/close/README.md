@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
@@ -134,4 +134,4 @@ The ACs exercise the skill's orchestration (kind resolution, CLI dispatch, exit-
 None — the three questions raised during drafting were resolved at the specify review gate (2026-06-17): the AI-driven-close reason source is folded into [`reason-for-negative-transitions`](#req-reason-for-negative-transitions) (caller must pass an explicit reason; no fabrication); the cross-repo dependency stays in prose; and bulk close is out of scope (see Not Doing).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

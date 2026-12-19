@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the recap report begins with a grep-friendly YAML summary block
@@ -17,4 +17,4 @@ AND below the YAML block, the report contains one `## AC: <ac-slug>` section per
 AND each `## AC:` section carries the drift verdict, the full narrative, the verify verdict and justification for the same AC (verbatim from the verify report), the commit list, and evidence references
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

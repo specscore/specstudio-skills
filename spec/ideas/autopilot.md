@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -77,3 +77,6 @@ A single-repo spike delivering: (a) the `specstudio:autopilot` orchestrator skil
 - Is the run-scoped human-gate release best expressed as (a) a generalized `when:`/mask signal in the reviewer-gates runner, or (b) a run-scope resolution of an `auto-approve` reviewer via the publication-policy scope ladder? Lean (a) — it reuses the mechanism reviewer-gates already documents as the home for autonomy masks. Decide with the reviewer-gates owner at specify time.
 - Should `confirm_idea` also offer a "confirm Feature" variant (a second optional checkpoint at the spec) for higher-stakes work, or is one Idea checkpoint the whole story for MVP? Lean: one checkpoint for MVP; Feature-level checkpoint is an additive overlay later.
 - When autopilot enters mid-pipeline (e.g. at an Approved Feature), does the run-scoped autonomy signal need re-arming semantics analogous to approval-autonomy's post-anomaly re-arm, or is the single trigger arming sufficient for the whole run? Lean: single arming per run; anomaly-halt re-arm is inherited from approval-autonomy for the implement stage.
+
+---
+*This document follows the https://specscore.org/idea-specification*

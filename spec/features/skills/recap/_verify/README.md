@@ -13,4 +13,4 @@ Per-AC verify-verdict reports for the [Recap Skill feature](../README.md). Each 
 None at this time.
 
 ---
-*This document follows the https://specscore.md/index-specification*
+*This document follows the https://specscore.org/index-specification*

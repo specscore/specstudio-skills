@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: slug-collision-disambiguates-without-overwriting
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: slug-collision-disambiguates-without-overwriting
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Pre-seed `spec/ideas/seeds/add-caching-to-search.md`; invoke with a one-liner that derives the same slug; assert new file at `spec/ideas/seeds/add-caching-to-search-2.md`; assert original file's content and mtime unchanged; assert event's `slug` field is `add-caching-to-search-2`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

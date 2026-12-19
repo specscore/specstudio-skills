@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: back-link-skipped-on-null-captured-during
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: back-link-skipped-on-null-captured-during
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with `captured_during=null`. Assert: seed exists, `.specscore/events.jsonl` line added, NO other file modified, exit code 0, no warning about a missing source artifact.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

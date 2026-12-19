@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -63,7 +63,7 @@ From a producer skill's perspective the CLI is a black box: the skill invokes th
 
 #### REQ: spec-url-reference
 
-In place of the deleted embedded schema, a producer skill MAY carry a one-line read-only pointer to the artifact's specification page (`https://specscore.md/<artifact-type>-specification`). The skill MUST NOT fetch any URL and write the artifact from it; creation always goes through `specscore … new`.
+In place of the deleted embedded schema, a producer skill MAY carry a one-line read-only pointer to the artifact's specification page (`https://specscore.org/<artifact-type>-specification`). The skill MUST NOT fetch any URL and write the artifact from it; creation always goes through `specscore … new`.
 
 ### Per-Class Response Policy (Non-Creation)
 
@@ -194,7 +194,7 @@ No executable Rehearse stubs are scaffolded. Every AC is a documentation-conform
 - **Resolved:** the "too old / missing subcommand" exit code is **`8`** (`UnsupportedCommand`), implemented in `specscore-cli` (see its `docs/exit-codes.md`).
 - The `specscore … new` scaffold verbs for every producer's artifact type (seed, feature, plan, project bootstrap) must exist before each producer's conversion lands; `idea new` is confirmed. Where a verb is missing, that producer's conversion blocks on `specscore-cli` work. This is a sequencing dependency, not a design open question.
 - `init` is both a wizard and a producer; its interactive bootstrap is a wizard behavior while its artifact scaffolding follows the creation mandate. Whether the cold-start (brand-new repo, no CLI) install-then-retry is acceptable in practice is validated during `init`'s conversion.
-- How the CLI sources its scaffold templates (e.g. from specscore.md with an embedded offline fallback) is **out of scope** here — it is internal CLI behavior tracked in the `specscore` / `specscore.md` repos.
+- How the CLI sources its scaffold templates (e.g. from specscore.org with an embedded offline fallback) is **out of scope** here — it is internal CLI behavior tracked in the `specscore` / `specscore.org` repos.
 - Whether to later add a lint rule flagging `command -v specscore` or an embedded schema block for automatic drift detection (out of scope here; prose enforcement chosen).
 
 ## Sidekick Seeds Generated
@@ -202,4 +202,4 @@ No executable Rehearse stubs are scaffolded. Every AC is a documentation-conform
 - [specscore-cli-needs-a-seed-scaffold-verb-e-g-specscore-seed](../../../../specscore-cli/spec/ideas/seeds/specscore-cli-needs-a-seed-scaffold-verb-e-g-specscore-seed.md) — captured 2026-06-05 by specstudio:plan
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

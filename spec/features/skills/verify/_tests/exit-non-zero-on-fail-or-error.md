@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: skill exits non-zero when any AC has verdict fail or error
@@ -25,4 +25,4 @@ AND the report's YAML summary marks AC `y` with `verdict: error`
 AND the skill exits non-zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

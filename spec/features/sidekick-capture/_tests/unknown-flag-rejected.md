@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: unknown-flag-rejected
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: unknown-flag-rejected
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke `specstudio:sidekick --review "x"`; assert non-zero exit with `Unknown flag: --review`; assert no file or event change.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

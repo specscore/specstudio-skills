@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Post-approval Feature edits emit feature.updated, never re-emit feature.specified or feature.approved
@@ -28,4 +28,4 @@ WHEN the skill emits the event
 THEN the payload's `changed_sections`, `previous_revision`, and `change_summary` are all `null`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

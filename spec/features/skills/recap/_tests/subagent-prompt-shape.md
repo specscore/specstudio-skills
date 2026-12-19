@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the drift-narrator subagent prompt contains the AC, verify verdict, commits, contract, and on-demand fetch instruction
@@ -22,4 +22,4 @@ AND the prompt does NOT contain pre-fetched commit diffs
 AND the allowed-verdict set named to the subagent does NOT include `unmapped` or `error`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

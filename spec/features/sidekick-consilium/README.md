@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -613,8 +613,8 @@ Rehearse stubs are scaffolded with `**Status:** pending`; authoring the actual s
 
 ## Sidekick Seeds Generated
 
-- [rebrand-view-in-specstudio-blockquote-to-view-in-specscore](../../ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.md) — captured 2026-05-18 by specstudio:specify
+- [rebrand-view-in-specstudio-blockquote-to-view-in-specscore](../../ideas/seeds/rebrand-view-in-specstudio-blockquote-to-view-in-specscore.org) — captured 2026-05-18 by specstudio:specify
 
 - [extend-consilium-to-review-regular-specscore-ideas-not-just](../../ideas/seeds/extend-consilium-to-review-regular-specscore-ideas-not-just.md) — captured 2026-05-18 by superpowers:writing-plans
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

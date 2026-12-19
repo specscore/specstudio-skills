@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: over-length-input-rejected
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: over-length-input-rejected
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with a fixture one-liner of 501 chars; assert non-zero exit with the 500-char message; assert no file or event change.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

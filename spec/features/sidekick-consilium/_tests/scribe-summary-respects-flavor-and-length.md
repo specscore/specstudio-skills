@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: scribe-summary-respects-flavor-and-length
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: scribe-summary-respects-flavor-and-length
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline against three fixture seeds designed to produce each of the three verdict enums (via tuned fixture votes); for each completed task, assert `scribe_summary` length ≤ 500, regex-assert no `^#`, no `^[-*]`, and no triple-backtick fences. For the `needs-human-review` case, assert the paragraph references the dissenting role or its argument.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

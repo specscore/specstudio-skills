@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: back-link-appended-on-capture
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: back-link-appended-on-capture
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Pre-create a fixture Feature at `spec/features/foo/README.md` containing a SpecsCore footer line and no existing back-link section. Invoke the skill with `captured_during=spec/features/foo` and a known one-liner. Assert: (a) the seed file exists, (b) the Feature's README now contains a `## Sidekick Seeds Generated` section positioned immediately before the footer line, (c) the section contains exactly one entry in the format `- [<slug>](../../ideas/seeds/<slug>.md) — captured <YYYY-MM-DD> by <captured_by>`, (d) no other content in the Feature's README has changed (diff outside the new section is empty).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

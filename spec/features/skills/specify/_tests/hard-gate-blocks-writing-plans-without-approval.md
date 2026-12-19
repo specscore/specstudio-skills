@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Hard gate blocks writing-plans until lint, reviewer, and user all pass
@@ -32,4 +32,4 @@ WHEN the user invokes `writing-plans`
 THEN the transition proceeds
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

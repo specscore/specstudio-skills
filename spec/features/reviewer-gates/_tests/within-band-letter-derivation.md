@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the within-band letter is lowest-wins across reviewers, defaulting to B
@@ -16,4 +16,4 @@ AND a configured threshold of `A` releases only in case (a)
 AND the default threshold `B` releases in all three cases
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

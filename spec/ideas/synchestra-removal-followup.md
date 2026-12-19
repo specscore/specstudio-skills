@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -67,4 +67,4 @@ One commit per workstream: (a) a content edit to `spec/ideas/synchestra-removal.
 - **Whether to also extend the preservation list to `docs/superpowers/plans/2026-04-22-specscore-cli-decoupling.md`.** That file was preserved by judgment in specscore-cli (it documents Synchestra Hub URL rewriting as part of cli decoupling work) but isn't explicitly named in the original `synchestra-removal` Idea's Not Doing list. Confirm preservation status as part of the addendum.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

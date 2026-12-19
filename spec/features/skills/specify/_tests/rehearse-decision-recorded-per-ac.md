@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Every AC has a recorded Rehearse decision (stub or skip-reason)
@@ -30,4 +30,4 @@ THEN the skill scaffolds the stub
 AND records the user override and reasoning in `## Rehearse Integration`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

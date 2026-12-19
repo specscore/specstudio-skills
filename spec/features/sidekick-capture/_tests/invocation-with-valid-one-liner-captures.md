@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: invocation-with-valid-one-liner-captures
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: invocation-with-valid-one-liner-captures
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run `specstudio:sidekick "We should persist debug logs across restarts"` in a fixture project; assert `spec/ideas/seeds/we-should-persist-debug-logs-across-restarts.md` exists with the expected frontmatter; assert one line was appended to `.specscore/events.jsonl`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

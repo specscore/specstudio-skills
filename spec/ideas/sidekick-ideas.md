@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -130,4 +130,4 @@ MVP success is measured by running the consilium on 5–10 real seeds captured d
 - **Briefing-pack ceiling.** What is the right size cap for the researcher's briefing? Too short loses useful context; too long defeats the token win and risks experts treating it as authoritative rather than as a floor. First guess: ≤ 1,500 tokens of structured facts. Validate empirically.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

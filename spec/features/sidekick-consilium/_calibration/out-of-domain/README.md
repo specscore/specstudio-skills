@@ -9,4 +9,4 @@ See [../README.md](../README.md) for the full calibration set's purpose and the 
 - None at this time.
 
 ---
-*This document follows the https://specscore.md/calibration-specification*
+*This document follows the https://specscore.org/calibration-specification*

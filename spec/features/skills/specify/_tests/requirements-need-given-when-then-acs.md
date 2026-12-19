@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Every requirement has at least one Given/When/Then acceptance criterion
@@ -32,4 +32,4 @@ THEN lint exits zero for that requirement
 AND each AC's `Then` clause names a specific, checkable observation
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the grade band is fixed deterministically by aggregated Blocker count
@@ -15,4 +15,4 @@ THEN the 0-Blocker run lands in the pass band (`A` or `B`), the 1-Blocker run is
 AND repeating each run with the same findings yields the same band every time (the band depends only on `Blocker` count, never on reviewer judgment)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

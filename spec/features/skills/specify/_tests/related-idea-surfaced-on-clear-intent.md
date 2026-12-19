@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Clear-intent path surfaces related Approved Ideas before writing the Feature
@@ -40,4 +40,4 @@ AND the skill MUST link the named Idea directly via `**Source Ideas:**`
 AND the related-idea-surfacing flow is bypassed because the user has already declared intent
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

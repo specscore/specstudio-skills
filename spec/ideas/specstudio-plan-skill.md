@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -74,4 +74,4 @@ A two-week spike: implement `specstudio:plan` as a single skill folder under `sk
 - Should lint enforce that every AC ID in the source Feature is covered by at least one task, or is that a soft warning?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

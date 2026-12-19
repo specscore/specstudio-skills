@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -112,4 +112,4 @@ A user with N queued seeds in `spec/ideas/seeds/` runs `/consilium` once, sees N
 - **Concurrency / single-writer assumption.** Phase 1 assumes a single `/consilium` run at a time. If two are kicked off concurrently against the same project, what prevents double-review of the same task? Tentative: the orchestrator task's claim semantics (task transitions `queued → claimed` atomically; second claimer sees `claimed` and skips). Verify the orchestrator task lifecycle actually provides this guarantee.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

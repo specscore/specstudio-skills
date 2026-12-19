@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -119,7 +119,7 @@ After writing the report, the skill MUST stage it with `git add spec/features/<f
 
 #### REQ: report-index-readme
 
-The skill MUST create `spec/features/<feature-slug>/_recap/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_recap/` directory. The README MUST follow SpecsCore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verify revision | Drift summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.md/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
+The skill MUST create `spec/features/<feature-slug>/_recap/README.md` if absent and MUST append a row for the current run to its `## Contents` table on every run. The README is the directory's index — without it, the project's `readme-exists` lint rule fails on the newly created `_recap/` directory. The README MUST follow SpecsCore's scenarios-index conventions: an H1, a one-paragraph description, a `## Contents` table with columns `Report | Run revision | Verify revision | Drift summary`, an `## Open Questions` section (set to `None at this time.` when no questions are tracked), and the `*This document follows the https://specscore.org/index-specification*` footer. New runs append rows newest-first or newest-last consistently — pick one and document the choice in `## Approach` of the Plan, not as a Feature-level REQ.
 
 ### Exit semantics
 
@@ -234,7 +234,7 @@ ACs are grouped here with explicit REQ back-references, mirroring the sibling `v
 
 **Given** an Approved Feature whose `_recap/` directory does not yet exist,
 **When** the user runs `specstudio:recap <slug>` for the first time,
-**Then** the skill MUST create `spec/features/<slug>/_recap/README.md` containing an H1, a one-paragraph description, a `## Contents` table with exactly one row referencing the just-written `<sha>.md`, an `## Open Questions` section set to `None at this time.`, and the `*This document follows the https://specscore.md/index-specification*` footer; the README MUST be in the same staged set as the per-run report; and `specscore spec lint` MUST exit zero after the run.
+**Then** the skill MUST create `spec/features/<slug>/_recap/README.md` containing an H1, a one-paragraph description, a `## Contents` table with exactly one row referencing the just-written `<sha>.md`, an `## Open Questions` section set to `None at this time.`, and the `*This document follows the https://specscore.org/index-specification*` footer; the README MUST be in the same staged set as the per-run report; and `specscore spec lint` MUST exit zero after the run.
 
 **Given** an Approved Feature whose `_recap/README.md` already exists from a prior run with N rows in its `## Contents` table,
 **When** the user runs `specstudio:recap <slug>` again,
@@ -303,4 +303,4 @@ Inherited from the source Idea and pinned here:
 - [recap-drift-surface-near-zero-when-implementation-is-skill](../../../ideas/seeds/recap-drift-surface-near-zero-when-implementation-is-skill.md) — captured 2026-05-22 by user
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

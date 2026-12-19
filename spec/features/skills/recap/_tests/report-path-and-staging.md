@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the recap report is written to the canonical path and staged without committing
@@ -17,4 +17,4 @@ AND the file is staged via `git add`
 AND the skill has NOT invoked `git commit`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: at the default threshold B the grade gate reproduces today's binary behavior
@@ -16,4 +16,4 @@ AND the zero-`Blocker` artifact releases with verdict `Approved` (grade `A` or `
 AND the `Blocker`-bearing artifact does not release (grade ≤ `C` < `B`, verdict `Issues Found`) — identical to the pre-grade AND-composition outcome
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

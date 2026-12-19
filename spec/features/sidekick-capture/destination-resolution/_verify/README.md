@@ -13,4 +13,4 @@ Per-run verify reports. `<sha>.md` is a full run; `<sha>-sample.md` is a partial
 None at this time.
 
 ---
-*This document follows the https://specscore.md/index-specification*
+*This document follows the https://specscore.org/index-specification*

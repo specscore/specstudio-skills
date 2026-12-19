@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: recap resolves the verify report to the one at HEAD (or most recent in branch history)
@@ -23,4 +23,4 @@ AND the skill parses that report's YAML summary
 AND the resulting recap report's YAML summary records that report's `revision` as `verify_revision:`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

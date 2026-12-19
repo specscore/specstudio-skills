@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Built-in reviewer enforces the six baseline blocker categories
@@ -42,4 +42,4 @@ AND the skill MAY proceed to the User Review Gate without addressing the finding
 AND the skill SHOULD surface the advisory recommendation to the user as context
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

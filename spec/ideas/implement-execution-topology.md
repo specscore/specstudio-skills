@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -68,4 +68,4 @@ Define the branch-role + transition vocabulary as a shared contract, and have im
 - How does canonical target relate to the launch branch — is it always "the branch you started `implement` from", or independently configurable?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

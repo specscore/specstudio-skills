@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plans-index-specification
+format: https://specscore.org/plans-index-specification
 ---
 
 # SpecStudio Plans
@@ -28,4 +28,4 @@ Plans here are authored by `superpowers:writing-plans` today and will be authore
 - None at this time.
 
 ---
-*This document follows the https://specscore.md/plans-index-specification*
+*This document follows the https://specscore.org/plans-index-specification*
