@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: abstain-high-confidence-excluded-from-denominator
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: abstain-high-confidence-excluded-from-denominator
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Construct a fixture vote bundle matching the Given precisely; invoke `specscore consilium verdict` directly with `require_all_customers: true`; assert the stdout YAML shows `denominators.customers: 2`, the customer gate passes, and `excluded_votes` includes the abstaining role's slug.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

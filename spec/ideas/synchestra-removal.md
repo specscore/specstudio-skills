@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -72,4 +72,4 @@ Two Plans, one per repo (`specscore-cli`, `specstudio-skills`), executed sequent
 - **Feature naming.** `synchestra-scrub` vs `brand-cleanup` vs `synchestra-removal-<repo>` — pick at `/specstudio:specify` time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

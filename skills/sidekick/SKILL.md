@@ -180,7 +180,7 @@ The skill never overwrites an existing seed, and it does **not** pre-scan the fi
 
 ## Creating the seed (required-CLI) (REQ `writes-seed-artifact`, REQ `seed-frontmatter-schema`)
 
-**Creation is required-CLI.** `specscore sidekick new` is the ONLY way to write the seed file — it produces a lint-clean seed by construction and bootstraps `spec/ideas/seeds/` and the ancestor indexes for you. The skill carries **no embedded seed template**: the CLI scaffold is the single source of truth for the seed's structure. This follows the Required-CLI Artifact Creation policy — see the **Creation-class row** in [`../shared/cli-detection.md`](../shared/cli-detection.md). For a read-only format reference, use [`https://specscore.md/sidekick-seed-specification`](https://specscore.md/sidekick-seed-specification); never copy its shape into this skill.
+**Creation is required-CLI.** `specscore sidekick new` is the ONLY way to write the seed file — it produces a lint-clean seed by construction and bootstraps `spec/ideas/seeds/` and the ancestor indexes for you. The skill carries **no embedded seed template**: the CLI scaffold is the single source of truth for the seed's structure. This follows the Required-CLI Artifact Creation policy — see the **Creation-class row** in [`../shared/cli-detection.md`](../shared/cli-detection.md). For a read-only format reference, use [`https://specscore.org/sidekick-seed-specification`](https://specscore.org/sidekick-seed-specification); never copy its shape into this skill.
 
 The skill still owns the *orchestration the CLI does not*: *where* the seed lands ([Destination resolution](#destination-resolution-multi-repo-workspaces) → `--project`), the supported capture metadata (`--captured-by`), an optional slug override (`--slug` — a user-requested slug or a `-N` [collision](#collision-disambiguation-req-writes-seed-artifact) suffix; the CLI derives the slug otherwise), the optional body (`--body`), the [back-link](#source-artifact-back-link-reqs-writes-back-link-to-source-artifact-source-artifact-path-resolution-back-link-section-format-back-link-best-effort), and the [event](#event-emission-req-emits-captured-event-req-event-payload-schema). It passes supported fields as CLI flags rather than hand-writing the file.
 
@@ -241,7 +241,7 @@ In the source artifact's markdown body:
 1. Search for an existing `## Sidekick Seeds Generated` H2 heading anywhere in the file.
 2. If found, append the new entry as the last bullet in that section, **in place**. Do NOT relocate the section.
 3. If not found, create the section. Placement:
-   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.md/`), place the new section immediately before that footer line.
+   - If the file contains a SpecsCore footer line (begins with `*This document follows the https://specscore.org/`), place the new section immediately before that footer line.
    - Otherwise, place at end-of-file.
 
 ### Entry format
@@ -346,6 +346,6 @@ These patterns indicate misuse of this skill; refuse or refactor:
 - [`shared/sidekick-capture.md`](../shared/sidekick-capture.md) — when and why hosts invoke this skill.
 - [`shared/destination-resolution.md`](../shared/destination-resolution.md) — the deliberation-prompt template invoked from "Destination resolution" step 2.
 - [`shared/events.md`](../shared/events.md) — event envelope and emission transport.
-- [`https://specscore.md/sidekick-seed-specification`](https://specscore.md/sidekick-seed-specification) — read-only seed-format reference; `specscore sidekick new` is the authoritative creation path.
+- [`https://specscore.org/sidekick-seed-specification`](https://specscore.org/sidekick-seed-specification) — read-only seed-format reference; `specscore sidekick new` is the authoritative creation path.
 - [Feature: `sidekick-capture`](../../spec/features/sidekick-capture/README.md) — the parent spec this skill implements.
 - [Feature: `sidekick-capture/destination-resolution`](../../spec/features/sidekick-capture/destination-resolution/README.md) — the sub-Feature for the multi-repo destination-resolution flow.

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -69,4 +69,4 @@ The following ACs were added to the Ship Feature by the `right-size-recap-cost` 
 - Final canonical identifier for the ship gate-point event (`ship.pre_dispatch` is the working proposal); naming and registry ownership are confirmed with `reviewer-gates` during Task 3.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: empty-or-whitespace-input-rejected
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: empty-or-whitespace-input-rejected
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke `specstudio:sidekick ""` and `specstudio:sidekick "   "`; assert non-zero exit; assert no file was created under `spec/ideas/seeds/`; assert `.specscore/events.jsonl` line count is unchanged.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

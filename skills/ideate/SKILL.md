@@ -120,7 +120,7 @@ After the user reacts to Phase 1, shift to convergent mode. Cadence becomes **si
 
 ### Step 3.0 — Let the CLI bootstrap missing indexes
 
-Before invoking the CLI, you MAY note whether `spec/ideas/` is absent so the user is not surprised by extra paths in the checkpoint manifest. Do not create directories or indexes yourself. `specscore idea new <slug>` materializes the required ancestor indexes (`spec/README.md`, `spec/ideas/README.md`) when absent, using the canonical templates owned by the SpecsCore CLI. For the read-only contract, see [`https://specscore.md/idea-specification`](https://specscore.md/idea-specification) and the CLI's `idea new` documentation; never copy those templates into this skill.
+Before invoking the CLI, you MAY note whether `spec/ideas/` is absent so the user is not surprised by extra paths in the checkpoint manifest. Do not create directories or indexes yourself. `specscore idea new <slug>` materializes the required ancestor indexes (`spec/README.md`, `spec/ideas/README.md`) when absent, using the canonical templates owned by the SpecsCore CLI. For the read-only contract, see [`https://specscore.org/idea-specification`](https://specscore.org/idea-specification) and the CLI's `idea new` documentation; never copy those templates into this skill.
 
 ### Step 3a — Detect the CLI (per the shared convention)
 
@@ -156,7 +156,7 @@ Before invoking the CLI, you MAY note whether `spec/ideas/` is absent so the use
 
    The command writes `spec/ideas/<slug>.md`, runs lint-fix, and exits non-zero if the result isn't lint-clean.
 
-2. **Fill the scaffold's sections with `Edit`.** The scaffold lands sections with no matching flag — `Alternatives Considered`, `Key Assumptions to Validate` (the Must/Should/Might table), `SpecsCore Integration`, `Open Questions` — as HTML-comment prompts. Replace each prompt with real content via `Edit`. Sections you *did* pass via flags are already filled. For the meaning of each section, treat the specification page `https://specscore.md/idea-specification` as a **read-only reference** — never fetch that URL to write or generate the file; the scaffold the CLI produced is the authoritative structure.
+2. **Fill the scaffold's sections with `Edit`.** The scaffold lands sections with no matching flag — `Alternatives Considered`, `Key Assumptions to Validate` (the Must/Should/Might table), `SpecsCore Integration`, `Open Questions` — as HTML-comment prompts. Replace each prompt with real content via `Edit`. Sections you *did* pass via flags are already filled. For the meaning of each section, treat the specification page `https://specscore.org/idea-specification` as a **read-only reference** — never fetch that URL to write or generate the file; the scaffold the CLI produced is the authoritative structure.
 
    A few section semantics to keep in mind while filling the prompts:
 

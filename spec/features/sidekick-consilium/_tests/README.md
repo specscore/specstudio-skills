@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenarios-index-specification
+format: https://specscore.org/scenarios-index-specification
 ---
 
 # Rehearse stubs — `sidekick-consilium` Feature
@@ -45,4 +45,4 @@ See [_skipped.md](_skipped.md) for the `calibration-set-passes-95-percent` AC, w
 None at this time.
 
 ---
-*This document follows the https://specscore.md/scenarios-index-specification*
+*This document follows the https://specscore.org/scenarios-index-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -438,4 +438,4 @@ Inherited from the source Idea and pinned here:
 - **Grade as verdict currency** — now specified in `### Grade and threshold` (`grade-band-mapping`, `threshold-derived-verdict`, `threshold-config`, `grade-aggregation`, `multi-role-reviewer`), per [the grade design doc](../../research/reviewer-gates-grade-design.md). Resolved sub-decisions: fail-band by `Blocker` count (C=1, D=2–3, F=4+); fixed BA/dev/QA lens set; whole-letter grades only. Remaining: only `specstudio:specify` and the manual `/score` consume the grade in MVP — wiring other stages is deferred (see `## Not Doing`).
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

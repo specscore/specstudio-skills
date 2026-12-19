@@ -1,7 +1,7 @@
 ---
 type: rehearse-skip-record
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: Skipped ACs
@@ -13,4 +13,4 @@ format: https://specscore.md/scenario-specification
 **Coverage approach:** manual gate per Task 10 of `spec/plans/sidekick-consilium.md`. A future Rehearse pattern for "AC verified by human review of a Synchestra task field" could pick this up automatically. Tracked as a Rehearse roadmap item; not blocking Phase 1.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

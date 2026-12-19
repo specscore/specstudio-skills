@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -68,4 +68,4 @@ A single-skill, current-branch flow: pre-flight the branch, fire the pull-reques
 - Should the skill verify a clean working tree / require commits be made first, or compose with `commit-push-pr` for the commit step?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

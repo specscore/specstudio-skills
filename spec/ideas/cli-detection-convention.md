@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -90,4 +90,4 @@ A one-to-two-day pass: write `skills/shared/cli-detection.md` defining the singl
 - [specscore-cli-should-return-a-dedicated-documented-exit](../../../specscore-cli/spec/ideas/seeds/specscore-cli-should-return-a-dedicated-documented-exit.md) — captured 2026-06-03 by specstudio:ideate
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -62,4 +62,4 @@ Wire `specstudio:ideate` to perform promotion by invoking `specscore idea promot
 - Task 4 cross-repo back-link reconciliation depends on lint/UI cross-repo reference resolution: after the seed moves to `spec/ideas/archived/<slug>.md`, the sibling repo's back-link still points at the old `seeds/` path and promotion cannot reach it. Confirm the lint/UI mechanism resolves the moved reference (tracked in the source Feature's Open Questions).
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

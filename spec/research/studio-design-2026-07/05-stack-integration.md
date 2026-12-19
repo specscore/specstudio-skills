@@ -4,7 +4,7 @@
 
 The stack's non-obvious differentiator is its **Go-modules-inspired distribution**: knowledge is published *per repo* (spec trees, codegraph snapshots, model files, decision logs — all git-versioned, all URI-addressable), and interlinked by reference, never by central registration. Studio is therefore **an indexer over a decentralized corpus — pkg.go.dev, not a database**:
 
-- Identity = URIs (spec path-slugs, `modelspec:///module.Name`, repo+package+symbol, `specscore.md/...` links already embedded in spec headers across ~19 repos).
+- Identity = URIs (spec path-slugs, `modelspec:///module.Name`, repo+package+symbol, `specscore.org/...` links already embedded in spec headers across ~19 repos).
 - Publishing = pushing to git. No submission step, no central approval, no lock-in.
 - Cross-repo links resolve lazily at index time; a dangling reference is a *finding*, not a failure (exactly Go's compile-time missing-module semantics, softened to a report).
 - Adoption is incremental per repo — the enterprise wedge: point Studio at three repos, expand when it earns it.

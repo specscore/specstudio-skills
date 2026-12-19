@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Post-approval edits emit idea.updated, never re-emit idea.drafted or idea.approved
@@ -23,4 +23,4 @@ THEN the skill emits `idea.updated` exactly once per successful lint pass
 AND the count of `idea.approved` events remains exactly 1 across all edits
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

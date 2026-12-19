@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: pipeline-transcript-payload-shape
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: pipeline-transcript-payload-shape
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline against a fixture queued task; load the completed task's `pipeline_transcript`; assert the five stage records appear in the specified order with the required envelope fields. Iterate the `panel` stage's per-role entries and assert each has `role`, `input_includes_briefing: true`, a list-valued `tool_calls`, and a `vote` that parses as YAML conforming to the vote schema (verdict, confidence, rationale).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

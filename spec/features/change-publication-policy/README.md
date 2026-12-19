@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Draft
 ---
 
@@ -200,4 +200,4 @@ The exact payload field names are owned by the companion event/schema work, but 
 - What is the minimal milestone catalog for `implement`? Batch-level approval is needed, but the exact stable names should be specified alongside the `implement` Feature revision.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

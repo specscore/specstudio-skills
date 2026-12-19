@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: lint-rejects-malformed-seed
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: lint-rejects-malformed-seed
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Write six fixture seeds, each triggering one of the rejection conditions (a–f from REQ `seed-lint-rule`); run `specscore spec lint`; assert non-zero exit and one violation per fixture; assert the violation message references the specific rule.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

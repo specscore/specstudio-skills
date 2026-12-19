@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the Blocker union across panel reviewers drives the grade (worst-wins)
@@ -16,4 +16,4 @@ AND the computed grade is `C`
 AND the gate does not release at threshold `B` (verdict `Issues Found`)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

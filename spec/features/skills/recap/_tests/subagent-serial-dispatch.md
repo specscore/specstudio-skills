@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: drift-narrator subagents are dispatched one at a time, in AC order
@@ -16,4 +16,4 @@ AND the subagents are dispatched in the Feature's AC order
 AND at no point during the run is more than one narrator subagent concurrently in flight
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

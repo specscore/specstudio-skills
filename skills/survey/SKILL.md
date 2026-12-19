@@ -224,7 +224,7 @@ Render Markdown from the JSON artifact. The Markdown must contain:
 12. `## Sensitive Path Inventory`
 13. `## Warnings`
 14. `## Open Questions`
-15. Footer: `*This document follows the https://specscore.md/research-artifact-specification*`
+15. Footer: `*This document follows the https://specscore.org/research-artifact-specification*`
 
 Use Mermaid diagrams only when they add clarity. Always include text lists so the artifact remains useful without Mermaid rendering.
 
@@ -249,7 +249,7 @@ Research artifacts produced by SpecStudio skills.
 None at this time.
 
 ---
-*This document follows the https://specscore.md/index-specification*
+*This document follows the https://specscore.org/index-specification*
 ```
 
 Add or update one row for the survey:

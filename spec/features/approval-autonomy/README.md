@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -198,4 +198,4 @@ Every AC is testable against a git-fixture harness driving an `implement` run wi
 - The exact `when:` match grammar (regex vs glob) for the branch-pattern condition — owned by the `reviewer-gates` `when:` addition (`reviewer-gates-when-condition`); pin the dialect there at plan time so this layer and the gates layer don't guess differently.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

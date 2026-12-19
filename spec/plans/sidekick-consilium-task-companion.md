@@ -33,4 +33,4 @@ orchestrator task claim <task-id>
 - Until the task type ships, the consilium skill (Task 8) cannot claim tasks or write verdicts.
 
 ---
-*This document follows the https://specscore.md/plans-index-specification*
+*This document follows the https://specscore.org/plans-index-specification*

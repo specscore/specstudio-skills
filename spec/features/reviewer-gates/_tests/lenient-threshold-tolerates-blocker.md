@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a lenient threshold C releases an artifact with grade C
@@ -15,4 +15,4 @@ THEN the gate releases with verdict `Approved` because `C ≥ C`
 AND the same artifact under the default threshold `B` does not release (`C < B`, verdict `Issues Found`)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

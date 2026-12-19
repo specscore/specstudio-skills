@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: an unmapped AC does not cause non-zero exit when all mapped ACs pass
@@ -18,4 +18,4 @@ AND the report's YAML summary lists AC `b` with `verdict: pass`
 AND the skill exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -65,7 +65,7 @@ The skill MUST write Feature artifacts under `spec/features/<slug>/` relative to
 
 #### REQ: artifact-structure
 
-The Feature directory MUST contain a single `README.md` — the Feature artifact per the canonical SpecsCore Feature spec, with topic-grouped `### <Topic>` headings and `#### REQ: <slug>` requirements inline inside `## Behavior`. Requirements are a heading convention, not a separate file artifact (per `https://specscore.md/requirement-specification`). Optional sub-directories: `_tests/` (Rehearse scenarios), `assets/` (diagrams, mockups), `proposals/` (post-Stable change requests).
+The Feature directory MUST contain a single `README.md` — the Feature artifact per the canonical SpecsCore Feature spec, with topic-grouped `### <Topic>` headings and `#### REQ: <slug>` requirements inline inside `## Behavior`. Requirements are a heading convention, not a separate file artifact (per `https://specscore.org/requirement-specification`). Optional sub-directories: `_tests/` (Rehearse scenarios), `assets/` (diagrams, mockups), `proposals/` (post-Stable change requests).
 
 #### REQ: no-docs-path
 
@@ -318,4 +318,4 @@ The skill never transitions to any skill other than `writing-plans`. When the us
 - ~~**When does the reviewer concept earn its own Feature?**~~ **Resolved by [`reviewer-gates`](../../reviewer-gates/README.md)**. The prior baseline reviewer prompt at `skills/specify/references/reviewer-prompt.md` is now an opt-in `type: ai` registry entry rather than a hardcoded baseline.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -232,4 +232,4 @@ Suggestions MUST NOT auto-select. The user MUST explicitly choose. Suggestions a
 - Should the `Verifies: idea:<slug>` trailer format be registered as a formal extension to the commit-trailer contract, or kept informal?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

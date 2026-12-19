@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -85,4 +85,4 @@ When the CLI verb exits `0`, append exactly one JSON line to `.specscore/destina
 - Cross-repo sequencing with `specscore-cli`: Tasks 8-9 cannot ship until [`idea-relocate-implementation`](https://github.com/specscore/specscore-cli/blob/main/spec/plans/idea-relocate-implementation.md) Tasks 1-7 ship the CLI verb. Recommended sequence: ship Tasks 1-7 of this Plan in parallel with Tasks 1-7 of the CLI plan; gate Tasks 8-9 here on the CLI verb's GA. Detail at implementation time.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: event-emitted-only-on-successful-write
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: event-emitted-only-on-successful-write
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Chmod `spec/ideas/` to read-only; invoke; assert write fails with a clear error; assert `.specscore/events.jsonl` line count is unchanged.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

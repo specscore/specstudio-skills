@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: idempotent-task-creation-on-duplicate-hash
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: idempotent-task-creation-on-duplicate-hash
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Seed a queued `consilium-review` task for slug `X` with a known `content_hash`; emit a second `sidekick-idea.captured` event carrying the same hash; trigger event processing. Assert via `specscore:task` listing that the queued-task count for slug `X` is still 1 and its state is unchanged, and confirm the second event was acknowledged (no error surfaced).
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

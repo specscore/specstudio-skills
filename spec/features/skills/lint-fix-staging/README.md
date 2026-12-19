@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -94,4 +94,4 @@ No Rehearse stubs are scaffolded. Every AC here asserts **agent behavior** durin
 - Should cross-repo dependency links (this Feature → `specscore-cli:lint-fix-reports-modified-files`) become a structured field once the linter supports them, instead of prose?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

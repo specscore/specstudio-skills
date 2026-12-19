@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Any single registered reviewer's Issues Found blocks the User Review Gate (AND composition)
@@ -35,4 +35,4 @@ AND the skill MUST NOT treat the failed dispatch as `Approved` by default
 AND the User Review Gate remains blocked until the failed reviewer dispatches successfully or the user explicitly removes it from the registry
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Approve threshold resolves per-stage first, then top-level, then default
@@ -16,4 +16,4 @@ AND the second stage resolves to `C` (top-level default applies)
 AND the neither-key repo resolves to `B` (built-in default)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

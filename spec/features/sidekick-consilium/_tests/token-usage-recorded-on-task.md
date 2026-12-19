@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: token-usage-recorded-on-task
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: token-usage-recorded-on-task
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run `/consilium` against a fixture project with one queued task; after completion, load the task payload via `specscore:task` and assert `tokens_total` is present, is a non-negative integer, and is non-zero. Cross-check the value matches the sum of per-stage token counts captured in `pipeline_transcript`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

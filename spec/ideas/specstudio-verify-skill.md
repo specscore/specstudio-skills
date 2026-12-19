@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -71,4 +71,4 @@ A two-week spike that ships skills/verify/SKILL.md plus spec/features/skills/ver
 - Subagent dispatch: serial vs. parallel per AC? Implement's parallel batch model is a reasonable precedent, but `verify` has no inter-AC dependencies — full parallel is the obvious default. Decide at `plan` time.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

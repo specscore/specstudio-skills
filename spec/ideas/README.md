@@ -1,12 +1,12 @@
 ---
-format: https://specscore.md/ideas-index-specification
+format: https://specscore.org/ideas-index-specification
 ---
 
 # Ideas
 
 > [SpecsCore.**Studio**](https://specscore.studio): | [Explore](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/ideas?op=explore) | [Edit](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/ideas?op=edit) | [Ask question](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/ideas?op=ask) | [Request change](https://specscore.studio/app/p/github.com/specscore/specstudio-skills/spec/ideas?op=request-change) |
 
-Pre-spec one-pagers for SpecStudio. Each Idea is the output of `specstudio:ideate` — a lint-clean problem-direction-MVP one-pager that may later promote into one or more SpecsCore Features under [`../features/`](../features/README.md). The format is defined by [SpecsCore Idea specification](https://specscore.md/idea-specification).
+Pre-spec one-pagers for SpecStudio. Each Idea is the output of `specstudio:ideate` — a lint-clean problem-direction-MVP one-pager that may later promote into one or more SpecsCore Features under [`../features/`](../features/README.md). The format is defined by [SpecsCore Idea specification](https://specscore.org/idea-specification).
 
 ## Index
 
@@ -50,4 +50,4 @@ Pre-spec one-pagers for SpecStudio. Each Idea is the output of `specstudio:ideat
 None at this time.
 
 ---
-*This document follows the https://specscore.md/ideas-index-specification*
+*This document follows the https://specscore.org/ideas-index-specification*

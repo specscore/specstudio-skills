@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: User approval transitions status and emits idea.approved
@@ -28,4 +28,4 @@ AND no `idea.approved` event is emitted
 AND the `**Status:**` body-metadata value remains `Draft`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

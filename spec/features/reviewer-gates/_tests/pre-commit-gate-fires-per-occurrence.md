@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a gate on a multi-occurrence gate-point event is evaluated independently per occurrence
@@ -16,4 +16,4 @@ AND each evaluation dispatches the gate's reviewers and produces its own indepen
 AND there is no single-shot-per-run caching (no verdict is memoized and reused across occurrences)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

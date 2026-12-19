@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -69,4 +69,4 @@ Enforce the hard gate: the skill MUST NOT invoke `ideate`, `specify`, `plan`, `i
 - The `_tests/` Markdown scenarios' role in verification remains unresolved (deferred per the Feature's Open Question to a future Idea). The MVP Plan does NOT include any task that reads `_tests/` files; the subagent prompt does not reference them. This is consistent with the Feature spec but worth tracking until the deferred Idea ships.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

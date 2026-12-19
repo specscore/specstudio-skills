@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: invocation-drains-all-queued-tasks
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: invocation-drains-all-queued-tasks
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Seed a fixture project with two or more `consilium-review` tasks in `queued` status and matching seed files; invoke `/consilium`; after the run, assert via `specscore:task` listing that zero queued `consilium-review` tasks remain and each prior task has reached `complete` or `failed`. Capture the skill's stdout to confirm one verdict line per task.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: third-party-skill-can-invoke
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: third-party-skill-can-invoke
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 From a fixture third-party skill (mocked), invoke `specstudio:sidekick` with `captured_by="agent-skills:build"`; assert the seed's frontmatter `captured_by` is verbatim `agent-skills:build`; assert the emitted event's `actor.id` reflects the same value.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

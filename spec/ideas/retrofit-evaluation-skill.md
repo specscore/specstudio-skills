@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Draft
 ---
 
@@ -132,4 +132,4 @@ A three-week spike, started after retrofit-skill MVP exists. **Calibration corpu
 This Idea was drafted in an autonomous-mode pass after the user stepped away. It has not yet been through a pre-approval reviewer panel; that pass happens after the sibling Ideas (`survey-skill`, `retrofit-skill`) are also drafted, so a cross-cutting family review can run alongside per-Idea reviews. Findings will be folded back in or recorded as additional Open Questions before user approval.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

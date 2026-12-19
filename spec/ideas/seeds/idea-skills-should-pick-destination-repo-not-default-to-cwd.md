@@ -18,4 +18,4 @@ The `artifact-frontmatter-convention` Idea was captured into `specscore/specstud
 Full Idea at [`../idea-skills-destination-resolution.md`](../idea-skills-destination-resolution.md). Recommended Direction: silent-when-unambiguous inference (sibling-dir scan + keyword scoring) + a companion `specstudio:relocate-idea` recovery skill + opt-in mismatch logging to improve the inference heuristic over time.
 
 ---
-*This document follows the https://specscore.md/sidekick-seed-specification*
+*This document follows the https://specscore.org/sidekick-seed-specification*

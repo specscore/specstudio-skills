@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: same-session-no-double-capture
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: same-session-no-double-capture
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Drive a host session (`specstudio:specify`) through a transcript that contains two identical sideline cues; assert exactly one capture invocation in the transcript; assert the second occurrence is mentioned without re-invoking. (Multi-turn agent behavior; manual review of transcript is acceptable for Phase 0.)
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

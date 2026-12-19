@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Explicit "approve" phrase transitions status without confirmation prompt
@@ -27,4 +27,4 @@ THEN the skill MUST NOT treat this as explicit approval
 AND the skill MUST address the user's concern before any approval flow
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

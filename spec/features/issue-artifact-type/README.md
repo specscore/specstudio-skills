@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -391,4 +391,4 @@ Every AC above corresponds to a `_tests/<req-slug>-<ac-slug>.md` Rehearse stub. 
 - **Lint perf at scale.** Slug-uniqueness across the full issue tree requires a global scan. For repos with hundreds of issues this is fine; at thousands, it might warrant an index file. Not a problem at MVP scale.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

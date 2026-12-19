@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -174,4 +174,4 @@ Once the current-branch opt-in is set at a scope, `implement` MUST honor it for 
 This Feature is a definitional contract — it fixes the vocabulary (branch roles), transition semantics, the promotion gate, and the topology opt-in mechanism. The concrete, executable behavior these ACs describe (worktree creation, integration transport, promotion gating, opt-in persistence) is realized by the per-scenario sub-Features (`worktree-per-agent`, `current-branch`), which own the Rehearse stubs for runtime behavior. No stubs are scaffolded at the parent level; per-AC test coverage is deferred to the sub-Features that implement each transition.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

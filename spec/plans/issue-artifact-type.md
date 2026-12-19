@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Approved
 ---
 
@@ -93,4 +93,4 @@ Three index rules in one task because they share index-artifact validation infra
 - Which release of the `specscore` CLI ships these rules — out of plan scope; coordinate with the CLI's release schedule.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

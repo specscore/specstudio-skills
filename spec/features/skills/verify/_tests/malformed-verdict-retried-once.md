@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: malformed subagent verdict is retried once, then recorded as error
@@ -20,4 +20,4 @@ THEN the orchestrator records AC `a` with `verdict: error`
 AND the orchestrator does NOT dispatch the subagent a third time
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

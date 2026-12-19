@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Hard gate blocks specify until lint and user approval
@@ -26,4 +26,4 @@ WHEN the user invokes `specstudio:specify`
 THEN the hand-off proceeds
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: subagents are dispatched serially, never concurrently
@@ -17,4 +17,4 @@ AND for any two consecutive ACs `X` and `Y`, the end timestamp of `X` precedes t
 AND at no observed moment during the run are two verifier subagents in flight simultaneously
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

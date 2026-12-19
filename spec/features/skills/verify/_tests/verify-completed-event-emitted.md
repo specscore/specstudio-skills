@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: exactly one verify.completed event is emitted per successful run with the documented payload
@@ -22,4 +22,4 @@ AND `passed_count + failed_count + unmapped_count + errored_count` equals 2 (the
 AND the event payload does NOT include per-AC verdict details
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

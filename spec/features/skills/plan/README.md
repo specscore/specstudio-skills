@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -571,4 +571,4 @@ The skill MUST NOT yes-machine weak Plans. When a task is too vague, an AC is un
 - [specscore-cli-companion-implement-plan-feature-lint-rules](../../../ideas/seeds/specscore-cli-companion-implement-plan-feature-lint-rules.md) — captured 2026-05-19 by specstudio:specify
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

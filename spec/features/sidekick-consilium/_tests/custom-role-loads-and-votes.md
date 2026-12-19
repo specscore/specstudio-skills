@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: custom-role-loads-and-votes
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: custom-role-loads-and-votes
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Author a fixture `.specscore/roles/accessibility.md` matching the contract and register it under `consilium.roster.custom`; run `/consilium` against a queued task. Assert `roster_snapshot` on the completed task has 10 entries including `accessibility` in the customers group, the panel transcript shows a dispatch for `accessibility`, and the arbiter's `denominators.customers` counts the new role.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

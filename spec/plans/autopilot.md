@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 # Plan: Autopilot
@@ -82,4 +82,4 @@ Implement the single pre-run disclosure message (entry point, stages, gate-maski
 - The three Feature-level open questions (run-scoped autonomy-signal carrier; `plan`/`ideate` gate maskability; shared re-arm vocabulary with `approval-autonomy`) are settled during implementation of Tasks 1–4 against the `reviewer-gates` and `approval-autonomy` contracts.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: slug-is-url-safe-lowercase
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: slug-is-url-safe-lowercase
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with a one-liner containing mixed case, punctuation, and non-ASCII (e.g., `"Refactor: Connection Pool — 高速化 (Phase 2!)"`); assert the resulting slug matches `^[a-z0-9]+(-[a-z0-9]+)*$`; assert length ≤ 60.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

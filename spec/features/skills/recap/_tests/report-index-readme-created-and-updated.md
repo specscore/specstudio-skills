@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: `_recap/README.md` index is created on first run and appended on subsequent runs
@@ -15,7 +15,7 @@ AND the README contains an H1
 AND the README contains a one-paragraph description
 AND the README contains a `## Contents` table with exactly one row referencing the just-written `<sha>.md`
 AND the README contains an `## Open Questions` section set to `None at this time.`
-AND the README ends with the `*This document follows the https://specscore.md/index-specification*` footer
+AND the README ends with the `*This document follows the https://specscore.org/index-specification*` footer
 AND the README is in the same staged set as the per-run report
 AND `specscore spec lint` exits zero after the run
 
@@ -28,4 +28,4 @@ AND the README is staged alongside the new per-run report
 AND `specscore spec lint` exits zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

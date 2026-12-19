@@ -37,7 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Install specscore CLI
-        run: curl -fsSL https://specscore.md/install/get-cli | sh
+        run: curl -fsSL https://specscore.org/install/get-cli | sh
       - name: Show specscore version
         run: specscore --version
       - name: Lint spec tree

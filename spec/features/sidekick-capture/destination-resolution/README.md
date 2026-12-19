@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Stable
 ---
 
@@ -289,4 +289,4 @@ Given the CLI verb exits `0` but the log file is unwritable (e.g., disk full, `.
 - **Cross-repo coordination sequence with `specscore-cli`.** This Feature depends on `cli/idea/relocate` shipping first in `specscore-cli` (per the Source Idea). The actual sequencing (experimental flag → skill ships here → promote CLI to GA) is implementation-time work, tracked in the Source Idea's Outstanding Questions; not re-enumerated here.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Implementing
 ---
 
@@ -610,4 +610,4 @@ The skill MUST NOT yes-machine weak Plans or silently retry blocked subagents. W
 - *Shipped in sibling repo `ai-plugin-specscore`* as `skills/change-status/` (specced at `spec/features/lifecycle-status-skill/`; idea at `spec/ideas/lifecycle-status-skill.md`). Was: sidekick seed `specscore-plugin-should-expose-a-dedicated-skill-for`, captured 2026-05-19 by user. The shipped design is a single cross-kind skill (Feature + Idea) rather than the seed's original two-skill proposal.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

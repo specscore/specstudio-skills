@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -47,4 +47,4 @@ Add the degraded-mode rule: when the running `specscore` CLI does not emit a fix
 - Per-skill rollout breadth — whether each skill's existing `auto-stage-on-create` REQ references this shared contract or the staging behavior is consolidated here — is carried over from the Feature's Open Questions and should be settled before the per-skill instruction files are edited.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: recap exits non-zero only on `contradiction` or `error` drift verdicts
@@ -25,4 +25,4 @@ THEN the skill exits non-zero
 AND the YAML summary marks the affected AC(s) with `verdict: error`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

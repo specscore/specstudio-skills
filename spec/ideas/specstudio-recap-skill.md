@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -74,4 +74,4 @@ A two-week spike that ships skills/recap/SKILL.md plus spec/features/skills/reca
 - When the Feature has zero verify report (recap invoked before verify ran), refuse with a recommend-`verify`-first message, or run anyway with `verdict: unknown` rows? Lean refuse — recap without verify is a category error.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: spec/ideas/ is auto-created when missing
@@ -23,4 +23,4 @@ AND the skill MUST NOT overwrite the existing `spec/ideas/README.md`
 AND the skill writes `spec/ideas/<slug>.md` as planned
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

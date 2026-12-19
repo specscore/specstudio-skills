@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Manual Promotes To edits are out of scope for ideate
@@ -26,4 +26,4 @@ AND the Idea's `**Status:**` transitions from `Approved` to `Specified`
 AND `ideate` is not involved in either change
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

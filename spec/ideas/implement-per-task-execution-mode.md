@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Approved
 ---
 
@@ -68,4 +68,4 @@ A new optional per-task field in the Plan schema (e.g. **Execution:** inline | s
 - Model coupling: should the `**Execution:**` field and `plan-granularity-improvement`'s model tier be validated together by one lint rule (inline ⟹ `inherit`; subagent/workflow ⟹ a concrete tier), even though they live in different repos?
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

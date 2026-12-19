@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -154,4 +154,4 @@ Modify ideate and specify skills to offer multiple downstream transitions. Add t
 - The archived `trivial-mode-plans` idea was merged into implement as "stub mode." Does flexible-lifecycle-flows supersede that entirely, or do both coexist? (A user might skip plan entirely for tiny changes, but use stub-mode plans for medium changes where they want the gate but not the narrative body.)
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Implementing
 ---
 
@@ -119,4 +119,4 @@ MVP excludes: remote runner dispatch, autonomous multi-batch loops without per-b
 - **Status field cross-check semantics.** The Plan's per-task `**Status:**` and the authoritative git-log `Verifies:` trailer scan can disagree (e.g., a manual `git commit` referenced an AC but `implement` didn't write a Status update; or the Status was edited manually). Which wins, and how is the disagreement surfaced? Recommendation: git-log is authoritative on `done`; the Plan's Status field is informational and `implement` reconciles it on every invocation, surfacing any divergence to the user as a warning.
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

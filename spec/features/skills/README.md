@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -118,4 +118,4 @@ Not defined yet.
 - How do we represent the `shared/` directory under `skills/` — as a sub-feature, as a sibling reference feature, or as documentation only?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

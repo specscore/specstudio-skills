@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: concurrent-claim-loses-cleanly
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: concurrent-claim-loses-cleanly
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Launch two `/consilium` invocations concurrently against a fixture project containing exactly one queued task; assert exactly one invocation proceeds to run the pipeline and the other exits cleanly (zero exit code, no error) after observing the task as already claimed. Confirm via `specscore:task` that the task transitioned through `claimed → complete` (or `failed`) once and only once.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,10 +1,10 @@
 ---
-format: https://specscore.md/scenarios-index-specification
+format: https://specscore.org/scenarios-index-specification
 ---
 
 # Scenarios — `verify` skill
 
-Scenarios validating the [Verify Skill feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecsCore Scenario specification](https://specscore.md/scenario-specification).
+Scenarios validating the [Verify Skill feature](../README.md). Each scenario references the AC it validates and uses `Given / When / Then` form per the [SpecsCore Scenario specification](https://specscore.org/scenario-specification).
 
 ## Index
 
@@ -30,4 +30,4 @@ Scenarios validating the [Verify Skill feature](../README.md). Each scenario ref
 None at this time.
 
 ---
-*This document follows the https://specscore.md/scenarios-index-specification*
+*This document follows the https://specscore.org/scenarios-index-specification*

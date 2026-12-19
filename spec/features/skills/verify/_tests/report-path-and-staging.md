@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: report is written to the canonical path and staged but not committed
@@ -17,4 +17,4 @@ AND the skill did NOT invoke `git commit`
 AND the working tree contains no other files modified outside `spec/features/example/_verify/`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

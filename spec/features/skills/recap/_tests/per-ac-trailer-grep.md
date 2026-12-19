@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: recap walks `git log --grep` for each AC's Verifies trailer
@@ -20,4 +20,4 @@ AND the skill collects zero commits for AC `c`
 AND the skill dispatches drift-narrator subagents only for ACs `a` and `b`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

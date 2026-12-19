@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: seed-mutation-blocks-review
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: seed-mutation-blocks-review
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Create a queued task with a stored `content_hash`, then mutate the seed file's H1 one-liner so its normalized hash diverges from the stored value; run `/consilium` and assert the task transitions to `failed` with reason `seed-mutated`. Assert no verdict is written to the task payload and the operator-visible stderr line names the seed path.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

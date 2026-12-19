@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a `type: deterministic` reviewer's verdict is derived from its command's exit code
@@ -19,4 +19,4 @@ WHEN the gate is re-evaluated
 THEN that reviewer contributes `Approved` with no findings
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

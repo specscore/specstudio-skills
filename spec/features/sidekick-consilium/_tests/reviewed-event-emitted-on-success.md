@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: reviewed-event-emitted-on-success
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: reviewed-event-emitted-on-success
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Capture the line count of `.specscore/events.jsonl` before the run; invoke `/consilium` against a fixture project with one queued task; assert the file grew by exactly one line, parse that line as JSON, and verify `event == "sidekick-idea.reviewed"`, the envelope fields required by REQ `event-reviewed-emitted` are present, and `payload` contains `verdict`, `roster_snapshot`, and `tokens_total`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

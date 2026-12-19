@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -234,4 +234,4 @@ The skill MUST run `specscore spec lint` after writing the artifacts. If lint fa
 - What exact token and cost estimate should define the default cost ceiling?
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

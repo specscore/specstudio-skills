@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: the released grade is recorded in the event payload and on the artifact
@@ -16,4 +16,4 @@ AND the Feature's `README.md` contains a `**Grade:** B` body-metadata line immed
 AND `specscore spec lint` passes with that line present
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

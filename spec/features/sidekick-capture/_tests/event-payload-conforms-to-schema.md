@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: event-payload-conforms-to-schema
 feature: sidekick-capture
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: event-payload-conforms-to-schema
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Invoke with a known one-liner; parse the most recent line of `.specscore/events.jsonl` as JSON; assert envelope has `event`, `version`, `uuid`, `timestamp`, `actor`, `artifact`; assert payload has exactly `slug`, `captured_during`, `trigger`, `content_hash`; assert `content_hash` equals the SHA-256 of the trimmed lowercase one-liner.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

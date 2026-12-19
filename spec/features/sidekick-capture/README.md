@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/feature-specification
+format: https://specscore.org/feature-specification
 status: Approved
 ---
 
@@ -159,7 +159,7 @@ The skill MUST NOT follow symlinks that resolve outside the repo root and MUST N
 
 All three SpecsCore artifact types (Feature, Idea, Plan) use the same footer convention; the rule below applies uniformly to each, and degrades to end-of-file insertion if a non-conforming source artifact has no footer.
 
-**Placement (when the section does not yet exist):** the `## Sidekick Seeds Generated` section MUST be placed immediately before the SpecsCore footer line (the line beginning `*This document follows the https://specscore.md/`) when such a footer is present in the source artifact, or at the end of the file otherwise.
+**Placement (when the section does not yet exist):** the `## Sidekick Seeds Generated` section MUST be placed immediately before the SpecsCore footer line (the line beginning `*This document follows the https://specscore.org/`) when such a footer is present in the source artifact, or at the end of the file otherwise.
 
 **Placement (when the section already exists):** if a `## Sidekick Seeds Generated` section already exists at any location in the source artifact, the skill MUST append to it in place and MUST NOT relocate it. The placement rule above applies only when *creating* the section.
 
@@ -394,4 +394,4 @@ Rehearse stubs are scaffolded with `**Status:** pending` per the rehearse-heuris
 - **Concurrent capture against the same source artifact.** Two parallel `/sidekick` invocations whose `captured_during` resolves to the same file may race on the append. REQ `back-link-best-effort` handles this implicitly — one writer wins, the other warns and the seed still lands — but if concurrent capture turns out to be a common shape (e.g., a host fans out multiple captures in one turn), revisit with an explicit locking or retry rule. Defer until real evidence of impact.
 
 ---
-*This document follows the https://specscore.md/feature-specification*
+*This document follows the https://specscore.org/feature-specification*

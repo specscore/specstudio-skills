@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: pipeline-runs-five-stages-in-order
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: pipeline-runs-five-stages-in-order
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Seed a fixture project with one queued `consilium-review` task; run `/consilium`; load the completed task's `pipeline_transcript` field and assert the stage records appear in the exact order `gather, researcher, panel, arbiter, scribe`. Assert the `panel` stage's per-role entry count equals the active roster size.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

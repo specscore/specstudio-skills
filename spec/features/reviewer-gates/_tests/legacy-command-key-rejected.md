@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a legacy command-keyed gate key is rejected with a migration error
@@ -16,4 +16,4 @@ AND no reviewer is dispatched
 AND the consumer exits non-zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

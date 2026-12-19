@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: arbiter-reproducibility-snapshot
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: arbiter-reproducibility-snapshot
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Build a fixture set of `votes.yaml`, `roster.yaml`, `gate.yaml`, and `seed.md` known to resolve to `should-implement`; invoke `specscore consilium verdict ...` twice and capture stdout; assert exit code 0 both times and byte-equal stdout. Diff the two outputs explicitly to surface any non-deterministic ordering.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

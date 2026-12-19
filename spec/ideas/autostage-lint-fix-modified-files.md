@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/idea-specification
+format: https://specscore.org/idea-specification
 status: Specified
 ---
 
@@ -78,4 +78,4 @@ Done when running any specstudio skill that triggers `lint --fix` stages every f
 - Should cross-repo `**Related Ideas:**` references become a real linter feature so this dependency can be structured rather than prose? (Latent upstream idea.)
 
 ---
-*This document follows the https://specscore.md/idea-specification*
+*This document follows the https://specscore.org/idea-specification*

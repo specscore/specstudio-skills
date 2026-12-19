@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: change_summary stays factual — no speculation or editorializing
@@ -35,4 +35,4 @@ WHEN the skill is about to emit the event
 THEN the skill MUST shorten the summary to at most two sentences before emission
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

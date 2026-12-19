@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: per-AC git-log walk collects matching commits and dispatches only mapped ACs
@@ -21,4 +21,4 @@ AND the skill dispatches a subagent for AC `b`
 AND the skill does NOT dispatch a subagent for AC `c`
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

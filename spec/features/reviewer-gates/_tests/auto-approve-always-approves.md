@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: a `type: auto-approve` reviewer always approves and dispatches nothing
@@ -16,4 +16,4 @@ AND it dispatches nothing — no subagent, no command, no human prompt
 AND it contributes no `Blocker` to the grade
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

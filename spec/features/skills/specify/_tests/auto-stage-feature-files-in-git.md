@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: All Feature files the skill creates are auto-staged in git
@@ -35,4 +35,4 @@ THEN only the paths the skill created are added to the index
 AND the user's pre-existing staged changes remain untouched
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

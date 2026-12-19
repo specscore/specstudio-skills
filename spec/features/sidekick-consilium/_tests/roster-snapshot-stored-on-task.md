@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: roster-snapshot-stored-on-task
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: roster-snapshot-stored-on-task
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline once against a fixture queued task with the default roster; record the resulting `roster_snapshot`; then mutate `specscore.yaml` to exclude one of the previously-active roles. Re-read the completed task and assert `roster_snapshot` is byte-identical to the pre-mutation snapshot and the task's status remains `complete`.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: Revise-in-place is the default; supersede is reserved for scope-invalidating changes
@@ -31,4 +31,4 @@ AND the original Feature's `**Status:**` remains as it was (the user manually de
 AND the skill MUST NOT delete or modify the original Feature's content
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

@@ -3,7 +3,7 @@ type: rehearse-stub
 stub_status: pending
 ac: every-expert-receives-briefing-and-may-research-deeper
 feature: sidekick-consilium
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Rehearse: every-expert-receives-briefing-and-may-research-deeper
@@ -19,4 +19,4 @@ format: https://specscore.md/scenario-specification
 Run the pipeline against a fixture seed that has supporting code paths inviting follow-up Read/Grep; iterate over each per-role entry in `pipeline_transcript.panel` and assert `input_includes_briefing: true` for every role. Assert at least one role's `tool_calls` list is non-empty with a Read, Grep, or Glob invocation.
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*

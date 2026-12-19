@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/plan-specification
+format: https://specscore.org/plan-specification
 status: Implemented
 ---
 
@@ -100,4 +100,4 @@ The source Feature punted four decisions to plan time; pinned here:
 - ~~Task sequencing assumes the `reviewer-gates` Plan's Task 9 lands first (it delivers the gate-point events and `auto-approve`/`deterministic` types that Tasks 3–8 consume at runtime). If Task 9 slips, Tasks 3–8 here are blocked — track that cross-plan ordering at implement time.~~ **Resolved:** reviewer-gates Task 9 landed at commit `5a6c199` (gate-point events `implementation.pre_commit`/`pre_push` + `auto-approve`/`deterministic` reviewer types). Tasks 3–8 are runtime-unblocked.
 
 ---
-*This document follows the https://specscore.md/plan-specification*
+*This document follows the https://specscore.org/plan-specification*

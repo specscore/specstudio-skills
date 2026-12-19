@@ -1,5 +1,5 @@
 ---
-format: https://specscore.md/scenario-specification
+format: https://specscore.org/scenario-specification
 ---
 
 # Scenario: two same-type entries that both omit `name:` collide and are refused
@@ -16,4 +16,4 @@ THEN the consumer refuses to run with an error citing `reviewer-entry-required-f
 AND it dispatches no reviewer and exits non-zero
 
 ---
-*This document follows the https://specscore.md/scenario-specification*
+*This document follows the https://specscore.org/scenario-specification*
